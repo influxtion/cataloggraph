@@ -1,0 +1,37 @@
+{
+  "wdc": {
+    "url": "https://data.dws.informatik.uni-mannheim.de/largescaleproductcorpus/data/wdc-block/wdcproducts80cc20rnd050un_block_m_train_l.zip",
+    "sha256": "09dcd8e331f7a916c417bd244fbc40f3e058067ddd4423694649cfcc289f047f"
+  },
+  "alaska": {
+    "url": "https://raw.githubusercontent.com/merialdo/research.alaska/fb452aef32cd648eae4bcbdc984789b7f6f07960/monitor.tar.gz",
+    "sha256": "9084b8998d5afa283865dfcf8e1f3cc4137f6befbe431903a4d83df4b3f7b45d",
+    "raw_assignments": 2342,
+    "duplicate_assignments": 60,
+    "ambiguous_excluded": [
+      "www.ebay.com//15640",
+      "www.ebay.com//16653",
+      "www.ebay.com//18894",
+      "www.ebay.com//19423",
+      "www.ebay.com//20191",
+      "www.ebay.com//22524",
+      "www.ebay.com//22929",
+      "www.ebay.com//23008",
+      "www.ebay.com//23531"
+    ],
+    "missing_excluded": [],
+    "partitions": {
+      "calibration": {
+        "records": 540,
+        "entities": 57,
+        "sha256": "7cd1412bcdef519d991fa795e4c09b2d7baac7ba7e93af616b9304e364d23502"
+      },
+      "test": {
+        "records": 1724,
+        "entities": 174,
+        "sha256": "77f351485882ae070286f3b351e0684406b5401df217acbe7f0f4e6b098b78ac"
+      }
+    },
+    "partition_rule": "first floor(n/4) sorted by sha256(alaska-audit-v1/<entity>) for calibration"
+  }
+}

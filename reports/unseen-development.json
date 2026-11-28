@@ -1,0 +1,21 @@
+{
+  "archives": {
+    "80pair.zip": "b2044939cee5ea6f12148a2f3551508de3cb77660dfc91767c44daaf9d8a9c4a",
+    "val_pair.zip": "15bb323e9aff4771be1baaeb048c9b6ef7459446ccbadca61cc9cb1272cb4143"
+  },
+  "files": {
+    "train": "wdcproducts80cc20rnd000un_train_large.json.gz",
+    "valid": "wdcproducts80cc20rnd100un_valid_large.json.gz",
+    "test": "wdcproducts80cc20rnd100un_gs.json.gz"
+  },
+  "training_pairs": 19835,
+  "training_positive": 8471,
+  "validation_pairs": 4500,
+  "validation_positive": 500,
+  "train_entities": 500,
+  "validation_entities": 500,
+  "train_validation_entity_overlap": 250,
+  "selection_pairs": 1569,
+  "selection_positives": 250,
+  "selection": "both validation entities absent from training"
+}

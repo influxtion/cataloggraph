@@ -1,0 +1,19 @@
+# Direct experiment/runtime constraints from the measured Python 3.12 environment.
+# The measured Torch build was 2.6.0+cu124. Install the CUDA wheel from PyTorch for GPU reproduction.
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.0
+torch==2.6.0
+transformers==4.48.3
+faiss-cpu==1.16.0
+rapidfuzz==3.14.6
+joblib==1.5.3
+threadpoolctl==3.6.0
+safetensors==0.7.0
+tokenizers==0.21.4
+huggingface-hub==0.36.2
+pytest==9.0.3
+fastapi==0.165.0
+uvicorn==0.54.0
+httpx==0.28.1
+matplotlib==3.10.9

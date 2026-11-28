@@ -1,0 +1,67 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "seed": 17,
+  "train_pairs": 16956,
+  "train_queries": 3924,
+  "train_positive": 6454,
+  "objective": "BCE 12*(cosine-.55) + softplus(16*(hardest observed negative+.08-positive))",
+  "checkpoint_rule": "highest recall@5 against unique official validation right-side listings",
+  "validation_references": 2947,
+  "frozen_proxy_recall": {
+    "5": 0.3493490390576565,
+    "20": 0.78735275883447
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "peak_cuda_allocated_mib": 1701.130859375,
+      "seconds": 19.93270949998987,
+      "train_loss": 1.1098046459417548,
+      "validation": {
+        "5": 0.49194048357098574,
+        "20": 0.9420334779913205
+      }
+    },
+    {
+      "epoch": 2,
+      "peak_cuda_allocated_mib": 1721.00732421875,
+      "seconds": 20.324221999995643,
+      "train_loss": 0.6224826053567064,
+      "validation": {
+        "5": 0.5083694978301302,
+        "20": 0.962802231866088
+      }
+    },
+    {
+      "epoch": 3,
+      "peak_cuda_allocated_mib": 1721.00732421875,
+      "seconds": 20.754210099985357,
+      "train_loss": 0.44540533154726547,
+      "validation": {
+        "5": 0.518598884066956,
+        "20": 0.967451952882827
+      }
+    },
+    {
+      "epoch": 4,
+      "peak_cuda_allocated_mib": 1794.69189453125,
+      "seconds": 21.81426760001341,
+      "train_loss": 0.3636269438664681,
+      "validation": {
+        "5": 0.5241785492870428,
+        "20": 0.9730316181029138
+      }
+    },
+    {
+      "epoch": 5,
+      "peak_cuda_allocated_mib": 1794.69189453125,
+      "seconds": 21.43943309999304,
+      "train_loss": 0.3201242843381384,
+      "validation": {
+        "5": 0.5244885306881587,
+        "20": 0.972411655300682
+      }
+    }
+  ]
+}
