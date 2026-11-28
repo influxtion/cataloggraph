@@ -6,11 +6,13 @@ CatalogGraph combines learned retrieval over 200,000 real offers with a trained 
 
 [Open the live workspace](https://influxtion.github.io/cataloggraph/review.html) · [Inspect measured results](https://influxtion.github.io/cataloggraph/evidence.html) · [Explore the graph study](https://influxtion.github.io/cataloggraph/) · [Download trained browser weights](https://github.com/influxtion/cataloggraph/releases/tag/browser-v0.2)
 
-The browser app executes the actual 125M-parameter matcher in a Web Worker through ONNX Runtime Web. Per-channel int8 weights occupy 126 MB. A portable gradient-boosted gate skips **59.8% of neural calls**, retaining **73.03 F1 versus 73.31** for full int8 inference across all 4,500 unseen-product pairs in the actual browser. The combined native CPU pipeline measured **8.29× faster** than the original FP32 pipeline on 512 fixed pairs, with fresh tokenization and feature extraction. That speedup is a native CPU measurement, separate from browser latency. [Full WebAssembly audit](reports/browser-wasm-v2.json) · [Native accuracy](reports/browser-cascade.json) · [Timing protocol](reports/browser-runtime.json)
+The browser app executes the actual 125M-parameter matcher in a Web Worker through ONNX Runtime Web. Per-channel int8 weights occupy 126 MB. A portable gradient-boosted gate skips **59.8% of neural calls**, retaining **73.03 F1 versus 73.31** for full int8 inference across all 4,500 unseen-product pairs in the actual browser. The combined native CPU pipeline measured **8.30× faster** than the original FP32 pipeline on 512 fixed pairs, with fresh tokenization and feature extraction. That speedup is a native CPU measurement, separate from browser latency. [Full WebAssembly audit](reports/browser-wasm-v2.json) · [Native accuracy](reports/browser-cascade.json) · [Four-arm timing protocol](reports/runtime-study.md)
 
 The live workspace's sparse candidate generation processed 5,000 real WDC listings into 40,368 candidate pairs in a median 1.55 seconds in Node, including content cache keys. Its fast classifier ranks those pairs in **0.87 seconds**, a **4.55× speedup** over repeated feature extraction in a controlled comparison with identical scores. These separate timings exclude rendering and neural scoring. A real browser import and quick-ranking pass was also verified at 5,000 listings. Confirmed groups remove redundant questions, explicit different-product decisions block conflicting merges, and edits invalidate only affected evidence. [Candidate generation](reports/browser-catalog-scale.json) · [Ranking comparison](reports/quick-ranking-optimization.json)
 
-The adaptive review policy recovers **4.66× more camera relationships and 2.68× more notebook relationships** than progressive neural refinement with the same coverage review order under the same **512-review / 512-neural-call caps**. It chooses neural queries using both the fast score and confirmed group sizes, then propagates positive and negative human decisions. A strong fast-only coverage baseline is included. These are exploratory offline replays with perfect human feedback; larger-group coverage improves while review breadth and individual merge yield can decrease. One large product contributes about 69% of targeted coverage; removing that same product from both methods’ final metrics leaves gains of **1.63× / 1.28×**. [Complete policy comparison and concentration audit](reports/adaptive-review-study.md)
+On the standard candidate pool, the adaptive review policy recovers **4.66× more camera relationships and 2.68× more notebook relationships** than progressive neural refinement with the same coverage review order under the same **512-review / 512-neural-call caps**. It chooses neural queries using both the fast score and confirmed group sizes, then propagates positive and negative human decisions. A strong fast-only coverage baseline is included. These are exploratory offline replays with perfect human feedback; larger-group coverage improves while review breadth and individual merge yield can decrease. One large product contributes about 69% of targeted coverage; removing that same product from both methods’ final metrics leaves gains of **1.63× / 1.28×**. [Complete policy comparison and concentration audit](reports/adaptive-review-study.md)
+
+Expanded code-bridge search raises camera targeted coverage to 16,400 relationships, but notebook correct reviews fall from 404 to 309 and macro entity recall declines in both catalogs. It failed the predeclared promotion rule, so standard search remains recommended. The expanded fast-only baseline is also stronger than the standard fast baseline: 6,420 camera relationships versus 3,013. [All expanded comparisons](reports/expanded-adaptive-study.md)
 
 With no target-label tuning, the frozen WDC pipeline found **508 correct camera matches in 512 reviews**, versus 489 for model-code ranking; on notebooks it found **402 versus 254**. The fast classifier was competitive at 504 and 391. These are offline simulations with perfect reviewer decisions, not merchant outcomes. [All methods, budgets and limitations](reports/transfer-study.md)
 
@@ -19,6 +21,8 @@ The browser release remains on v2. A reduced-range v3 candidate improved validat
 The motivation comes from [Shopify's cross-store catalog engineering](https://shopify.engineering/catalog-clustering-part-ii): candidate retrieval, tiered pair scoring, and cluster decisions address different parts of the identity problem. This project implements those ideas at a laptop-sized scale using public benchmarks. Its exact-product labels differ from Shopify's product-and-variant grouping semantics. It is neither a Shopify integration nor a reproduction of their internal models.
 
 [Three-minute demonstration guide](DEMO.md)
+
+[Recompute the metrics or download exact inference artifacts](REPRODUCIBILITY.md)
 
 ## What is implemented
 
@@ -65,12 +69,24 @@ Fresh inference at 256 verifications took **5.14 seconds**, versus **90.05 secon
 
 The three WDC Block matching seeds achieved mean official-test F1 of **63.86%**, with **0.41-point** sample standard deviation; the stronger unseen-product matching result above uses the separately trained RoBERTa checkpoint. Index-only search latency excludes query encoding and should not be quoted as end-to-end API latency. Quality on officially judged pairs does not measure precision over every unjudged retrieval result.
 
+## Controlled neural comparison
+
+Nine runs compare plain RoBERTa, a Ditto deletion-MixDA adaptation, and an identifier-evidence prefix with the same examples, six epochs, optimizer and three paired seeds. Ditto uses an extra encoder pass, so this is not a compute-matched comparison or a reproduction of the full paper.
+
+| Method | Mean test F1 | Sample SD |
+|---|---:|---:|
+| Plain RoBERTa | 72.55% | 0.87 points |
+| Ditto MixDA adaptation | 73.85% | 1.32 points |
+| Identifier evidence | 71.92% | 1.46 points |
+
+Validation selected `roberta-41` at **73.56 test F1**. The predeclared validation-selected nine-model ensemble reached **74.20 F1 / 83.29 AP**, at nine forward passes. The identifier-prefix hypothesis did not improve F1. These results do not justify replacing the extensively audited single-model browser release. All seeds, thresholds, uncertainty intervals and unfavorable results are retained in [the controlled study](reports/controlled-study.md). The test was previously observed; this is a paired replication, not a blind discovery set.
+
 ## Resume wording
 
 - Built CatalogGraph, a product identity ML service over **200,000 offers**; trained a supervised bi-encoder and hybrid retrieval pipeline that improved **recall@20 from 85.43% to 92.60%** on a development-pair-disjoint WDC audit.
 - Fine-tuned and deployed a **125M-parameter RoBERTa** matcher locally in the browser; achieved **73.03 F1 versus 60.24** for the strongest tested feature baseline on 4,500 unseen-product pairs while skipping **59.8% of neural calls**; added Shopify CSV review, editable groups, undo, and export.
 
-- Designed a constraint-aware adaptive review policy that recovered **4.66× / 2.68× more same-product relationships** on camera / notebook catalogs at fixed review and neural-call budgets in offline perfect-feedback replay; shipped the same queue logic in the live app.
+- Designed a constraint-aware adaptive review policy that recovered **4.66× / 2.68× more same-product relationships** on camera / notebook catalogs within the standard candidate pool at fixed review and neural-call budgets in offline perfect-feedback replay; shipped the same queue logic in the live app.
 
 Use the linked reports to explain the datasets and metric definitions. These claims describe this project and these public benchmarks.
 

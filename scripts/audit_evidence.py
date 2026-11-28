@@ -31,19 +31,21 @@ if (root/'reports/controlled-neural.json').exists():names.append('controlled-neu
 if (root/'reports/runtime-ablation.json').exists():names.append('runtime-ablation')
 reports={name:read('reports/'+name+'.json') for name in names}
 if (root/'reports/balanced-review.json').exists():reports['balanced-review']=read('reports/balanced-review.json')
+if (root/'reports/expanded-adaptive.json').exists():reports['expanded-adaptive']=read('reports/expanded-adaptive.json')
 for name,value in reports.items():walk(value,name)
 browser=reports['browser-wasm-v2'];close(browser['calls_saved_fraction'],1-browser['neural_calls']/browser['full']['n'],'saved calls')
 close(browser['paired_browser_vs_portable_f1']['delta'],browser['gated']['f1']-reports['portable-classifier']['test']['f1'],'browser baseline delta')
 for category,variants in reports['progressive-review']['categories'].items():
     policies={**variants,'targeted':reports['impact-refinement']['categories'][category]}
     if 'balanced-review' in reports:policies['balanced']=reports['balanced-review']['categories'][category]
+    if 'expanded-adaptive' in reports:policies.update({'expanded-'+k:v for k,v in reports['expanded-adaptive']['categories'][category].items()})
     for name,result in policies.items():
         last=result['curve'][-1];audit=result['coverage_audit'];assert sum(audit['per_entity_pairs'].values())==last['implied_positive_pairs']
         close(audit['top_entity_pair_share'],max(audit['per_entity_pairs'].values())/last['implied_positive_pairs'],category+'/'+name+' concentration')
         for point in result['curve']:
             assert 0<=point['correct_reviews']<=point['reviews']
-            if name.startswith('progressive') or name in ['targeted','balanced']:assert point['neural_calls']<=512
-            if name.startswith('cheap'):assert point['neural_calls']==0
+            if 'progressive' in name or name.endswith(('targeted','balanced')):assert point['neural_calls']<=512
+            if 'cheap' in name:assert point['neural_calls']==0
         checks.append(category+'/'+name+' replay totals')
 for result in reports['quick-ranking-optimization']['results']:
     assert all(r['max_score_error']==0 for r in result['runs'])

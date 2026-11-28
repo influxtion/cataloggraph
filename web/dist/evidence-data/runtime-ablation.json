@@ -1,0 +1,114 @@
+{
+  "sample_pairs": 512,
+  "seed": 2026,
+  "sample_positive": 54,
+  "threads": 2,
+  "repetitions": 3,
+  "runs": [
+    {
+      "order": [
+        "pytorch_fp32",
+        "onnx_fp32",
+        "onnx_int8",
+        "onnx_int8_gate"
+      ],
+      "pytorch_fp32": {
+        "seconds": 72.40298319997964,
+        "max_probability_error": 3.30805778503418e-05
+      },
+      "onnx_fp32": {
+        "seconds": 53.435292800015304,
+        "max_probability_error": 1.6987323760986328e-05
+      },
+      "onnx_int8": {
+        "seconds": 20.56616099999519,
+        "max_probability_error": 0.0
+      },
+      "onnx_int8_gate": {
+        "seconds": 8.351664399990113,
+        "max_probability_error": 0.0
+      }
+    },
+    {
+      "order": [
+        "onnx_int8_gate",
+        "onnx_int8",
+        "onnx_fp32",
+        "pytorch_fp32"
+      ],
+      "onnx_int8_gate": {
+        "seconds": 8.193532100005541,
+        "max_probability_error": 0.0
+      },
+      "onnx_int8": {
+        "seconds": 20.142402900004527,
+        "max_probability_error": 0.0
+      },
+      "onnx_fp32": {
+        "seconds": 52.48912100002053,
+        "max_probability_error": 1.6987323760986328e-05
+      },
+      "pytorch_fp32": {
+        "seconds": 67.3264782000042,
+        "max_probability_error": 3.30805778503418e-05
+      }
+    },
+    {
+      "order": [
+        "pytorch_fp32",
+        "onnx_fp32",
+        "onnx_int8",
+        "onnx_int8_gate"
+      ],
+      "pytorch_fp32": {
+        "seconds": 68.00884019999648,
+        "max_probability_error": 3.30805778503418e-05
+      },
+      "onnx_fp32": {
+        "seconds": 51.70276400001603,
+        "max_probability_error": 1.6987323760986328e-05
+      },
+      "onnx_int8": {
+        "seconds": 20.1629654999997,
+        "max_probability_error": 0.0
+      },
+      "onnx_int8_gate": {
+        "seconds": 8.167366600013338,
+        "max_probability_error": 0.0
+      }
+    }
+  ],
+  "median_seconds": {
+    "pytorch_fp32": 68.00884019999648,
+    "onnx_fp32": 52.48912100002053,
+    "onnx_int8": 20.1629654999997,
+    "onnx_int8_gate": 8.193532100005541
+  },
+  "combined_speedup": 8.300308019779466,
+  "quantization_speedup_same_backend": 2.6032441011725838,
+  "gate_speedup_same_model": 2.4608392636902057,
+  "includes": [
+    "fresh features for gated arm",
+    "tokenization",
+    "model scoring"
+  ],
+  "excludes": [
+    "model loading",
+    "retrieval",
+    "browser",
+    "HTTP"
+  ],
+  "batch_sizes": {
+    "pytorch_fp32": 16,
+    "all_onnx": 1
+  },
+  "runtime": {
+    "torch": "2.6.0+cu124",
+    "onnxruntime": "1.32.0",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "fp32_onnx_sha256": "bbc3562a911eb30631d7abf720ee7a5cd9bfe2b38dfd2c309253788b123f450c",
+  "int8_onnx_sha256": "7d8b261950da45271acbd4708850ca856d3740f96754cb31b25b1b322a18aace",
+  "gate_threshold": 0.12490004106331867,
+  "load_note": "Started after the nine-run GPU experiment report existed; unrelated operating-system work may still occur."
+}

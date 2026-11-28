@@ -1,0 +1,485 @@
+{
+  "selection": "roberta-41",
+  "trials": {
+    "roberta-17": {
+      "n": 4500,
+      "positives": 500,
+      "tp": 393,
+      "fp": 198,
+      "fn": 107,
+      "tn": 3802,
+      "precision": 0.6649746192893401,
+      "recall": 0.786,
+      "f1": 0.7204399633363886,
+      "average_precision": 0.7854508187907879,
+      "threshold": 0.9574452638626099,
+      "validation": {
+        "arm": "roberta",
+        "seed": 17,
+        "epoch": 4,
+        "seconds": 208.54443539999193,
+        "loss": 0.07583957570630805,
+        "n": 1569,
+        "positives": 250,
+        "tp": 183,
+        "fp": 58,
+        "fn": 67,
+        "tn": 1261,
+        "precision": 0.7593360995850622,
+        "recall": 0.732,
+        "f1": 0.745417515274949,
+        "average_precision": 0.8183522091405693,
+        "threshold": 0.9574452638626099
+      },
+      "training": {
+        "seconds": 1232.6741380000021,
+        "checkpoint_sha256": "21ce39e010e190c39cf171bdd4387779ff85ab0e811059734b71b5591ef8b69a"
+      }
+    },
+    "roberta-41": {
+      "n": 4500,
+      "positives": 500,
+      "tp": 395,
+      "fp": 179,
+      "fn": 105,
+      "tn": 3821,
+      "precision": 0.6881533101045296,
+      "recall": 0.79,
+      "f1": 0.7355679702048417,
+      "average_precision": 0.7975730601586403,
+      "threshold": 0.8954234719276428,
+      "validation": {
+        "arm": "roberta",
+        "seed": 41,
+        "epoch": 4,
+        "seconds": 197.9049315000011,
+        "loss": 0.07947059879512607,
+        "n": 1569,
+        "positives": 250,
+        "tp": 185,
+        "fp": 60,
+        "fn": 65,
+        "tn": 1259,
+        "precision": 0.7551020408163265,
+        "recall": 0.74,
+        "f1": 0.7474747474747474,
+        "average_precision": 0.8333256402228926,
+        "threshold": 0.8954234719276428
+      },
+      "training": {
+        "seconds": 1206.0152023999835,
+        "checkpoint_sha256": "e4e781a539ec36de10641b31417f1149153ccdb1384ceddd7b28a73399f6c678"
+      }
+    },
+    "roberta-73": {
+      "n": 4500,
+      "positives": 500,
+      "tp": 429,
+      "fp": 262,
+      "fn": 71,
+      "tn": 3738,
+      "precision": 0.6208393632416788,
+      "recall": 0.858,
+      "f1": 0.7204030226700252,
+      "average_precision": 0.8036288747369107,
+      "threshold": 0.0034543373622000217,
+      "validation": {
+        "arm": "roberta",
+        "seed": 73,
+        "epoch": 6,
+        "seconds": 195.35399910001433,
+        "loss": 0.03212184832833643,
+        "n": 1569,
+        "positives": 250,
+        "tp": 199,
+        "fp": 87,
+        "fn": 51,
+        "tn": 1232,
+        "precision": 0.6958041958041958,
+        "recall": 0.796,
+        "f1": 0.7425373134328359,
+        "average_precision": 0.829852569468319,
+        "threshold": 0.0034543373622000217
+      },
+      "training": {
+        "seconds": 1197.9345718999975,
+        "checkpoint_sha256": "e7cf080bd8a9fbed401e849812235376aed03563c6aa21cfa3a4c4ac359f74cc"
+      }
+    },
+    "ditto-17": {
+      "n": 4500,
+      "positives": 500,
+      "tp": 411,
+      "fp": 208,
+      "fn": 89,
+      "tn": 3792,
+      "precision": 0.6639741518578353,
+      "recall": 0.822,
+      "f1": 0.7345844504021447,
+      "average_precision": 0.7921182087889452,
+      "threshold": 0.7368295192718506,
+      "validation": {
+        "arm": "ditto",
+        "seed": 17,
+        "epoch": 4,
+        "seconds": 329.57921980001265,
+        "loss": 0.09301237169944099,
+        "n": 1569,
+        "positives": 250,
+        "tp": 189,
+        "fp": 71,
+        "fn": 61,
+        "tn": 1248,
+        "precision": 0.7269230769230769,
+        "recall": 0.756,
+        "f1": 0.7411764705882354,
+        "average_precision": 0.8261742704341697,
+        "threshold": 0.7368295192718506
+      },
+      "training": {
+        "seconds": 1991.2980394999904,
+        "checkpoint_sha256": "1b36ed2055ae1b6208146dbf063869de18225a529c8581ba6016f9953b88d77a"
+      }
+    },
+    "ditto-41": {
+      "n": 4500,
+      "positives": 500,
+      "tp": 405,
+      "fp": 208,
+      "fn": 95,
+      "tn": 3792,
+      "precision": 0.6606851549755302,
+      "recall": 0.81,
+      "f1": 0.7277628032345013,
+      "average_precision": 0.8037619094600241,
+      "threshold": 0.22559988498687744,
+      "validation": {
+        "arm": "ditto",
+        "seed": 41,
+        "epoch": 2,
+        "seconds": 342.42135790002067,
+        "loss": 0.17094356084445772,
+        "n": 1569,
+        "positives": 250,
+        "tp": 188,
+        "fp": 74,
+        "fn": 62,
+        "tn": 1245,
+        "precision": 0.7175572519083969,
+        "recall": 0.752,
+        "f1": 0.7343750000000001,
+        "average_precision": 0.8041280980462655,
+        "threshold": 0.22559988498687744
+      },
+      "training": {
+        "seconds": 2032.5926976000192,
+        "checkpoint_sha256": "e6d5c6a83f5edc3755eeb3afcd415c2e3bfd7b507a60aa1a10005f113eb13fa0"
+      }
+    },
+    "ditto-73": {
+      "n": 4500,
+      "positives": 500,
+      "tp": 403,
+      "fp": 167,
+      "fn": 97,
+      "tn": 3833,
+      "precision": 0.7070175438596491,
+      "recall": 0.806,
+      "f1": 0.7532710280373831,
+      "average_precision": 0.7843583196744928,
+      "threshold": 0.9969711303710938,
+      "validation": {
+        "arm": "ditto",
+        "seed": 73,
+        "epoch": 4,
+        "seconds": 329.821420399996,
+        "loss": 0.08833357088459566,
+        "n": 1569,
+        "positives": 250,
+        "tp": 189,
+        "fp": 50,
+        "fn": 61,
+        "tn": 1269,
+        "precision": 0.7907949790794979,
+        "recall": 0.756,
+        "f1": 0.7730061349693252,
+        "average_precision": 0.8212549333178284,
+        "threshold": 0.9969711303710938
+      },
+      "training": {
+        "seconds": 2001.6606350000075,
+        "checkpoint_sha256": "02a41a9a22404cfdfde70fee6af77a9f2f830bd840c380ceb0ecc4f7fb3aed70"
+      }
+    },
+    "identifier-17": {
+      "n": 4500,
+      "positives": 500,
+      "tp": 424,
+      "fp": 267,
+      "fn": 76,
+      "tn": 3733,
+      "precision": 0.613603473227207,
+      "recall": 0.848,
+      "f1": 0.7120067170445004,
+      "average_precision": 0.7903738352340194,
+      "threshold": 0.010517532005906105,
+      "validation": {
+        "arm": "identifier",
+        "seed": 17,
+        "epoch": 5,
+        "seconds": 195.41474160001962,
+        "loss": 0.051988586561813564,
+        "n": 1569,
+        "positives": 250,
+        "tp": 199,
+        "fp": 88,
+        "fn": 51,
+        "tn": 1231,
+        "precision": 0.6933797909407665,
+        "recall": 0.796,
+        "f1": 0.7411545623836125,
+        "average_precision": 0.8173223227350249,
+        "threshold": 0.010517532005906105
+      },
+      "training": {
+        "seconds": 1205.2663935000019,
+        "checkpoint_sha256": "703d73a1ee432827597d8819014339a4c2c196dd6bef0f2754cdb6ca24d08c58"
+      }
+    },
+    "identifier-41": {
+      "n": 4500,
+      "positives": 500,
+      "tp": 436,
+      "fp": 293,
+      "fn": 64,
+      "tn": 3707,
+      "precision": 0.598079561042524,
+      "recall": 0.872,
+      "f1": 0.709519934906428,
+      "average_precision": 0.8055055641964722,
+      "threshold": 0.00483383983373642,
+      "validation": {
+        "arm": "identifier",
+        "seed": 41,
+        "epoch": 3,
+        "seconds": 193.1211485999811,
+        "loss": 0.10095024898247748,
+        "n": 1569,
+        "positives": 250,
+        "tp": 200,
+        "fp": 92,
+        "fn": 50,
+        "tn": 1227,
+        "precision": 0.684931506849315,
+        "recall": 0.8,
+        "f1": 0.7380073800738007,
+        "average_precision": 0.8236335147328041,
+        "threshold": 0.00483383983373642
+      },
+      "training": {
+        "seconds": 1161.2014013000007,
+        "checkpoint_sha256": "14af884fefa344a2231db21e440280426ebec4999c5f4750268e9fe2d657fd3e"
+      }
+    },
+    "identifier-73": {
+      "n": 4500,
+      "positives": 500,
+      "tp": 386,
+      "fp": 163,
+      "fn": 114,
+      "tn": 3837,
+      "precision": 0.7030965391621129,
+      "recall": 0.772,
+      "f1": 0.7359389895138227,
+      "average_precision": 0.8037183063895708,
+      "threshold": 0.7628142237663269,
+      "validation": {
+        "arm": "identifier",
+        "seed": 73,
+        "epoch": 2,
+        "seconds": 193.81199570000172,
+        "loss": 0.1649429569827763,
+        "n": 1569,
+        "positives": 250,
+        "tp": 179,
+        "fp": 57,
+        "fn": 71,
+        "tn": 1262,
+        "precision": 0.7584745762711864,
+        "recall": 0.716,
+        "f1": 0.7366255144032922,
+        "average_precision": 0.8138077974211227,
+        "threshold": 0.7628142237663269
+      },
+      "training": {
+        "seconds": 1162.956355799979,
+        "checkpoint_sha256": "d610e9fa998197ed8b5bf9e3e75e808a7d5ef42bbd27c1da7c5d4982db38bd12"
+      }
+    }
+  },
+  "methods": {
+    "roberta": {
+      "mean_f1": 0.7254703187370851,
+      "sd_f1": 0.008744842195627184,
+      "seeds": [
+        17,
+        41,
+        73
+      ]
+    },
+    "ditto": {
+      "mean_f1": 0.7385394272246764,
+      "sd_f1": 0.013206012433685688,
+      "seeds": [
+        17,
+        41,
+        73
+      ]
+    },
+    "identifier": {
+      "mean_f1": 0.7191552138215838,
+      "sd_f1": 0.014588261247184504,
+      "seeds": [
+        17,
+        41,
+        73
+      ]
+    }
+  },
+  "protocol": "Matched backbone, optimizer, serialization fields, seed, training pairs, six epochs and validation selection. Ditto arm adds deletion MixDA; identifier arm adds deterministic title evidence. Previously observed test, not a blind new benchmark.",
+  "ensemble_selection": "all_nine",
+  "ensembles": {
+    "roberta": {
+      "n": 4500,
+      "positives": 500,
+      "tp": 407,
+      "fp": 177,
+      "fn": 93,
+      "tn": 3823,
+      "precision": 0.696917808219178,
+      "recall": 0.814,
+      "f1": 0.7509225092250923,
+      "average_precision": 0.8084294397359877,
+      "threshold": 0.6302736401557922,
+      "model_count": 3,
+      "validation": {
+        "n": 1569,
+        "positives": 250,
+        "tp": 187,
+        "fp": 57,
+        "fn": 63,
+        "tn": 1262,
+        "precision": 0.7663934426229508,
+        "recall": 0.748,
+        "f1": 0.757085020242915,
+        "average_precision": 0.841666480300616,
+        "threshold": 0.6302736401557922
+      },
+      "note": "Arithmetic probability mean; incurs one forward pass per member, not the single-model browser runtime."
+    },
+    "ditto": {
+      "n": 4500,
+      "positives": 500,
+      "tp": 428,
+      "fp": 232,
+      "fn": 72,
+      "tn": 3768,
+      "precision": 0.6484848484848484,
+      "recall": 0.856,
+      "f1": 0.7379310344827585,
+      "average_precision": 0.8225579999476899,
+      "threshold": 0.35708698630332947,
+      "model_count": 3,
+      "validation": {
+        "n": 1569,
+        "positives": 250,
+        "tp": 200,
+        "fp": 77,
+        "fn": 50,
+        "tn": 1242,
+        "precision": 0.7220216606498195,
+        "recall": 0.8,
+        "f1": 0.759013282732448,
+        "average_precision": 0.8319042627730693,
+        "threshold": 0.35708698630332947
+      },
+      "note": "Arithmetic probability mean; incurs one forward pass per member, not the single-model browser runtime."
+    },
+    "identifier": {
+      "n": 4500,
+      "positives": 500,
+      "tp": 410,
+      "fp": 202,
+      "fn": 90,
+      "tn": 3798,
+      "precision": 0.6699346405228758,
+      "recall": 0.82,
+      "f1": 0.737410071942446,
+      "average_precision": 0.8169552435125577,
+      "threshold": 0.34470483660697937,
+      "model_count": 3,
+      "validation": {
+        "n": 1569,
+        "positives": 250,
+        "tp": 190,
+        "fp": 70,
+        "fn": 60,
+        "tn": 1249,
+        "precision": 0.7307692307692307,
+        "recall": 0.76,
+        "f1": 0.7450980392156863,
+        "average_precision": 0.8272964396916265,
+        "threshold": 0.34470483660697937
+      },
+      "note": "Arithmetic probability mean; incurs one forward pass per member, not the single-model browser runtime."
+    },
+    "all_nine": {
+      "n": 4500,
+      "positives": 500,
+      "tp": 430,
+      "fp": 229,
+      "fn": 70,
+      "tn": 3771,
+      "precision": 0.6525037936267072,
+      "recall": 0.86,
+      "f1": 0.7420189818809318,
+      "average_precision": 0.8329354038762624,
+      "threshold": 0.3645012378692627,
+      "model_count": 9,
+      "validation": {
+        "n": 1569,
+        "positives": 250,
+        "tp": 198,
+        "fp": 72,
+        "fn": 52,
+        "tn": 1247,
+        "precision": 0.7333333333333333,
+        "recall": 0.792,
+        "f1": 0.7615384615384616,
+        "average_precision": 0.8448834161064821,
+        "threshold": 0.3645012378692627
+      },
+      "note": "Arithmetic probability mean; incurs one forward pass per member, not the single-model browser runtime."
+    }
+  },
+  "identifier_vs_roberta": {
+    "seed": 17,
+    "f1_delta": -0.008433246291888241,
+    "paired_95_interval": [
+      -0.02958107414906206,
+      0.013143458306446268
+    ],
+    "groups": 500,
+    "caveat": "Left-entity grouping; shared right entities can retain dependence."
+  },
+  "identifier_vs_ditto": {
+    "seed": 17,
+    "f1_delta": -0.022577733357644347,
+    "paired_95_interval": [
+      -0.04536821073700007,
+      0.0006929893197907804
+    ],
+    "groups": 500,
+    "caveat": "Left-entity grouping; shared right entities can retain dependence."
+  }
+}

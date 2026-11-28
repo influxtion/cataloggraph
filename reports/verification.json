@@ -1,9 +1,16 @@
 {
   "automated_tests": {
-    "command": "python -m pytest -q",
-    "passed": 41,
-    "failed": 0,
-    "seconds": 9.07,
+    "python": {
+      "command": "python -m pytest -q",
+      "passed": 41,
+      "failed": 0,
+      "seconds": 8.02
+    },
+    "javascript": {
+      "command": "cd web && npm test",
+      "passed": 12,
+      "failed": 0
+    },
     "warning": "Starlette deprecates the installed httpx TestClient transport; tests pass."
   },
   "functional_checks": {
@@ -18,12 +25,30 @@
     "unseen": "246320e",
     "source_bytes_verified_against_both_manifests": true
   },
-  "ci": "GitHub Actions workflow is configured; remote CI has not been run",
-  "packaging": {
-    "runtime_archive_crc": "passed, 118 files",
-    "runtime_bytes": 1647575364,
-    "runtime_sha256": "95176a6e2d1c06063df8ce71eb8784825b5232b811a4d0d5b14c0f8965a67d4c",
-    "wheel_matches_final_source": true
+  "ci": {
+    "verified_commit": "c4ab860",
+    "result": "GitHub Actions tests and Pages deployment passed; final release is checked again after publication."
   },
-  "final_browser": "Audited 92.60% recall@20 and 73.45% unseen F1 visibly match reports; 133 development repeats disclosed; no console errors"
+  "packaging": {
+    "native_inference": "reports/inference-release.json; local ZIP CRC and remote SHA-256/size verified",
+    "controlled_checkpoints": "reports/controlled-artifacts.json; all nine completed and remote SHA-256/size verified",
+    "numerical_evidence": "scripts/package_evidence.py creates a per-file SHA-256 manifest; reports/evidence-release.json identifies the archive"
+  },
+  "final_browser": {
+    "workspace": "5,000-listing import, fast ranking, actual neural refinement, targeted coverage, edit invalidation, persisted review/undo, cancellation and responsive controls verified. No console errors.",
+    "evidence": "Three-seed means, validation-selected ensemble, four-arm runtime and standard/expanded category/budget controls verified against reports. At 390px viewport the document had no horizontal overflow; no console errors.",
+    "full_wasm": "All 4,500 test pairs executed; reports/browser-wasm-v2.json",
+    "tokenizer": "6,069 exact token-ID comparisons; reports/full-tokenizer-audit.json"
+  },
+  "numerical_audit": {
+    "command": "python scripts/audit_evidence.py --raw",
+    "passed": 76,
+    "report": "reports/evidence-audit.json"
+  },
+  "controlled_training": {
+    "completed_runs": 9,
+    "cloud_spend_usd": 0,
+    "report": "reports/controlled-neural.json"
+  },
+  "runtime": "Four pipelines, same 512 pairs, three alternating repetitions, two CPU threads, after GPU training completed; reports/runtime-ablation.json"
 }

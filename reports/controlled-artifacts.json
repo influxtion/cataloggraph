@@ -38,5 +38,10 @@
     "url": "https://github.com/influxtion/cataloggraph/releases/download/controlled-checkpoints-v1/identifier-41.pt",
     "sha256": "14af884fefa344a2231db21e440280426ebec4999c5f4750268e9fe2d657fd3e",
     "bytes": 498658310
+  },
+  "identifier-73": {
+    "url": "https://github.com/influxtion/cataloggraph/releases/download/controlled-checkpoints-v1/identifier-73.pt",
+    "sha256": "d610e9fa998197ed8b5bf9e3e75e808a7d5ef42bbd27c1da7c5d4982db38bd12",
+    "bytes": 498658310
   }
 }

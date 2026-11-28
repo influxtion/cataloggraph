@@ -17,3 +17,5 @@ fastapi==0.165.0
 uvicorn==0.54.0
 httpx==0.28.1
 matplotlib==3.10.9
+onnx==1.23.2
+onnxruntime==1.32.0
