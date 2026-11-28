@@ -1,0 +1,10 @@
+{
+  "url": "https://raw.githubusercontent.com/merialdo/research.alaska/fb452aef32cd648eae4bcbdc984789b7f6f07960/camera.tar.gz",
+  "sha256": "2c22d05c7e161d788c4366eff68f9cf40fa59d50317beb7fbb6f2081818c1e44",
+  "assignments": 3865,
+  "duplicate_assignments": 0,
+  "ambiguous_excluded": [],
+  "missing_excluded": [],
+  "records": 3865,
+  "entities": 103
+}

@@ -1,0 +1,10 @@
+{
+  "validation": {
+    "pairs": 1569,
+    "mismatches": []
+  },
+  "test": {
+    "pairs": 4500,
+    "mismatches": []
+  }
+}

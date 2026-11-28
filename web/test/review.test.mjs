@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {importCSV,candidates,decide,groups,edit,exportCSV} from '../src/review-core.js';
+import {importCSV,candidates,decide,groups,edit,exportCSV,unresolvedEdges,edgeKey} from '../src/review-core.js';
 const records=[{id:'a',title:'Dell U2412M monitor',brand:'Dell'},{id:'b',title:'Dell U2412M 24 inch',brand:'Dell'},{id:'c',title:'Dell U2414H monitor',brand:'Dell'}];
 const state=()=>({records,decisions:[],revision:1});
 test('Shopify variants inherit product fields; image rows do not invent listings',()=>{
@@ -30,4 +30,12 @@ test('retrieval is label blind, bounded, deterministic and finds identifier matc
 test('CSV export preserves variants, escapes spreadsheet formulas and quotes',()=>{
  const s=state(); s.records=[{id:'a',title:'=HYPERLINK("bad")'}];
  assert.ok(exportCSV(s).includes("'=HYPERLINK"));
+});
+
+test('confirmed transitive matches leave the queue, then reappear after an edit',()=>{
+ let s=decide(state(),'a','b','match');s=decide(s,'b','c','match');
+ const edges=[{a:'a',b:'c',key:edgeKey('a','c')}];
+ assert.equal(unresolvedEdges(s.records,s.decisions,edges).length,0);
+ s=edit(s,'b',{title:'Replacement item'});
+ assert.equal(unresolvedEdges(s.records,s.decisions,edges).length,1);
 });

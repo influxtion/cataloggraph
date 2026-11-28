@@ -11,6 +11,7 @@ from cataloggraph.unseen import read
 from cataloggraph.metrics import classification,operating_threshold
 from cataloggraph.data import write_json
 from cataloggraph.benchmark import publish_freeze
+from cataloggraph.checkpoint import restore
 
 root=Path('experiments/controlled-evaluation');root.mkdir(parents=True,exist_ok=True)
 trials=[(arm,seed,Path('experiments/identifier-v1' if arm=='identifier' else 'experiments/controlled-v1')/f'{arm}-{seed}') for arm in ['roberta','ditto','identifier'] for seed in CONFIG['seeds']]
@@ -28,11 +29,13 @@ for arm,seed,folder in trials:
     if out.exists():p=np.load(out)
     else:
         model=Matcher().to(device)
-        model.load_state_dict(torch.load(folder/'model.pt',map_location=device,weights_only=True))
+        checkpoint=restore(folder)
+        model.load_state_dict(torch.load(checkpoint,map_location=device,weights_only=True))
         p=predict(model,tokenizer,strings(items,arm),device)
         np.save(out,p)
         del model;gc.collect()
         if device=='cuda':torch.cuda.empty_cache()
+        if (folder/'remote.json').exists():checkpoint.unlink()
     metrics=classification(y,p,selection[key]['threshold'])
     report['trials'][key]=dict(**metrics,validation=selection[key],training=json.loads((folder/'complete.json').read_text()))
     print(key,json.dumps(metrics),flush=True)

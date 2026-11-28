@@ -120,6 +120,12 @@ export function decide(state, a, b, action) {
   return {...state,decisions,revision:state.revision+1};
 }
 
+export function unresolvedEdges(records,decisions,edges) {
+  const valid=validDecisions(records,decisions),reviewed=new Set(valid.map(d=>d.key));
+  const component=new Map();groups(records,valid).forEach((g,i)=>g.forEach(id=>component.set(id,i)));
+  return edges.filter(e=>!reviewed.has(e.key)&&component.get(e.a)!==component.get(e.b));
+}
+
 export function edit(state,id,patch) {
   const records=state.records.map(r=>r.id===id?{...r,...patch,id}:r);
   if(records.some(r=>!r.title.trim())) throw new Error('A product title cannot be empty.');

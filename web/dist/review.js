@@ -1,4 +1,4 @@
-import {importCSV,candidates,canonical,contentKey,edgeKey,codes,groups,decide,edit,exportCSV,validDecisions} from './review-core.js';
+import {importCSV,candidates,canonical,contentKey,edgeKey,codes,groups,decide,edit,exportCSV,validDecisions,unresolvedEdges} from './review-core.js';
 import {gateScore} from './gate.js';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag); if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -14,7 +14,7 @@ function call(type,data={}){
 }
 function byId(){return recordMap;}
 function scored(edge){return state.scores[edge.content];}
-function queue(){const reviewed=new Set(validDecisions(state.records,state.decisions).map(d=>d.key));return edges.filter(e=>!reviewed.has(e.key)).sort((a,b)=>(scored(b)?.probability??-1)-(scored(a)?.probability??-1)||b.retrieval-a.retrieval);}
+function queue(){return unresolvedEdges(state.records,state.decisions,edges).sort((a,b)=>(scored(b)?.probability??-1)-(scored(a)?.probability??-1)||b.retrieval-a.retrieval);}
 function recompute(){recordMap=new Map(state.records.map(r=>[r.id,r]));edges=candidates(state.records).map(e=>({...e,content:contentKey(recordMap.get(e.a),recordMap.get(e.b))}));selected=null;render();}
 function render(){
   const g=groups(state.records,state.decisions).filter(g=>g.length>1);

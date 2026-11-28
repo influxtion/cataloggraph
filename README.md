@@ -2,9 +2,13 @@
 
 **Find the same product across messy merchant catalogs, then decide which matches can safely become a cluster.**
 
-CatalogGraph is a working product identity service and reproducible ML study. It combines lexical and learned retrieval over 200,000 real product listings, inexpensive pair models, a fine-tuned cross-encoder, and graph clustering with a limited verification budget. A browser explorer exposes the evidence, mistakes, baselines, and compute tradeoffs.
+CatalogGraph combines learned retrieval over 200,000 real offers with a trained RoBERTa matcher and a working catalog review application. Import a Shopify CSV, run the model locally in your browser, confirm product groups, edit listings, undo decisions, and export reviewed assignments. Catalog contents stay on your device.
 
-[Open the hosted explorer](https://cataloggraph-lab-a21f8e.bonnymonad7.chatgpt.site) — owner-private preview with recorded benchmark evidence. Live inference runs through the local API described below.
+[Open the live workspace](https://influxtion.github.io/cataloggraph/review.html) · [Explore the research](https://influxtion.github.io/cataloggraph/) · [Download trained browser weights](https://github.com/influxtion/cataloggraph/releases/tag/browser-v0.2)
+
+The browser app executes the actual 125M-parameter matcher in a Web Worker through ONNX Runtime Web. Per-channel int8 weights occupy 126 MB. A portable gradient-boosted gate skips 59.8% of neural calls on the unseen-product test, retaining 73.37 F1 versus 73.57 for the full int8 model in native ONNX inference. The combined native CPU pipeline measured 8.29× faster than the original FP32 pipeline on 512 fixed pairs, with fresh tokenization and feature extraction. These are native CPU results; the complete WebAssembly evaluation is recorded separately. [Accuracy and call counts](reports/browser-cascade.json) · [Timing protocol and repetitions](reports/browser-runtime.json)
+
+The live workspace's sparse candidate generation processed 5,000 real WDC listings into 40,368 candidate pairs in a median 1.55 seconds in Node, including content cache keys. That measurement excludes rendering and model scoring. Confirmed groups remove redundant questions, explicit different-product decisions block conflicting merges, and edits invalidate only affected evidence. [Scale measurements](reports/browser-catalog-scale.json)
 
 The motivation comes from [Shopify's cross-store catalog engineering](https://shopify.engineering/catalog-clustering-part-ii): candidate retrieval, tiered pair scoring, and cluster decisions address different parts of the identity problem. This project implements those ideas at a laptop-sized scale using public benchmarks. Its exact-product labels differ from Shopify's product-and-variant grouping semantics. It is neither a Shopify integration nor a reproduction of their internal models.
 
@@ -68,6 +72,23 @@ Use the linked reports to explain the datasets and metric definitions. These cla
 
 ## Run the explorer
 
+The public browser workspace needs no account or local API. First use downloads approximately 120 MiB of weights. Its CSV workflow accepts up to 5,000 listings; it does not modify a Shopify store.
+
+To run the same live app locally, install Node.js 22 and Python, then:
+
+```powershell
+gh release download browser-v0.2 --repo influxtion/cataloggraph --pattern browser-models-v0.2.zip
+python -m zipfile -e browser-models-v0.2.zip web/dist
+cd web
+npm ci
+npm test
+npm run build
+cd ..
+python -m http.server 4173 --bind 127.0.0.1 --directory web/dist
+```
+
+Open `http://127.0.0.1:4173/review.html`. The release asset can also be downloaded manually. Its SHA-256 is recorded in [the release manifest](reports/browser-release.json); the worker checks every weight chunk before inference. The runtime comparison at `/parity.html` shows numerical differences against native ONNX on eight validation fixtures. Full tokenizer parity checks and the browser workflow tests run in CI. Native and WebAssembly quantized kernels need not produce identical scores.
+
 On the prepared Windows checkout, run `./run_local.ps1` to start the existing Python environment, then open `http://127.0.0.1:8000/explorer/`. This starts live inference and full-corpus search with the local artifacts.
 
 The recorded explorer requires only Python and contains the small illustrated examples and aggregate reports:
@@ -76,7 +97,7 @@ The recorded explorer requires only Python and contains the small illustrated ex
 python -m http.server 4173 --bind 127.0.0.1 --directory web/dist
 ```
 
-Open `http://127.0.0.1:4173/`. Recorded results are explicitly labeled. Live model calls require the local API and model artifacts.
+Open `http://127.0.0.1:4173/` for the research explorer. Its recorded results are explicitly labeled. The explorer's full-corpus search and automatic graph rebuilds use the local API; the separate browser review workspace runs its own model locally.
 
 ## Install the ML service
 
@@ -192,7 +213,7 @@ The demonstration catalog rebuild is intentionally capped at 2,000 listings beca
 | `api.py`, `servingsearch.py`, `servingstore.py` | Local API, full-corpus vector search, versioned SQLite snapshots and pair cache |
 | `tests/` | Inference, graph-budget, metric, cache and catalog invariants |
 | `reports/` | Protocols, results, audits and figures |
-| `web/dist/` | Dependency-free evidence explorer |
+| `web/src/`, `web/dist/` | Browser inference worker, catalog review workflow, and research explorer |
 
 ## Data and research credits
 
@@ -200,6 +221,6 @@ The demonstration catalog rebuild is intentionally capped at 2,000 listings beca
 - [WDC Products](https://webdatacommons.org/largescaleproductcorpus/wdc-products/) supplies the unseen-product evaluation. WDC Block derives from this family; they are not independent datasets.
 - [ALASKA](https://github.com/merialdo/research.alaska) supplies independently collected monitor listings and identity annotations. The data audit removes exact duplicate annotations and ambiguous identities before partitioning.
 - [SC-Block](https://arxiv.org/abs/2303.03132) motivates learned blocking. CatalogGraph uses observed-pair losses and is not an exact SC-Block reproduction.
-- [Ditto](https://arxiv.org/abs/2004.00584) motivates joint transformer matching. CatalogGraph uses a smaller MiniLM backbone and its own training recipe.
+- [Ditto](https://arxiv.org/abs/2004.00584) motivates joint transformer matching. The original graph transfer model uses MiniLM; the stronger unseen-product model uses RoBERTa. The controlled comparison reimplements Ditto's deletion MixDA with a shared RoBERTa backbone and training budget; it is an adaptation, not an exact reproduction of the paper's training schedule.
 
 All metrics are public-benchmark measurements. No Shopify merchant data, revenue lift, production traffic, or industry-leading performance is claimed. Downloaded datasets and pretrained models retain their upstream terms; the project does not relicense them.

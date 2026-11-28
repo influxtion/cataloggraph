@@ -1,0 +1,10 @@
+{
+  "url": "https://raw.githubusercontent.com/merialdo/research.alaska/fb452aef32cd648eae4bcbdc984789b7f6f07960/notebook.tar.gz",
+  "sha256": "659d2350b8106faa032bc942689afab616b9d34fabd73c332b9b6d9364be7a59",
+  "assignments": 1143,
+  "duplicate_assignments": 0,
+  "ambiguous_excluded": [],
+  "missing_excluded": [],
+  "records": 1143,
+  "entities": 208
+}
