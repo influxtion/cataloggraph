@@ -1,0 +1,89 @@
+{
+  "data": {
+    "source": "https://data.dws.informatik.uni-mannheim.de/largescaleproductcorpus/data/wdc-block/wdcproducts80cc20rnd050un_block_m_train_l.zip",
+    "sha256": "09dcd8e331f7a916c417bd244fbc40f3e058067ddd4423694649cfcc289f047f",
+    "bytes": 39945100,
+    "records": {
+      "tableA": 5000,
+      "tableB": 200000
+    },
+    "train_labels": {
+      "1": 6454,
+      "0": 10502
+    },
+    "validation_labels": {
+      "1": 3226,
+      "0": 5250
+    },
+    "text_features": [
+      "brand",
+      "title",
+      "description"
+    ]
+  },
+  "runtime": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "torch": "2.6.0+cu124",
+    "transformers": "4.48.3",
+    "cuda": "12.4",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "faiss": "1.16.0"
+  },
+  "training": {
+    "steps": 9,
+    "pairs_per_step": 16,
+    "precision": "FP32",
+    "max_length": 96,
+    "objective": "binary cross entropy on scaled cosine scores for two jointly fine-tuned MiniLM passes using shared weights",
+    "finite_losses": [
+      0.38788124918937683,
+      0.42572420835494995,
+      0.6349402666091919,
+      0.4648268520832062,
+      0.4515473544597626,
+      0.2367631047964096,
+      0.33968615531921387,
+      0.4115435481071472,
+      0.6277258396148682
+    ],
+    "parameter_max_abs_change": 0.0001799650490283966,
+    "timed_pairs": 128,
+    "seconds_after_one_warmup_step": 0.4470687000139151,
+    "pairs_per_second": 286.30946428594973,
+    "peak_allocated_MiB": 835.88037109375,
+    "peak_reserved_MiB": 870.0
+  },
+  "retrieval": {
+    "method": "CPU Faiss IndexHNSWFlat M=32, inner product on normalized vectors, efSearch=64",
+    "reference_records": 2048,
+    "query_records": 64,
+    "k": 10,
+    "valid_ids_returned": 640,
+    "reference_encode_seconds": 0.9370724000036716,
+    "reference_records_per_second": 2185.5301682046934
+  },
+  "cross_encoder": {
+    "architecture": "Joint left/right tokenization, pretrained MiniLM backbone plus new two-class head",
+    "steps": 6,
+    "pairs_per_step": 16,
+    "precision": "FP32",
+    "max_length_seen": 256,
+    "losses": [
+      0.6964406371116638,
+      0.694226861000061,
+      0.6908882856369019,
+      0.6897733211517334,
+      0.6767336130142212,
+      0.6931203007698059
+    ],
+    "finite_classifier_gradients_all_steps": true,
+    "classifier_max_abs_change": 0.00011820439249277115,
+    "backbone_max_abs_change": 0.00011997856199741364,
+    "timed_pairs": 80,
+    "seconds_after_one_warmup_step": 0.3926791000121739,
+    "pairs_per_second": 203.72869347393288,
+    "peak_allocated_MiB": 936.43310546875,
+    "peak_reserved_MiB": 1044.0
+  }
+}

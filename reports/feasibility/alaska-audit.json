@@ -1,0 +1,63 @@
+{
+  "source": "https://raw.githubusercontent.com/merialdo/research.alaska/fb452aef32cd648eae4bcbdc984789b7f6f07960/monitor.tar.gz",
+  "source_page": "https://github.com/merialdo/research.alaska",
+  "archive_sha256": "9084b8998d5afa283865dfcf8e1f3cc4137f6befbe431903a4d83df4b3f7b45d",
+  "label_file_in_archive": "monitor/monitor_ground_truths/monitor_entity_resolution_gt.csv",
+  "raw": {
+    "rows": 2342,
+    "unique_listings": 2273,
+    "unique_entities": 232,
+    "repeated_identical_assignment_rows": 60,
+    "listings_assigned_multiple_entities": 9,
+    "labeled_listings_with_missing_json": 0
+  },
+  "evaluation_cohort": {
+    "construction": "Restrict to labeled listings, collapse exact duplicate assignments, exclude listings assigned multiple different entities.",
+    "unique_listings": 2264,
+    "entities": 231,
+    "source_domains": 26,
+    "groups_with_at_least_three_listings": 196,
+    "singletons": 9,
+    "median_group_size": 10,
+    "largest_group_size": 25,
+    "all_possible_unordered_pairs": 2561716,
+    "gold_positive_unordered_pairs": 12904,
+    "same_source_gold_positive_pairs": 3756,
+    "cross_source_gold_positive_pairs": 9148,
+    "listings_with_nonempty_page_title": 2264
+  },
+  "optional_entity_disjoint_split": {
+    "protocol": "Sort entity IDs by SHA-256 of 'alaska-audit-v1/' plus the entity ID. Use the first floor(n / 4) IDs for calibration; the remainder form the test catalog. Construct and score each catalog separately.",
+    "calibration": {
+      "unique_listings": 540,
+      "entities": 57,
+      "source_domains": 26,
+      "groups_with_at_least_three_listings": 42,
+      "singletons": 6,
+      "median_group_size": 10,
+      "largest_group_size": 25,
+      "all_possible_unordered_pairs": 145530,
+      "gold_positive_unordered_pairs": 3321,
+      "same_source_gold_positive_pairs": 1123,
+      "cross_source_gold_positive_pairs": 2198
+    },
+    "test": {
+      "unique_listings": 1724,
+      "entities": 174,
+      "source_domains": 26,
+      "groups_with_at_least_three_listings": 154,
+      "singletons": 3,
+      "median_group_size": 11.0,
+      "largest_group_size": 20,
+      "all_possible_unordered_pairs": 1485226,
+      "gold_positive_unordered_pairs": 9583,
+      "same_source_gold_positive_pairs": 2633,
+      "cross_source_gold_positive_pairs": 6950
+    }
+  },
+  "interpretation": [
+    "Manually curated monitor product identity from ALASKA. Counts describe graph evaluation support, not matching accuracy or a Shopify production workload.",
+    "Graphs may include different listings from the same source. For a cross-store performance claim, additionally report the cross-source subset.",
+    "Exclude identity labels, source-specific file IDs and ground-truth schema mappings from model features. Restrict unseen evaluation to data excluded from tuning."
+  ]
+}

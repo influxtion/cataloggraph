@@ -1,0 +1,173 @@
+{
+  "method": "Recorded requests to the frozen WDC dense reference index",
+  "queries": [
+    {
+      "query": "Logitech M185 wireless mouse",
+      "method": "Frozen MiniLM + Faiss HNSW",
+      "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "index_sha256": "9fa067e5de4a59d96d5152a088898d301225af9f01ae6efb0cee55f7d142c52d",
+      "catalog_size": 200000,
+      "cold_index": true,
+      "results": [
+        {
+          "id": "2640",
+          "title": "Logitech Wireless Laser Mouse M705",
+          "brand": "",
+          "source": "",
+          "rank": 1,
+          "cosine_similarity": 0.8357133865356445
+        },
+        {
+          "id": "10082",
+          "title": "Mouse Wireless LOGITECH M280 Negru",
+          "brand": "",
+          "source": "",
+          "rank": 2,
+          "cosine_similarity": 0.8087079524993896
+        },
+        {
+          "id": "548",
+          "title": "Logitech M705 Marathon Wireless Mouse 910-001949",
+          "brand": "",
+          "source": "",
+          "rank": 3,
+          "cosine_similarity": 0.7969490885734558
+        },
+        {
+          "id": "112017",
+          "title": "Logitech M171 muis RF Wireless Optical 1000 DPI Ambidextrous blauw",
+          "brand": "",
+          "source": "",
+          "rank": 4,
+          "cosine_similarity": 0.7460719347000122
+        },
+        {
+          "id": "28380",
+          "title": "Logitech M171 Wireless Mouse - Red",
+          "brand": "",
+          "source": "",
+          "rank": 5,
+          "cosine_similarity": 0.7457597255706787
+        }
+      ],
+      "timing_ms": {
+        "index_ready": 2579.256199998781,
+        "encode": 9456.341399985831,
+        "faiss_search": 0.6266999989748001,
+        "service_total": 12036.261900007958
+      }
+    },
+    {
+      "query": "Canon EOS Rebel camera",
+      "method": "Frozen MiniLM + Faiss HNSW",
+      "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "index_sha256": "9fa067e5de4a59d96d5152a088898d301225af9f01ae6efb0cee55f7d142c52d",
+      "catalog_size": 200000,
+      "cold_index": false,
+      "results": [
+        {
+          "id": "3063",
+          "title": "Canon EOS Rebel SL3 Kit",
+          "brand": "",
+          "source": "",
+          "rank": 1,
+          "cosine_similarity": 0.7145435810089111
+        },
+        {
+          "id": "1739",
+          "title": "Canon EOS Rebel SL3 DSLR Camera with 18-55mm STM Lens [Black]",
+          "brand": "",
+          "source": "",
+          "rank": 2,
+          "cosine_similarity": 0.7082532048225403
+        },
+        {
+          "id": "432",
+          "title": "Canon EOS Rebel SL3 with EF-S 18-55mm STM Lens Kit (Black)",
+          "brand": "",
+          "source": "",
+          "rank": 3,
+          "cosine_similarity": 0.6999737024307251
+        },
+        {
+          "id": "119788",
+          "title": "Canon EOS 4000D Rebel T100 18MP Digital SLR Camera + 18-55mm Lens + 32GB Bundle",
+          "brand": "",
+          "source": "",
+          "rank": 4,
+          "cosine_similarity": 0.686446487903595
+        },
+        {
+          "id": "2729",
+          "title": "Canon EOS Rebel SL3 DSLR Camera Body with EF-S 18-55mm IS STM Lens Kit - Black",
+          "brand": "",
+          "source": "",
+          "rank": 5,
+          "cosine_similarity": 0.6736664772033691
+        }
+      ],
+      "timing_ms": {
+        "index_ready": 0.0043000036384910345,
+        "encode": 11.074700014432892,
+        "faiss_search": 0.39149998337961733,
+        "service_total": 11.497100000269711
+      }
+    },
+    {
+      "query": "Samsung Galaxy Tab 3",
+      "method": "Frozen MiniLM + Faiss HNSW",
+      "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "index_sha256": "9fa067e5de4a59d96d5152a088898d301225af9f01ae6efb0cee55f7d142c52d",
+      "catalog_size": 200000,
+      "cold_index": false,
+      "results": [
+        {
+          "id": "125404",
+          "title": "Samsung T800 Galaxy Tab S Orjinal Batarya Pil",
+          "brand": "",
+          "source": "",
+          "rank": 1,
+          "cosine_similarity": 0.6881934404373169
+        },
+        {
+          "id": "187816",
+          "title": "SAMSUNG SM-T580 GALAXY TAB A 10.1\\\"",
+          "brand": "",
+          "source": "",
+          "rank": 2,
+          "cosine_similarity": 0.6388633847236633
+        },
+        {
+          "id": "131015",
+          "title": "Tablette Samsung Galaxy Tab 2 P3110 7\\\" 8Go Wifi Noir",
+          "brand": "",
+          "source": "",
+          "rank": 3,
+          "cosine_similarity": 0.638583242893219
+        },
+        {
+          "id": "176786",
+          "title": "Samsung Galaxy Tab S6 - Gray",
+          "brand": "Samsung",
+          "source": "",
+          "rank": 4,
+          "cosine_similarity": 0.6318044662475586
+        },
+        {
+          "id": "184834",
+          "title": "Samsung Galaxy Tab 10.1\\\" SM-T580-16GB Black-Octa-Core,1.6GHz-2GB Ram,Android 6.0",
+          "brand": "",
+          "source": "",
+          "rank": 5,
+          "cosine_similarity": 0.6309216022491455
+        }
+      ],
+      "timing_ms": {
+        "index_ready": 0.002300017513334751,
+        "encode": 8.93109999014996,
+        "faiss_search": 1.347100012935698,
+        "service_total": 10.308600001735613
+      }
+    }
+  ]
+}

@@ -1,2 +1,2 @@
 # Frozen experiment manifests hash exact source bytes, including line endings.
-* -text
+* -text whitespace=trailing-space,space-before-tab,cr-at-eol

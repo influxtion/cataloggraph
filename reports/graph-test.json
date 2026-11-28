@@ -1,0 +1,2664 @@
+{
+  "split": "test",
+  "records": 1724,
+  "candidate_coverage": {
+    "candidates": 36627,
+    "all_possible": 1485226,
+    "gold": 9583,
+    "retained": 7586,
+    "recall": 0.7916101429614943,
+    "cross_source_gold": 6950,
+    "cross_source_retained": 5007,
+    "cross_source_recall": 0.720431654676259
+  },
+  "pair_scorers": {
+    "raw_cheap": {
+      "average_precision": 0.7328602687991161,
+      "roc_auc": 0.9125123659230543,
+      "brier": 0.10058941549466656
+    },
+    "raw_neural": {
+      "average_precision": 0.6109006099980959,
+      "roc_auc": 0.8806821615590377,
+      "brier": 0.26326788766594383
+    },
+    "calibrated_cheap": {
+      "average_precision": 0.9839719720212445,
+      "roc_auc": 0.9922705417533233,
+      "brier": 0.018604545324235642
+    },
+    "verified_joint": {
+      "average_precision": 0.9880390648945375,
+      "roc_auc": 0.9957487125146205,
+      "brier": 0.01580560545733491
+    }
+  },
+  "runs": [
+    {
+      "policy": "connected_components",
+      "budget": 0,
+      "calls": 0,
+      "metrics": {
+        "all_pairs": {
+          "tp": 8724,
+          "fp": 294,
+          "fn": 859,
+          "predicted": 9018,
+          "gold": 9583,
+          "precision": 0.9673985362608117,
+          "recall": 0.9103620995512888,
+          "f1": 0.9380140852642331
+        },
+        "cross_source": {
+          "tp": 6357,
+          "fp": 193,
+          "fn": 593,
+          "predicted": 6550,
+          "gold": 6950,
+          "precision": 0.9705343511450382,
+          "recall": 0.9146762589928058,
+          "f1": 0.9417777777777778
+        },
+        "b3": {
+          "precision": 0.9816378130763281,
+          "recall": 0.8989442458706733,
+          "f1": 0.938472915229386
+        },
+        "clusters": 277,
+        "singleton_fraction": 0.06844547563805105,
+        "largest_wrong_cluster": 26,
+        "cluster_size_histogram": {
+          "1": 118,
+          "2": 17,
+          "3": 4,
+          "4": 6,
+          "5": 2,
+          "6": 4,
+          "7": 3,
+          "8": 7,
+          "9": 23,
+          "10": 17,
+          "11": 21,
+          "12": 13,
+          "13": 11,
+          "14": 3,
+          "15": 7,
+          "16": 7,
+          "17": 5,
+          "18": 5,
+          "19": 2,
+          "20": 1,
+          "26": 1
+        }
+      }
+    },
+    {
+      "policy": "lexical_components",
+      "budget": 0,
+      "calls": 0,
+      "metrics": {
+        "all_pairs": {
+          "tp": 8923,
+          "fp": 1000,
+          "fn": 660,
+          "predicted": 9923,
+          "gold": 9583,
+          "precision": 0.8992240249924418,
+          "recall": 0.9311280392361474,
+          "f1": 0.9148979801086845
+        },
+        "cross_source": {
+          "tp": 6441,
+          "fp": 14,
+          "fn": 509,
+          "predicted": 6455,
+          "gold": 6950,
+          "precision": 0.9978311386522076,
+          "recall": 0.9267625899280576,
+          "f1": 0.9609847071988065
+        },
+        "b3": {
+          "precision": 0.9650817087011982,
+          "recall": 0.9264260753971664,
+          "f1": 0.9453589008155491
+        },
+        "clusters": 207,
+        "singleton_fraction": 0.026102088167053363,
+        "largest_wrong_cluster": 44,
+        "cluster_size_histogram": {
+          "1": 45,
+          "2": 14,
+          "3": 4,
+          "4": 6,
+          "5": 4,
+          "6": 4,
+          "7": 3,
+          "8": 5,
+          "9": 21,
+          "10": 23,
+          "11": 20,
+          "12": 13,
+          "13": 13,
+          "14": 4,
+          "15": 6,
+          "16": 11,
+          "17": 4,
+          "18": 3,
+          "19": 2,
+          "20": 1,
+          "44": 1
+        }
+      }
+    },
+    {
+      "policy": "uncertainty",
+      "budget": 0,
+      "calls": 0,
+      "metrics": {
+        "all_pairs": {
+          "tp": 8667,
+          "fp": 1063,
+          "fn": 916,
+          "predicted": 9730,
+          "gold": 9583,
+          "precision": 0.8907502569373072,
+          "recall": 0.9044140665762287,
+          "f1": 0.8975301610314296
+        },
+        "cross_source": {
+          "tp": 6172,
+          "fp": 435,
+          "fn": 778,
+          "predicted": 6607,
+          "gold": 6950,
+          "precision": 0.9341607386105646,
+          "recall": 0.8880575539568345,
+          "f1": 0.9105259275650955
+        },
+        "b3": {
+          "precision": 0.9427379091855452,
+          "recall": 0.9104848130897242,
+          "f1": 0.9263306981079668
+        },
+        "clusters": 214,
+        "singleton_fraction": 0.02842227378190255,
+        "largest_wrong_cluster": 31,
+        "cluster_size_histogram": {
+          "1": 49,
+          "2": 16,
+          "3": 7,
+          "4": 6,
+          "5": 5,
+          "6": 3,
+          "7": 5,
+          "8": 9,
+          "9": 18,
+          "10": 15,
+          "11": 19,
+          "12": 16,
+          "13": 12,
+          "14": 4,
+          "15": 9,
+          "16": 8,
+          "17": 3,
+          "18": 4,
+          "19": 3,
+          "23": 1,
+          "26": 1,
+          "31": 1
+        }
+      }
+    },
+    {
+      "policy": "uncertainty",
+      "budget": 64,
+      "calls": 64,
+      "metrics": {
+        "all_pairs": {
+          "tp": 8637,
+          "fp": 592,
+          "fn": 946,
+          "predicted": 9229,
+          "gold": 9583,
+          "precision": 0.9358543720879835,
+          "recall": 0.9012835229051446,
+          "f1": 0.9182436742504784
+        },
+        "cross_source": {
+          "tp": 6146,
+          "fp": 87,
+          "fn": 804,
+          "predicted": 6233,
+          "gold": 6950,
+          "precision": 0.9860420343333868,
+          "recall": 0.88431654676259,
+          "f1": 0.9324129560797998
+        },
+        "b3": {
+          "precision": 0.9693241163940566,
+          "recall": 0.9080679530742564,
+          "f1": 0.9376966916545502
+        },
+        "clusters": 222,
+        "singleton_fraction": 0.02842227378190255,
+        "largest_wrong_cluster": 31,
+        "cluster_size_histogram": {
+          "1": 49,
+          "2": 20,
+          "3": 8,
+          "4": 6,
+          "5": 6,
+          "6": 3,
+          "7": 4,
+          "8": 9,
+          "9": 19,
+          "10": 17,
+          "11": 22,
+          "12": 17,
+          "13": 11,
+          "14": 6,
+          "15": 8,
+          "16": 6,
+          "17": 4,
+          "18": 4,
+          "19": 2,
+          "31": 1
+        }
+      }
+    },
+    {
+      "policy": "uncertainty",
+      "budget": 128,
+      "calls": 128,
+      "metrics": {
+        "all_pairs": {
+          "tp": 8614,
+          "fp": 582,
+          "fn": 969,
+          "predicted": 9196,
+          "gold": 9583,
+          "precision": 0.9367116137451066,
+          "recall": 0.89888343942398,
+          "f1": 0.9174077426913041
+        },
+        "cross_source": {
+          "tp": 6127,
+          "fp": 86,
+          "fn": 823,
+          "predicted": 6213,
+          "gold": 6950,
+          "precision": 0.986158055689683,
+          "recall": 0.8815827338129496,
+          "f1": 0.930942794195852
+        },
+        "b3": {
+          "precision": 0.9697511835264601,
+          "recall": 0.9052643954563135,
+          "f1": 0.9363988531491458
+        },
+        "clusters": 224,
+        "singleton_fraction": 0.029002320185614848,
+        "largest_wrong_cluster": 31,
+        "cluster_size_histogram": {
+          "1": 50,
+          "2": 21,
+          "3": 8,
+          "4": 6,
+          "5": 6,
+          "6": 3,
+          "7": 4,
+          "8": 9,
+          "9": 19,
+          "10": 18,
+          "11": 22,
+          "12": 16,
+          "13": 12,
+          "14": 5,
+          "15": 8,
+          "16": 6,
+          "17": 4,
+          "18": 4,
+          "19": 2,
+          "31": 1
+        }
+      }
+    },
+    {
+      "policy": "uncertainty",
+      "budget": 256,
+      "calls": 256,
+      "metrics": {
+        "all_pairs": {
+          "tp": 8608,
+          "fp": 572,
+          "fn": 975,
+          "predicted": 9180,
+          "gold": 9583,
+          "precision": 0.9376906318082788,
+          "recall": 0.8982573306897631,
+          "f1": 0.917550498321164
+        },
+        "cross_source": {
+          "tp": 6124,
+          "fp": 85,
+          "fn": 826,
+          "predicted": 6209,
+          "gold": 6950,
+          "precision": 0.9863101948784023,
+          "recall": 0.8811510791366907,
+          "f1": 0.9307698153355118
+        },
+        "b3": {
+          "precision": 0.9702494285142642,
+          "recall": 0.9035629260054242,
+          "f1": 0.935719535063219
+        },
+        "clusters": 226,
+        "singleton_fraction": 0.030162412993039442,
+        "largest_wrong_cluster": 31,
+        "cluster_size_histogram": {
+          "1": 52,
+          "2": 21,
+          "3": 8,
+          "4": 7,
+          "5": 5,
+          "6": 3,
+          "7": 4,
+          "8": 9,
+          "9": 19,
+          "10": 18,
+          "11": 22,
+          "12": 17,
+          "13": 11,
+          "14": 5,
+          "15": 8,
+          "16": 6,
+          "17": 4,
+          "18": 4,
+          "19": 2,
+          "31": 1
+        }
+      }
+    },
+    {
+      "policy": "uncertainty",
+      "budget": 512,
+      "calls": 512,
+      "metrics": {
+        "all_pairs": {
+          "tp": 8605,
+          "fp": 564,
+          "fn": 978,
+          "predicted": 9169,
+          "gold": 9583,
+          "precision": 0.9384883847747846,
+          "recall": 0.8979442763226547,
+          "f1": 0.917768771331058
+        },
+        "cross_source": {
+          "tp": 6124,
+          "fp": 84,
+          "fn": 826,
+          "predicted": 6208,
+          "gold": 6950,
+          "precision": 0.9864690721649485,
+          "recall": 0.8811510791366907,
+          "f1": 0.9308405532755738
+        },
+        "b3": {
+          "precision": 0.9706273375348647,
+          "recall": 0.9026928563998557,
+          "f1": 0.935428301745693
+        },
+        "clusters": 227,
+        "singleton_fraction": 0.03074245939675174,
+        "largest_wrong_cluster": 31,
+        "cluster_size_histogram": {
+          "1": 53,
+          "2": 21,
+          "3": 8,
+          "4": 7,
+          "5": 5,
+          "6": 3,
+          "7": 4,
+          "8": 9,
+          "9": 19,
+          "10": 18,
+          "11": 23,
+          "12": 16,
+          "13": 11,
+          "14": 5,
+          "15": 8,
+          "16": 6,
+          "17": 4,
+          "18": 4,
+          "19": 2,
+          "31": 1
+        }
+      }
+    },
+    {
+      "policy": "impact",
+      "budget": 0,
+      "calls": 0,
+      "metrics": {
+        "all_pairs": {
+          "tp": 8667,
+          "fp": 1063,
+          "fn": 916,
+          "predicted": 9730,
+          "gold": 9583,
+          "precision": 0.8907502569373072,
+          "recall": 0.9044140665762287,
+          "f1": 0.8975301610314296
+        },
+        "cross_source": {
+          "tp": 6172,
+          "fp": 435,
+          "fn": 778,
+          "predicted": 6607,
+          "gold": 6950,
+          "precision": 0.9341607386105646,
+          "recall": 0.8880575539568345,
+          "f1": 0.9105259275650955
+        },
+        "b3": {
+          "precision": 0.9427379091855452,
+          "recall": 0.9104848130897242,
+          "f1": 0.9263306981079668
+        },
+        "clusters": 214,
+        "singleton_fraction": 0.02842227378190255,
+        "largest_wrong_cluster": 31,
+        "cluster_size_histogram": {
+          "1": 49,
+          "2": 16,
+          "3": 7,
+          "4": 6,
+          "5": 5,
+          "6": 3,
+          "7": 5,
+          "8": 9,
+          "9": 18,
+          "10": 15,
+          "11": 19,
+          "12": 16,
+          "13": 12,
+          "14": 4,
+          "15": 9,
+          "16": 8,
+          "17": 3,
+          "18": 4,
+          "19": 3,
+          "23": 1,
+          "26": 1,
+          "31": 1
+        }
+      }
+    },
+    {
+      "policy": "impact",
+      "budget": 64,
+      "calls": 64,
+      "metrics": {
+        "all_pairs": {
+          "tp": 8647,
+          "fp": 606,
+          "fn": 936,
+          "predicted": 9253,
+          "gold": 9583,
+          "precision": 0.9345077272236032,
+          "recall": 0.9023270374621726,
+          "f1": 0.9181354852410278
+        },
+        "cross_source": {
+          "tp": 6156,
+          "fp": 87,
+          "fn": 794,
+          "predicted": 6243,
+          "gold": 6950,
+          "precision": 0.9860643921191735,
+          "recall": 0.8857553956834532,
+          "f1": 0.9332221632683999
+        },
+        "b3": {
+          "precision": 0.9678663607949402,
+          "recall": 0.9085513250773499,
+          "f1": 0.937271345520546
+        },
+        "clusters": 220,
+        "singleton_fraction": 0.02842227378190255,
+        "largest_wrong_cluster": 31,
+        "cluster_size_histogram": {
+          "1": 49,
+          "2": 17,
+          "3": 8,
+          "4": 7,
+          "5": 6,
+          "6": 3,
+          "7": 4,
+          "8": 9,
+          "9": 19,
+          "10": 17,
+          "11": 21,
+          "12": 17,
+          "13": 12,
+          "14": 5,
+          "15": 9,
+          "16": 7,
+          "17": 3,
+          "18": 4,
+          "19": 2,
+          "31": 1
+        }
+      }
+    },
+    {
+      "policy": "impact",
+      "budget": 128,
+      "calls": 128,
+      "metrics": {
+        "all_pairs": {
+          "tp": 8637,
+          "fp": 584,
+          "fn": 946,
+          "predicted": 9221,
+          "gold": 9583,
+          "precision": 0.9366663051729748,
+          "recall": 0.9012835229051446,
+          "f1": 0.9186343331206126
+        },
+        "cross_source": {
+          "tp": 6146,
+          "fp": 83,
+          "fn": 804,
+          "predicted": 6229,
+          "gold": 6950,
+          "precision": 0.9866752287686628,
+          "recall": 0.88431654676259,
+          "f1": 0.932695955687078
+        },
+        "b3": {
+          "precision": 0.9694081050135986,
+          "recall": 0.9080679530742564,
+          "f1": 0.9377359885055853
+        },
+        "clusters": 222,
+        "singleton_fraction": 0.02842227378190255,
+        "largest_wrong_cluster": 31,
+        "cluster_size_histogram": {
+          "1": 49,
+          "2": 20,
+          "3": 8,
+          "4": 6,
+          "5": 6,
+          "6": 3,
+          "7": 4,
+          "8": 9,
+          "9": 19,
+          "10": 17,
+          "11": 21,
+          "12": 17,
+          "13": 12,
+          "14": 6,
+          "15": 9,
+          "16": 6,
+          "17": 3,
+          "18": 4,
+          "19": 2,
+          "31": 1
+        }
+      }
+    },
+    {
+      "policy": "impact",
+      "budget": 256,
+      "calls": 256,
+      "metrics": {
+        "all_pairs": {
+          "tp": 8617,
+          "fp": 592,
+          "fn": 966,
+          "predicted": 9209,
+          "gold": 9583,
+          "precision": 0.9357150613530242,
+          "recall": 0.8991964937910883,
+          "f1": 0.917092379736058
+        },
+        "cross_source": {
+          "tp": 6127,
+          "fp": 87,
+          "fn": 823,
+          "predicted": 6214,
+          "gold": 6950,
+          "precision": 0.9859993562922433,
+          "recall": 0.8815827338129496,
+          "f1": 0.9308720753570343
+        },
+        "b3": {
+          "precision": 0.9693241163940566,
+          "recall": 0.906134465061882,
+          "f1": 0.9366647692090824
+        },
+        "clusters": 223,
+        "singleton_fraction": 0.02842227378190255,
+        "largest_wrong_cluster": 31,
+        "cluster_size_histogram": {
+          "1": 49,
+          "2": 21,
+          "3": 8,
+          "4": 6,
+          "5": 6,
+          "6": 3,
+          "7": 4,
+          "8": 9,
+          "9": 19,
+          "10": 18,
+          "11": 22,
+          "12": 16,
+          "13": 11,
+          "14": 6,
+          "15": 8,
+          "16": 6,
+          "17": 4,
+          "18": 4,
+          "19": 2,
+          "31": 1
+        }
+      }
+    },
+    {
+      "policy": "impact",
+      "budget": 512,
+      "calls": 512,
+      "metrics": {
+        "all_pairs": {
+          "tp": 8617,
+          "fp": 592,
+          "fn": 966,
+          "predicted": 9209,
+          "gold": 9583,
+          "precision": 0.9357150613530242,
+          "recall": 0.8991964937910883,
+          "f1": 0.917092379736058
+        },
+        "cross_source": {
+          "tp": 6127,
+          "fp": 87,
+          "fn": 823,
+          "predicted": 6214,
+          "gold": 6950,
+          "precision": 0.9859993562922433,
+          "recall": 0.8815827338129496,
+          "f1": 0.9308720753570343
+        },
+        "b3": {
+          "precision": 0.9693241163940566,
+          "recall": 0.906134465061882,
+          "f1": 0.9366647692090824
+        },
+        "clusters": 223,
+        "singleton_fraction": 0.02842227378190255,
+        "largest_wrong_cluster": 31,
+        "cluster_size_histogram": {
+          "1": 49,
+          "2": 21,
+          "3": 8,
+          "4": 6,
+          "5": 6,
+          "6": 3,
+          "7": 4,
+          "8": 9,
+          "9": 19,
+          "10": 18,
+          "11": 22,
+          "12": 16,
+          "13": 11,
+          "14": 6,
+          "15": 8,
+          "16": 6,
+          "17": 4,
+          "18": 4,
+          "19": 2,
+          "31": 1
+        }
+      }
+    },
+    {
+      "policy": "all_candidates",
+      "budget": 36627,
+      "calls": 36627,
+      "metrics": {
+        "all_pairs": {
+          "tp": 8592,
+          "fp": 409,
+          "fn": 991,
+          "predicted": 9001,
+          "gold": 9583,
+          "precision": 0.9545606043772914,
+          "recall": 0.8965877073985182,
+          "f1": 0.9246663796814464
+        },
+        "cross_source": {
+          "tp": 6131,
+          "fp": 62,
+          "fn": 819,
+          "predicted": 6193,
+          "gold": 6950,
+          "precision": 0.9899886969158728,
+          "recall": 0.8821582733812949,
+          "f1": 0.9329681199117401
+        },
+        "b3": {
+          "precision": 0.9729269975584975,
+          "recall": 0.9029134277434993,
+          "f1": 0.9366136249764496
+        },
+        "clusters": 229,
+        "singleton_fraction": 0.03074245939675174,
+        "largest_wrong_cluster": 25,
+        "cluster_size_histogram": {
+          "1": 53,
+          "2": 20,
+          "3": 11,
+          "4": 7,
+          "5": 6,
+          "6": 2,
+          "7": 4,
+          "8": 8,
+          "9": 20,
+          "10": 19,
+          "11": 22,
+          "12": 15,
+          "13": 12,
+          "14": 5,
+          "15": 8,
+          "16": 7,
+          "17": 3,
+          "18": 4,
+          "19": 2,
+          "25": 1
+        }
+      }
+    }
+  ],
+  "primary": {
+    "budget": 256,
+    "impact_fp": 87,
+    "uncertainty_fp": 85,
+    "fp_reduction_fraction": -0.0235294117647058,
+    "cross_source_recall_difference": 0.00043165467625894127,
+    "target_fp_reduction": 0.25,
+    "recall_margin": 0.01,
+    "met": false,
+    "paired_uncertainty": {
+      "method": "Paired percentile bootstrap over connected components of both predictions and gold. Conditional on this catalog, retrieval, and fitted models.",
+      "unit_count": 150,
+      "units_with_different_fp": 1,
+      "units_with_different_tp": 1,
+      "leave_one_unit_out_fp_difference_range": [
+        0,
+        2
+      ],
+      "largest_unit_listings": 183,
+      "draws": 2000,
+      "seed": 1327,
+      "delta": "impact minus uncertainty",
+      "interval_level": 0.95,
+      "fp_difference_interval": [
+        0.0,
+        6.0
+      ],
+      "recall_difference_interval": [
+        0.0,
+        0.001463652626443324
+      ]
+    },
+    "query_overlap": {
+      "shared": 193,
+      "impact_only": 63,
+      "uncertainty_only": 63
+    },
+    "query_composition": {
+      "uncertainty": {
+        "internal_seed_audits": 44,
+        "deferred_merge_evidence": 212,
+        "median_cross_source_exposure": 81.0,
+        "verified_veto_pairs": 115
+      },
+      "impact": {
+        "internal_seed_audits": 24,
+        "deferred_merge_evidence": 232,
+        "median_cross_source_exposure": 111.0,
+        "verified_veto_pairs": 103
+      }
+    }
+  },
+  "seed_clusters": 214,
+  "seed_missed_links": [
+    {
+      "candidate": "absent",
+      "code_evidence": "agree",
+      "missed_cross_source_pairs": 379
+    },
+    {
+      "candidate": "absent",
+      "code_evidence": "alternate_agreement",
+      "missed_cross_source_pairs": 146
+    },
+    {
+      "candidate": "absent",
+      "code_evidence": "conflict",
+      "missed_cross_source_pairs": 71
+    },
+    {
+      "candidate": "absent",
+      "code_evidence": "missing",
+      "missed_cross_source_pairs": 25
+    },
+    {
+      "candidate": "retrieved",
+      "code_evidence": "agree",
+      "missed_cross_source_pairs": 99
+    },
+    {
+      "candidate": "retrieved",
+      "code_evidence": "alternate_agreement",
+      "missed_cross_source_pairs": 34
+    },
+    {
+      "candidate": "retrieved",
+      "code_evidence": "conflict",
+      "missed_cross_source_pairs": 23
+    },
+    {
+      "candidate": "retrieved",
+      "code_evidence": "missing",
+      "missed_cross_source_pairs": 1
+    }
+  ],
+  "primary_missed_links": [
+    {
+      "candidate": "absent",
+      "code_evidence": "agree",
+      "missed_cross_source_pairs": 391
+    },
+    {
+      "candidate": "absent",
+      "code_evidence": "alternate_agreement",
+      "missed_cross_source_pairs": 148
+    },
+    {
+      "candidate": "absent",
+      "code_evidence": "conflict",
+      "missed_cross_source_pairs": 73
+    },
+    {
+      "candidate": "absent",
+      "code_evidence": "missing",
+      "missed_cross_source_pairs": 25
+    },
+    {
+      "candidate": "retrieved",
+      "code_evidence": "agree",
+      "missed_cross_source_pairs": 101
+    },
+    {
+      "candidate": "retrieved",
+      "code_evidence": "alternate_agreement",
+      "missed_cross_source_pairs": 34
+    },
+    {
+      "candidate": "retrieved",
+      "code_evidence": "conflict",
+      "missed_cross_source_pairs": 40
+    },
+    {
+      "candidate": "retrieved",
+      "code_evidence": "missing",
+      "missed_cross_source_pairs": 11
+    }
+  ],
+  "entity_support_at_primary": {
+    "ENTITY#001": {
+      "listings": 4,
+      "sources": 1,
+      "positive_pairs": 6,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 6,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#002": {
+      "listings": 17,
+      "sources": 7,
+      "positive_pairs": 136,
+      "cross_source_positive_pairs": 110,
+      "recovered_pairs": 120,
+      "recovered_cross_source_pairs": 94
+    },
+    "ENTITY#003": {
+      "listings": 7,
+      "sources": 2,
+      "positive_pairs": 21,
+      "cross_source_positive_pairs": 12,
+      "recovered_pairs": 9,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#004": {
+      "listings": 8,
+      "sources": 3,
+      "positive_pairs": 28,
+      "cross_source_positive_pairs": 17,
+      "recovered_pairs": 21,
+      "recovered_cross_source_pairs": 11
+    },
+    "ENTITY#005": {
+      "listings": 8,
+      "sources": 5,
+      "positive_pairs": 28,
+      "cross_source_positive_pairs": 25,
+      "recovered_pairs": 28,
+      "recovered_cross_source_pairs": 25
+    },
+    "ENTITY#007": {
+      "listings": 1,
+      "sources": 1,
+      "positive_pairs": 0,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 0,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#009": {
+      "listings": 15,
+      "sources": 2,
+      "positive_pairs": 105,
+      "cross_source_positive_pairs": 56,
+      "recovered_pairs": 105,
+      "recovered_cross_source_pairs": 56
+    },
+    "ENTITY#011": {
+      "listings": 12,
+      "sources": 2,
+      "positive_pairs": 66,
+      "cross_source_positive_pairs": 32,
+      "recovered_pairs": 46,
+      "recovered_cross_source_pairs": 16
+    },
+    "ENTITY#012": {
+      "listings": 15,
+      "sources": 2,
+      "positive_pairs": 105,
+      "cross_source_positive_pairs": 36,
+      "recovered_pairs": 91,
+      "recovered_cross_source_pairs": 33
+    },
+    "ENTITY#013": {
+      "listings": 14,
+      "sources": 6,
+      "positive_pairs": 91,
+      "cross_source_positive_pairs": 62,
+      "recovered_pairs": 78,
+      "recovered_cross_source_pairs": 49
+    },
+    "ENTITY#014": {
+      "listings": 11,
+      "sources": 3,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 38,
+      "recovered_pairs": 25,
+      "recovered_cross_source_pairs": 13
+    },
+    "ENTITY#015": {
+      "listings": 14,
+      "sources": 1,
+      "positive_pairs": 91,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 91,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#016": {
+      "listings": 11,
+      "sources": 1,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#018": {
+      "listings": 10,
+      "sources": 5,
+      "positive_pairs": 45,
+      "cross_source_positive_pairs": 37,
+      "recovered_pairs": 36,
+      "recovered_cross_source_pairs": 28
+    },
+    "ENTITY#019": {
+      "listings": 13,
+      "sources": 5,
+      "positive_pairs": 78,
+      "cross_source_positive_pairs": 65,
+      "recovered_pairs": 42,
+      "recovered_cross_source_pairs": 29
+    },
+    "ENTITY#020": {
+      "listings": 10,
+      "sources": 4,
+      "positive_pairs": 45,
+      "cross_source_positive_pairs": 33,
+      "recovered_pairs": 36,
+      "recovered_cross_source_pairs": 24
+    },
+    "ENTITY#021": {
+      "listings": 17,
+      "sources": 5,
+      "positive_pairs": 136,
+      "cross_source_positive_pairs": 109,
+      "recovered_pairs": 136,
+      "recovered_cross_source_pairs": 109
+    },
+    "ENTITY#022": {
+      "listings": 10,
+      "sources": 10,
+      "positive_pairs": 45,
+      "cross_source_positive_pairs": 45,
+      "recovered_pairs": 45,
+      "recovered_cross_source_pairs": 45
+    },
+    "ENTITY#023": {
+      "listings": 5,
+      "sources": 5,
+      "positive_pairs": 10,
+      "cross_source_positive_pairs": 10,
+      "recovered_pairs": 10,
+      "recovered_cross_source_pairs": 10
+    },
+    "ENTITY#025": {
+      "listings": 11,
+      "sources": 11,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 55,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 55
+    },
+    "ENTITY#026": {
+      "listings": 9,
+      "sources": 9,
+      "positive_pairs": 36,
+      "cross_source_positive_pairs": 36,
+      "recovered_pairs": 36,
+      "recovered_cross_source_pairs": 36
+    },
+    "ENTITY#027": {
+      "listings": 11,
+      "sources": 11,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 55,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 55
+    },
+    "ENTITY#030": {
+      "listings": 13,
+      "sources": 8,
+      "positive_pairs": 78,
+      "cross_source_positive_pairs": 63,
+      "recovered_pairs": 66,
+      "recovered_cross_source_pairs": 51
+    },
+    "ENTITY#031": {
+      "listings": 13,
+      "sources": 8,
+      "positive_pairs": 78,
+      "cross_source_positive_pairs": 63,
+      "recovered_pairs": 66,
+      "recovered_cross_source_pairs": 51
+    },
+    "ENTITY#033": {
+      "listings": 11,
+      "sources": 11,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 55,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 55
+    },
+    "ENTITY#034": {
+      "listings": 11,
+      "sources": 11,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 55,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 55
+    },
+    "ENTITY#035": {
+      "listings": 9,
+      "sources": 9,
+      "positive_pairs": 36,
+      "cross_source_positive_pairs": 36,
+      "recovered_pairs": 36,
+      "recovered_cross_source_pairs": 36
+    },
+    "ENTITY#036": {
+      "listings": 9,
+      "sources": 9,
+      "positive_pairs": 36,
+      "cross_source_positive_pairs": 36,
+      "recovered_pairs": 36,
+      "recovered_cross_source_pairs": 36
+    },
+    "ENTITY#037": {
+      "listings": 9,
+      "sources": 8,
+      "positive_pairs": 36,
+      "cross_source_positive_pairs": 35,
+      "recovered_pairs": 36,
+      "recovered_cross_source_pairs": 35
+    },
+    "ENTITY#038": {
+      "listings": 4,
+      "sources": 3,
+      "positive_pairs": 6,
+      "cross_source_positive_pairs": 5,
+      "recovered_pairs": 2,
+      "recovered_cross_source_pairs": 1
+    },
+    "ENTITY#040": {
+      "listings": 10,
+      "sources": 10,
+      "positive_pairs": 45,
+      "cross_source_positive_pairs": 45,
+      "recovered_pairs": 45,
+      "recovered_cross_source_pairs": 45
+    },
+    "ENTITY#041": {
+      "listings": 11,
+      "sources": 11,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 55,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 55
+    },
+    "ENTITY#042": {
+      "listings": 11,
+      "sources": 7,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 48,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 48
+    },
+    "ENTITY#043": {
+      "listings": 9,
+      "sources": 4,
+      "positive_pairs": 36,
+      "cross_source_positive_pairs": 21,
+      "recovered_pairs": 36,
+      "recovered_cross_source_pairs": 21
+    },
+    "ENTITY#045": {
+      "listings": 9,
+      "sources": 9,
+      "positive_pairs": 36,
+      "cross_source_positive_pairs": 36,
+      "recovered_pairs": 36,
+      "recovered_cross_source_pairs": 36
+    },
+    "ENTITY#046": {
+      "listings": 8,
+      "sources": 8,
+      "positive_pairs": 28,
+      "cross_source_positive_pairs": 28,
+      "recovered_pairs": 28,
+      "recovered_cross_source_pairs": 28
+    },
+    "ENTITY#047": {
+      "listings": 1,
+      "sources": 1,
+      "positive_pairs": 0,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 0,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#048": {
+      "listings": 7,
+      "sources": 1,
+      "positive_pairs": 21,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 0,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#049": {
+      "listings": 6,
+      "sources": 1,
+      "positive_pairs": 15,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 15,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#051": {
+      "listings": 2,
+      "sources": 1,
+      "positive_pairs": 1,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 1,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#052": {
+      "listings": 9,
+      "sources": 2,
+      "positive_pairs": 36,
+      "cross_source_positive_pairs": 14,
+      "recovered_pairs": 36,
+      "recovered_cross_source_pairs": 14
+    },
+    "ENTITY#054": {
+      "listings": 1,
+      "sources": 1,
+      "positive_pairs": 0,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 0,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#055": {
+      "listings": 6,
+      "sources": 4,
+      "positive_pairs": 15,
+      "cross_source_positive_pairs": 12,
+      "recovered_pairs": 10,
+      "recovered_cross_source_pairs": 9
+    },
+    "ENTITY#059": {
+      "listings": 4,
+      "sources": 2,
+      "positive_pairs": 6,
+      "cross_source_positive_pairs": 3,
+      "recovered_pairs": 6,
+      "recovered_cross_source_pairs": 3
+    },
+    "ENTITY#060": {
+      "listings": 11,
+      "sources": 3,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 19,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 19
+    },
+    "ENTITY#062": {
+      "listings": 11,
+      "sources": 11,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 55,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 55
+    },
+    "ENTITY#066": {
+      "listings": 13,
+      "sources": 4,
+      "positive_pairs": 78,
+      "cross_source_positive_pairs": 33,
+      "recovered_pairs": 78,
+      "recovered_cross_source_pairs": 33
+    },
+    "ENTITY#067": {
+      "listings": 14,
+      "sources": 2,
+      "positive_pairs": 91,
+      "cross_source_positive_pairs": 48,
+      "recovered_pairs": 78,
+      "recovered_cross_source_pairs": 42
+    },
+    "ENTITY#068": {
+      "listings": 16,
+      "sources": 4,
+      "positive_pairs": 120,
+      "cross_source_positive_pairs": 72,
+      "recovered_pairs": 120,
+      "recovered_cross_source_pairs": 72
+    },
+    "ENTITY#069": {
+      "listings": 16,
+      "sources": 2,
+      "positive_pairs": 120,
+      "cross_source_positive_pairs": 48,
+      "recovered_pairs": 105,
+      "recovered_cross_source_pairs": 44
+    },
+    "ENTITY#072": {
+      "listings": 11,
+      "sources": 2,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 28,
+      "recovered_pairs": 45,
+      "recovered_cross_source_pairs": 24
+    },
+    "ENTITY#073": {
+      "listings": 14,
+      "sources": 2,
+      "positive_pairs": 91,
+      "cross_source_positive_pairs": 48,
+      "recovered_pairs": 91,
+      "recovered_cross_source_pairs": 48
+    },
+    "ENTITY#075": {
+      "listings": 19,
+      "sources": 2,
+      "positive_pairs": 171,
+      "cross_source_positive_pairs": 70,
+      "recovered_pairs": 153,
+      "recovered_cross_source_pairs": 56
+    },
+    "ENTITY#076": {
+      "listings": 4,
+      "sources": 3,
+      "positive_pairs": 6,
+      "cross_source_positive_pairs": 5,
+      "recovered_pairs": 6,
+      "recovered_cross_source_pairs": 5
+    },
+    "ENTITY#077": {
+      "listings": 9,
+      "sources": 6,
+      "positive_pairs": 36,
+      "cross_source_positive_pairs": 30,
+      "recovered_pairs": 28,
+      "recovered_cross_source_pairs": 22
+    },
+    "ENTITY#078": {
+      "listings": 10,
+      "sources": 5,
+      "positive_pairs": 45,
+      "cross_source_positive_pairs": 37,
+      "recovered_pairs": 45,
+      "recovered_cross_source_pairs": 37
+    },
+    "ENTITY#079": {
+      "listings": 12,
+      "sources": 7,
+      "positive_pairs": 66,
+      "cross_source_positive_pairs": 51,
+      "recovered_pairs": 66,
+      "recovered_cross_source_pairs": 51
+    },
+    "ENTITY#081": {
+      "listings": 5,
+      "sources": 3,
+      "positive_pairs": 10,
+      "cross_source_positive_pairs": 8,
+      "recovered_pairs": 10,
+      "recovered_cross_source_pairs": 8
+    },
+    "ENTITY#082": {
+      "listings": 12,
+      "sources": 9,
+      "positive_pairs": 66,
+      "cross_source_positive_pairs": 63,
+      "recovered_pairs": 66,
+      "recovered_cross_source_pairs": 63
+    },
+    "ENTITY#084": {
+      "listings": 11,
+      "sources": 6,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 47,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 47
+    },
+    "ENTITY#085": {
+      "listings": 17,
+      "sources": 9,
+      "positive_pairs": 136,
+      "cross_source_positive_pairs": 100,
+      "recovered_pairs": 105,
+      "recovered_cross_source_pairs": 69
+    },
+    "ENTITY#086": {
+      "listings": 9,
+      "sources": 5,
+      "positive_pairs": 36,
+      "cross_source_positive_pairs": 32,
+      "recovered_pairs": 36,
+      "recovered_cross_source_pairs": 32
+    },
+    "ENTITY#087": {
+      "listings": 16,
+      "sources": 13,
+      "positive_pairs": 120,
+      "cross_source_positive_pairs": 116,
+      "recovered_pairs": 120,
+      "recovered_cross_source_pairs": 116
+    },
+    "ENTITY#089": {
+      "listings": 15,
+      "sources": 8,
+      "positive_pairs": 105,
+      "cross_source_positive_pairs": 77,
+      "recovered_pairs": 105,
+      "recovered_cross_source_pairs": 77
+    },
+    "ENTITY#090": {
+      "listings": 11,
+      "sources": 10,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 54,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 54
+    },
+    "ENTITY#091": {
+      "listings": 12,
+      "sources": 12,
+      "positive_pairs": 66,
+      "cross_source_positive_pairs": 66,
+      "recovered_pairs": 66,
+      "recovered_cross_source_pairs": 66
+    },
+    "ENTITY#092": {
+      "listings": 9,
+      "sources": 6,
+      "positive_pairs": 36,
+      "cross_source_positive_pairs": 32,
+      "recovered_pairs": 36,
+      "recovered_cross_source_pairs": 32
+    },
+    "ENTITY#094": {
+      "listings": 6,
+      "sources": 6,
+      "positive_pairs": 15,
+      "cross_source_positive_pairs": 15,
+      "recovered_pairs": 10,
+      "recovered_cross_source_pairs": 10
+    },
+    "ENTITY#095": {
+      "listings": 13,
+      "sources": 10,
+      "positive_pairs": 78,
+      "cross_source_positive_pairs": 74,
+      "recovered_pairs": 66,
+      "recovered_cross_source_pairs": 62
+    },
+    "ENTITY#096": {
+      "listings": 14,
+      "sources": 1,
+      "positive_pairs": 91,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 91,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#099": {
+      "listings": 13,
+      "sources": 13,
+      "positive_pairs": 78,
+      "cross_source_positive_pairs": 78,
+      "recovered_pairs": 78,
+      "recovered_cross_source_pairs": 78
+    },
+    "ENTITY#100": {
+      "listings": 10,
+      "sources": 8,
+      "positive_pairs": 45,
+      "cross_source_positive_pairs": 42,
+      "recovered_pairs": 45,
+      "recovered_cross_source_pairs": 42
+    },
+    "ENTITY#101": {
+      "listings": 8,
+      "sources": 1,
+      "positive_pairs": 28,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 4,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#102": {
+      "listings": 10,
+      "sources": 8,
+      "positive_pairs": 45,
+      "cross_source_positive_pairs": 43,
+      "recovered_pairs": 45,
+      "recovered_cross_source_pairs": 43
+    },
+    "ENTITY#103": {
+      "listings": 10,
+      "sources": 10,
+      "positive_pairs": 45,
+      "cross_source_positive_pairs": 45,
+      "recovered_pairs": 45,
+      "recovered_cross_source_pairs": 45
+    },
+    "ENTITY#104": {
+      "listings": 13,
+      "sources": 8,
+      "positive_pairs": 78,
+      "cross_source_positive_pairs": 63,
+      "recovered_pairs": 78,
+      "recovered_cross_source_pairs": 63
+    },
+    "ENTITY#107": {
+      "listings": 17,
+      "sources": 8,
+      "positive_pairs": 136,
+      "cross_source_positive_pairs": 118,
+      "recovered_pairs": 136,
+      "recovered_cross_source_pairs": 118
+    },
+    "ENTITY#109": {
+      "listings": 4,
+      "sources": 2,
+      "positive_pairs": 6,
+      "cross_source_positive_pairs": 4,
+      "recovered_pairs": 6,
+      "recovered_cross_source_pairs": 4
+    },
+    "ENTITY#112": {
+      "listings": 6,
+      "sources": 5,
+      "positive_pairs": 15,
+      "cross_source_positive_pairs": 14,
+      "recovered_pairs": 15,
+      "recovered_cross_source_pairs": 14
+    },
+    "ENTITY#114": {
+      "listings": 16,
+      "sources": 5,
+      "positive_pairs": 120,
+      "cross_source_positive_pairs": 87,
+      "recovered_pairs": 38,
+      "recovered_cross_source_pairs": 28
+    },
+    "ENTITY#115": {
+      "listings": 16,
+      "sources": 2,
+      "positive_pairs": 120,
+      "cross_source_positive_pairs": 15,
+      "recovered_pairs": 105,
+      "recovered_cross_source_pairs": 14
+    },
+    "ENTITY#116": {
+      "listings": 16,
+      "sources": 12,
+      "positive_pairs": 120,
+      "cross_source_positive_pairs": 116,
+      "recovered_pairs": 120,
+      "recovered_cross_source_pairs": 116
+    },
+    "ENTITY#117": {
+      "listings": 17,
+      "sources": 16,
+      "positive_pairs": 136,
+      "cross_source_positive_pairs": 135,
+      "recovered_pairs": 105,
+      "recovered_cross_source_pairs": 104
+    },
+    "ENTITY#118": {
+      "listings": 11,
+      "sources": 6,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 44,
+      "recovered_pairs": 31,
+      "recovered_cross_source_pairs": 21
+    },
+    "ENTITY#120": {
+      "listings": 12,
+      "sources": 6,
+      "positive_pairs": 66,
+      "cross_source_positive_pairs": 45,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 34
+    },
+    "ENTITY#121": {
+      "listings": 13,
+      "sources": 1,
+      "positive_pairs": 78,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 78,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#122": {
+      "listings": 11,
+      "sources": 4,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 27,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 27
+    },
+    "ENTITY#123": {
+      "listings": 9,
+      "sources": 7,
+      "positive_pairs": 36,
+      "cross_source_positive_pairs": 34,
+      "recovered_pairs": 36,
+      "recovered_cross_source_pairs": 34
+    },
+    "ENTITY#124": {
+      "listings": 13,
+      "sources": 8,
+      "positive_pairs": 78,
+      "cross_source_positive_pairs": 67,
+      "recovered_pairs": 66,
+      "recovered_cross_source_pairs": 55
+    },
+    "ENTITY#126": {
+      "listings": 13,
+      "sources": 6,
+      "positive_pairs": 78,
+      "cross_source_positive_pairs": 50,
+      "recovered_pairs": 66,
+      "recovered_cross_source_pairs": 38
+    },
+    "ENTITY#127": {
+      "listings": 11,
+      "sources": 4,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 38,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 38
+    },
+    "ENTITY#128": {
+      "listings": 18,
+      "sources": 17,
+      "positive_pairs": 153,
+      "cross_source_positive_pairs": 152,
+      "recovered_pairs": 108,
+      "recovered_cross_source_pairs": 107
+    },
+    "ENTITY#129": {
+      "listings": 12,
+      "sources": 11,
+      "positive_pairs": 66,
+      "cross_source_positive_pairs": 65,
+      "recovered_pairs": 66,
+      "recovered_cross_source_pairs": 65
+    },
+    "ENTITY#131": {
+      "listings": 13,
+      "sources": 10,
+      "positive_pairs": 78,
+      "cross_source_positive_pairs": 74,
+      "recovered_pairs": 78,
+      "recovered_cross_source_pairs": 74
+    },
+    "ENTITY#133": {
+      "listings": 13,
+      "sources": 12,
+      "positive_pairs": 78,
+      "cross_source_positive_pairs": 77,
+      "recovered_pairs": 66,
+      "recovered_cross_source_pairs": 65
+    },
+    "ENTITY#135": {
+      "listings": 17,
+      "sources": 2,
+      "positive_pairs": 136,
+      "cross_source_positive_pairs": 42,
+      "recovered_pairs": 136,
+      "recovered_cross_source_pairs": 42
+    },
+    "ENTITY#136": {
+      "listings": 16,
+      "sources": 9,
+      "positive_pairs": 120,
+      "cross_source_positive_pairs": 92,
+      "recovered_pairs": 120,
+      "recovered_cross_source_pairs": 92
+    },
+    "ENTITY#137": {
+      "listings": 7,
+      "sources": 1,
+      "positive_pairs": 21,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 21,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#138": {
+      "listings": 11,
+      "sources": 5,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 34,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 34
+    },
+    "ENTITY#140": {
+      "listings": 9,
+      "sources": 5,
+      "positive_pairs": 36,
+      "cross_source_positive_pairs": 30,
+      "recovered_pairs": 28,
+      "recovered_cross_source_pairs": 24
+    },
+    "ENTITY#141": {
+      "listings": 9,
+      "sources": 7,
+      "positive_pairs": 36,
+      "cross_source_positive_pairs": 33,
+      "recovered_pairs": 36,
+      "recovered_cross_source_pairs": 33
+    },
+    "ENTITY#143": {
+      "listings": 13,
+      "sources": 8,
+      "positive_pairs": 78,
+      "cross_source_positive_pairs": 63,
+      "recovered_pairs": 78,
+      "recovered_cross_source_pairs": 63
+    },
+    "ENTITY#144": {
+      "listings": 12,
+      "sources": 6,
+      "positive_pairs": 66,
+      "cross_source_positive_pairs": 50,
+      "recovered_pairs": 46,
+      "recovered_cross_source_pairs": 31
+    },
+    "ENTITY#145": {
+      "listings": 18,
+      "sources": 7,
+      "positive_pairs": 153,
+      "cross_source_positive_pairs": 87,
+      "recovered_pairs": 153,
+      "recovered_cross_source_pairs": 87
+    },
+    "ENTITY#148": {
+      "listings": 11,
+      "sources": 1,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#151": {
+      "listings": 8,
+      "sources": 4,
+      "positive_pairs": 28,
+      "cross_source_positive_pairs": 18,
+      "recovered_pairs": 28,
+      "recovered_cross_source_pairs": 18
+    },
+    "ENTITY#152": {
+      "listings": 12,
+      "sources": 4,
+      "positive_pairs": 66,
+      "cross_source_positive_pairs": 30,
+      "recovered_pairs": 66,
+      "recovered_cross_source_pairs": 30
+    },
+    "ENTITY#153": {
+      "listings": 9,
+      "sources": 8,
+      "positive_pairs": 36,
+      "cross_source_positive_pairs": 35,
+      "recovered_pairs": 36,
+      "recovered_cross_source_pairs": 35
+    },
+    "ENTITY#154": {
+      "listings": 10,
+      "sources": 6,
+      "positive_pairs": 45,
+      "cross_source_positive_pairs": 35,
+      "recovered_pairs": 24,
+      "recovered_cross_source_pairs": 14
+    },
+    "ENTITY#155": {
+      "listings": 10,
+      "sources": 8,
+      "positive_pairs": 45,
+      "cross_source_positive_pairs": 42,
+      "recovered_pairs": 36,
+      "recovered_cross_source_pairs": 33
+    },
+    "ENTITY#156": {
+      "listings": 11,
+      "sources": 8,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 52,
+      "recovered_pairs": 45,
+      "recovered_cross_source_pairs": 42
+    },
+    "ENTITY#157": {
+      "listings": 15,
+      "sources": 10,
+      "positive_pairs": 105,
+      "cross_source_positive_pairs": 90,
+      "recovered_pairs": 105,
+      "recovered_cross_source_pairs": 90
+    },
+    "ENTITY#158": {
+      "listings": 9,
+      "sources": 8,
+      "positive_pairs": 36,
+      "cross_source_positive_pairs": 35,
+      "recovered_pairs": 28,
+      "recovered_cross_source_pairs": 27
+    },
+    "ENTITY#159": {
+      "listings": 12,
+      "sources": 3,
+      "positive_pairs": 66,
+      "cross_source_positive_pairs": 41,
+      "recovered_pairs": 66,
+      "recovered_cross_source_pairs": 41
+    },
+    "ENTITY#161": {
+      "listings": 19,
+      "sources": 6,
+      "positive_pairs": 171,
+      "cross_source_positive_pairs": 126,
+      "recovered_pairs": 171,
+      "recovered_cross_source_pairs": 126
+    },
+    "ENTITY#162": {
+      "listings": 12,
+      "sources": 6,
+      "positive_pairs": 66,
+      "cross_source_positive_pairs": 54,
+      "recovered_pairs": 66,
+      "recovered_cross_source_pairs": 54
+    },
+    "ENTITY#163": {
+      "listings": 13,
+      "sources": 5,
+      "positive_pairs": 78,
+      "cross_source_positive_pairs": 63,
+      "recovered_pairs": 78,
+      "recovered_cross_source_pairs": 63
+    },
+    "ENTITY#164": {
+      "listings": 11,
+      "sources": 10,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 54,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 54
+    },
+    "ENTITY#165": {
+      "listings": 16,
+      "sources": 9,
+      "positive_pairs": 120,
+      "cross_source_positive_pairs": 92,
+      "recovered_pairs": 120,
+      "recovered_cross_source_pairs": 92
+    },
+    "ENTITY#167": {
+      "listings": 15,
+      "sources": 10,
+      "positive_pairs": 105,
+      "cross_source_positive_pairs": 90,
+      "recovered_pairs": 78,
+      "recovered_cross_source_pairs": 63
+    },
+    "ENTITY#168": {
+      "listings": 16,
+      "sources": 15,
+      "positive_pairs": 120,
+      "cross_source_positive_pairs": 119,
+      "recovered_pairs": 105,
+      "recovered_cross_source_pairs": 104
+    },
+    "ENTITY#169": {
+      "listings": 11,
+      "sources": 7,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 49,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 49
+    },
+    "ENTITY#170": {
+      "listings": 16,
+      "sources": 11,
+      "positive_pairs": 120,
+      "cross_source_positive_pairs": 111,
+      "recovered_pairs": 79,
+      "recovered_cross_source_pairs": 70
+    },
+    "ENTITY#172": {
+      "listings": 20,
+      "sources": 9,
+      "positive_pairs": 190,
+      "cross_source_positive_pairs": 134,
+      "recovered_pairs": 154,
+      "recovered_cross_source_pairs": 98
+    },
+    "ENTITY#173": {
+      "listings": 10,
+      "sources": 7,
+      "positive_pairs": 45,
+      "cross_source_positive_pairs": 39,
+      "recovered_pairs": 45,
+      "recovered_cross_source_pairs": 39
+    },
+    "ENTITY#174": {
+      "listings": 12,
+      "sources": 9,
+      "positive_pairs": 66,
+      "cross_source_positive_pairs": 60,
+      "recovered_pairs": 39,
+      "recovered_cross_source_pairs": 33
+    },
+    "ENTITY#175": {
+      "listings": 11,
+      "sources": 10,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 54,
+      "recovered_pairs": 37,
+      "recovered_cross_source_pairs": 36
+    },
+    "ENTITY#176": {
+      "listings": 10,
+      "sources": 10,
+      "positive_pairs": 45,
+      "cross_source_positive_pairs": 45,
+      "recovered_pairs": 45,
+      "recovered_cross_source_pairs": 45
+    },
+    "ENTITY#177": {
+      "listings": 10,
+      "sources": 9,
+      "positive_pairs": 45,
+      "cross_source_positive_pairs": 44,
+      "recovered_pairs": 45,
+      "recovered_cross_source_pairs": 44
+    },
+    "ENTITY#178": {
+      "listings": 10,
+      "sources": 5,
+      "positive_pairs": 45,
+      "cross_source_positive_pairs": 30,
+      "recovered_pairs": 45,
+      "recovered_cross_source_pairs": 30
+    },
+    "ENTITY#179": {
+      "listings": 19,
+      "sources": 3,
+      "positive_pairs": 171,
+      "cross_source_positive_pairs": 35,
+      "recovered_pairs": 171,
+      "recovered_cross_source_pairs": 35
+    },
+    "ENTITY#180": {
+      "listings": 11,
+      "sources": 4,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 27,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 27
+    },
+    "ENTITY#182": {
+      "listings": 11,
+      "sources": 5,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 34,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 34
+    },
+    "ENTITY#183": {
+      "listings": 14,
+      "sources": 9,
+      "positive_pairs": 91,
+      "cross_source_positive_pairs": 76,
+      "recovered_pairs": 67,
+      "recovered_cross_source_pairs": 52
+    },
+    "ENTITY#184": {
+      "listings": 11,
+      "sources": 7,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 45,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 45
+    },
+    "ENTITY#185": {
+      "listings": 11,
+      "sources": 10,
+      "positive_pairs": 55,
+      "cross_source_positive_pairs": 54,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 54
+    },
+    "ENTITY#186": {
+      "listings": 9,
+      "sources": 9,
+      "positive_pairs": 36,
+      "cross_source_positive_pairs": 36,
+      "recovered_pairs": 13,
+      "recovered_cross_source_pairs": 13
+    },
+    "ENTITY#187": {
+      "listings": 8,
+      "sources": 8,
+      "positive_pairs": 28,
+      "cross_source_positive_pairs": 28,
+      "recovered_pairs": 28,
+      "recovered_cross_source_pairs": 28
+    },
+    "ENTITY#188": {
+      "listings": 9,
+      "sources": 7,
+      "positive_pairs": 36,
+      "cross_source_positive_pairs": 33,
+      "recovered_pairs": 28,
+      "recovered_cross_source_pairs": 25
+    },
+    "ENTITY#190": {
+      "listings": 10,
+      "sources": 10,
+      "positive_pairs": 45,
+      "cross_source_positive_pairs": 45,
+      "recovered_pairs": 24,
+      "recovered_cross_source_pairs": 24
+    },
+    "ENTITY#191": {
+      "listings": 10,
+      "sources": 1,
+      "positive_pairs": 45,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 45,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#193": {
+      "listings": 10,
+      "sources": 9,
+      "positive_pairs": 45,
+      "cross_source_positive_pairs": 44,
+      "recovered_pairs": 45,
+      "recovered_cross_source_pairs": 44
+    },
+    "ENTITY#194": {
+      "listings": 12,
+      "sources": 9,
+      "positive_pairs": 66,
+      "cross_source_positive_pairs": 60,
+      "recovered_pairs": 66,
+      "recovered_cross_source_pairs": 60
+    },
+    "ENTITY#198": {
+      "listings": 16,
+      "sources": 10,
+      "positive_pairs": 120,
+      "cross_source_positive_pairs": 114,
+      "recovered_pairs": 92,
+      "recovered_cross_source_pairs": 87
+    },
+    "ENTITY#199": {
+      "listings": 10,
+      "sources": 5,
+      "positive_pairs": 45,
+      "cross_source_positive_pairs": 37,
+      "recovered_pairs": 45,
+      "recovered_cross_source_pairs": 37
+    },
+    "ENTITY#200": {
+      "listings": 18,
+      "sources": 10,
+      "positive_pairs": 153,
+      "cross_source_positive_pairs": 135,
+      "recovered_pairs": 153,
+      "recovered_cross_source_pairs": 135
+    },
+    "ENTITY#205": {
+      "listings": 3,
+      "sources": 2,
+      "positive_pairs": 3,
+      "cross_source_positive_pairs": 2,
+      "recovered_pairs": 1,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#207": {
+      "listings": 2,
+      "sources": 1,
+      "positive_pairs": 1,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 1,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#210": {
+      "listings": 3,
+      "sources": 1,
+      "positive_pairs": 3,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 1,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#215": {
+      "listings": 12,
+      "sources": 5,
+      "positive_pairs": 66,
+      "cross_source_positive_pairs": 53,
+      "recovered_pairs": 55,
+      "recovered_cross_source_pairs": 43
+    },
+    "ENTITY#220": {
+      "listings": 2,
+      "sources": 1,
+      "positive_pairs": 1,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 0,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#221": {
+      "listings": 2,
+      "sources": 1,
+      "positive_pairs": 1,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 0,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#225": {
+      "listings": 3,
+      "sources": 3,
+      "positive_pairs": 3,
+      "cross_source_positive_pairs": 3,
+      "recovered_pairs": 1,
+      "recovered_cross_source_pairs": 1
+    },
+    "ENTITY#226": {
+      "listings": 2,
+      "sources": 1,
+      "positive_pairs": 1,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 1,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#227": {
+      "listings": 3,
+      "sources": 2,
+      "positive_pairs": 3,
+      "cross_source_positive_pairs": 2,
+      "recovered_pairs": 3,
+      "recovered_cross_source_pairs": 2
+    },
+    "ENTITY#230": {
+      "listings": 2,
+      "sources": 2,
+      "positive_pairs": 1,
+      "cross_source_positive_pairs": 1,
+      "recovered_pairs": 1,
+      "recovered_cross_source_pairs": 1
+    },
+    "ENTITY#232": {
+      "listings": 3,
+      "sources": 3,
+      "positive_pairs": 3,
+      "cross_source_positive_pairs": 3,
+      "recovered_pairs": 3,
+      "recovered_cross_source_pairs": 3
+    },
+    "ENTITY#233": {
+      "listings": 2,
+      "sources": 2,
+      "positive_pairs": 1,
+      "cross_source_positive_pairs": 1,
+      "recovered_pairs": 1,
+      "recovered_cross_source_pairs": 1
+    },
+    "ENTITY#234": {
+      "listings": 2,
+      "sources": 1,
+      "positive_pairs": 1,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 1,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#235": {
+      "listings": 3,
+      "sources": 3,
+      "positive_pairs": 3,
+      "cross_source_positive_pairs": 3,
+      "recovered_pairs": 1,
+      "recovered_cross_source_pairs": 1
+    },
+    "ENTITY#236": {
+      "listings": 2,
+      "sources": 2,
+      "positive_pairs": 1,
+      "cross_source_positive_pairs": 1,
+      "recovered_pairs": 1,
+      "recovered_cross_source_pairs": 1
+    },
+    "ENTITY#238": {
+      "listings": 2,
+      "sources": 1,
+      "positive_pairs": 1,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 1,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#239": {
+      "listings": 6,
+      "sources": 1,
+      "positive_pairs": 15,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 15,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#240": {
+      "listings": 4,
+      "sources": 1,
+      "positive_pairs": 6,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 6,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#241": {
+      "listings": 3,
+      "sources": 1,
+      "positive_pairs": 3,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 3,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#242": {
+      "listings": 4,
+      "sources": 1,
+      "positive_pairs": 6,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 6,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#243": {
+      "listings": 2,
+      "sources": 1,
+      "positive_pairs": 1,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 1,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#244": {
+      "listings": 2,
+      "sources": 1,
+      "positive_pairs": 1,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 1,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#245": {
+      "listings": 4,
+      "sources": 1,
+      "positive_pairs": 6,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 6,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#246": {
+      "listings": 2,
+      "sources": 1,
+      "positive_pairs": 1,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 1,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#247": {
+      "listings": 2,
+      "sources": 1,
+      "positive_pairs": 1,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 1,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#248": {
+      "listings": 2,
+      "sources": 1,
+      "positive_pairs": 1,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 1,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#251": {
+      "listings": 2,
+      "sources": 1,
+      "positive_pairs": 1,
+      "cross_source_positive_pairs": 0,
+      "recovered_pairs": 1,
+      "recovered_cross_source_pairs": 0
+    },
+    "ENTITY#252": {
+      "listings": 2,
+      "sources": 2,
+      "positive_pairs": 1,
+      "cross_source_positive_pairs": 1,
+      "recovered_pairs": 0,
+      "recovered_cross_source_pairs": 0
+    }
+  },
+  "dominant_only_ablation": [
+    {
+      "budget": 0,
+      "calls": 0,
+      "metrics": {
+        "all_pairs": {
+          "tp": 8904,
+          "fp": 1446,
+          "fn": 679,
+          "predicted": 10350,
+          "gold": 9583,
+          "precision": 0.8602898550724638,
+          "recall": 0.929145361577794,
+          "f1": 0.8933928661014399
+        },
+        "cross_source": {
+          "tp": 6421,
+          "fp": 402,
+          "fn": 529,
+          "predicted": 6823,
+          "gold": 6950,
+          "precision": 0.9410816356441448,
+          "recall": 0.923884892086331,
+          "f1": 0.9324039787990996
+        },
+        "b3": {
+          "precision": 0.9449103227335921,
+          "recall": 0.9253433221102368,
+          "f1": 0.9350244653126395
+        },
+        "clusters": 208,
+        "singleton_fraction": 0.030162412993039442,
+        "largest_wrong_cluster": 44,
+        "cluster_size_histogram": {
+          "1": 52,
+          "2": 12,
+          "3": 3,
+          "4": 6,
+          "5": 4,
+          "6": 4,
+          "7": 3,
+          "8": 5,
+          "9": 20,
+          "10": 22,
+          "11": 19,
+          "12": 12,
+          "13": 12,
+          "14": 4,
+          "15": 6,
+          "16": 10,
+          "17": 4,
+          "18": 4,
+          "19": 2,
+          "21": 1,
+          "23": 1,
+          "29": 1,
+          "44": 1
+        }
+      }
+    },
+    {
+      "budget": 256,
+      "calls": 256,
+      "metrics": {
+        "all_pairs": {
+          "tp": 8886,
+          "fp": 1312,
+          "fn": 697,
+          "predicted": 10198,
+          "gold": 9583,
+          "precision": 0.8713473230045107,
+          "recall": 0.9272670353751434,
+          "f1": 0.8984378949496992
+        },
+        "cross_source": {
+          "tp": 6404,
+          "fp": 307,
+          "fn": 546,
+          "predicted": 6711,
+          "gold": 6950,
+          "precision": 0.9542542095067799,
+          "recall": 0.9214388489208634,
+          "f1": 0.937559475880243
+        },
+        "b3": {
+          "precision": 0.9518394371982659,
+          "recall": 0.924047885141946,
+          "f1": 0.937737793163936
+        },
+        "clusters": 208,
+        "singleton_fraction": 0.027262180974477957,
+        "largest_wrong_cluster": 44,
+        "cluster_size_histogram": {
+          "1": 47,
+          "2": 17,
+          "3": 3,
+          "4": 5,
+          "5": 4,
+          "6": 4,
+          "7": 3,
+          "8": 5,
+          "9": 21,
+          "10": 20,
+          "11": 21,
+          "12": 13,
+          "13": 12,
+          "14": 4,
+          "15": 6,
+          "16": 10,
+          "17": 4,
+          "18": 4,
+          "19": 2,
+          "20": 1,
+          "29": 1,
+          "44": 1
+        }
+      }
+    },
+    {
+      "budget": 36627,
+      "calls": 36627,
+      "metrics": {
+        "all_pairs": {
+          "tp": 8838,
+          "fp": 726,
+          "fn": 745,
+          "predicted": 9564,
+          "gold": 9583,
+          "precision": 0.9240903387703889,
+          "recall": 0.9222581655014087,
+          "f1": 0.9231733430824672
+        },
+        "cross_source": {
+          "tp": 6367,
+          "fp": 22,
+          "fn": 583,
+          "predicted": 6389,
+          "gold": 6950,
+          "precision": 0.9965565816246674,
+          "recall": 0.916115107913669,
+          "f1": 0.9546442761826224
+        },
+        "b3": {
+          "precision": 0.9700878749602648,
+          "recall": 0.9198539221739283,
+          "f1": 0.9443032986398483
+        },
+        "clusters": 220,
+        "singleton_fraction": 0.03248259860788863,
+        "largest_wrong_cluster": 37,
+        "cluster_size_histogram": {
+          "1": 56,
+          "2": 18,
+          "3": 3,
+          "4": 5,
+          "5": 5,
+          "6": 3,
+          "7": 3,
+          "8": 5,
+          "9": 21,
+          "10": 22,
+          "11": 22,
+          "12": 12,
+          "13": 13,
+          "14": 4,
+          "15": 7,
+          "16": 11,
+          "17": 3,
+          "18": 4,
+          "19": 2,
+          "37": 1
+        }
+      }
+    }
+  ],
+  "no_code_ablation": [
+    {
+      "budget": 0,
+      "calls": 0,
+      "metrics": {
+        "all_pairs": {
+          "tp": 6238,
+          "fp": 1008,
+          "fn": 3345,
+          "predicted": 7246,
+          "gold": 9583,
+          "precision": 0.8608887662158432,
+          "recall": 0.6509443806741104,
+          "f1": 0.7413393546853646
+        },
+        "cross_source": {
+          "tp": 4266,
+          "fp": 700,
+          "fn": 2684,
+          "predicted": 4966,
+          "gold": 6950,
+          "precision": 0.8590414820781312,
+          "recall": 0.6138129496402878,
+          "f1": 0.716012084592145
+        },
+        "b3": {
+          "precision": 0.9044510702252796,
+          "recall": 0.6903480097485866,
+          "f1": 0.783027785864076
+        },
+        "clusters": 384,
+        "singleton_fraction": 0.10150812064965198,
+        "largest_wrong_cluster": 20,
+        "cluster_size_histogram": {
+          "1": 175,
+          "2": 49,
+          "3": 14,
+          "4": 15,
+          "5": 9,
+          "6": 10,
+          "7": 11,
+          "8": 15,
+          "9": 17,
+          "10": 11,
+          "11": 14,
+          "12": 10,
+          "13": 9,
+          "14": 9,
+          "15": 5,
+          "16": 4,
+          "17": 3,
+          "19": 3,
+          "20": 1
+        }
+      }
+    },
+    {
+      "budget": 256,
+      "calls": 256,
+      "metrics": {
+        "all_pairs": {
+          "tp": 6208,
+          "fp": 924,
+          "fn": 3375,
+          "predicted": 7132,
+          "gold": 9583,
+          "precision": 0.8704430734716769,
+          "recall": 0.6478138370030262,
+          "f1": 0.7428058629973078
+        },
+        "cross_source": {
+          "tp": 4246,
+          "fp": 650,
+          "fn": 2704,
+          "predicted": 4896,
+          "gold": 6950,
+          "precision": 0.8672385620915033,
+          "recall": 0.6109352517985611,
+          "f1": 0.7168664528110754
+        },
+        "b3": {
+          "precision": 0.9095445027625392,
+          "recall": 0.6882049809304269,
+          "f1": 0.7835434322685785
+        },
+        "clusters": 385,
+        "singleton_fraction": 0.10150812064965198,
+        "largest_wrong_cluster": 20,
+        "cluster_size_histogram": {
+          "1": 175,
+          "2": 48,
+          "3": 14,
+          "4": 14,
+          "5": 9,
+          "6": 11,
+          "7": 13,
+          "8": 17,
+          "9": 17,
+          "10": 11,
+          "11": 14,
+          "12": 10,
+          "13": 8,
+          "14": 8,
+          "15": 5,
+          "16": 5,
+          "17": 3,
+          "19": 2,
+          "20": 1
+        }
+      }
+    },
+    {
+      "budget": 36627,
+      "calls": 36627,
+      "metrics": {
+        "all_pairs": {
+          "tp": 5914,
+          "fp": 803,
+          "fn": 3669,
+          "predicted": 6717,
+          "gold": 9583,
+          "precision": 0.8804525829983624,
+          "recall": 0.6171345090264009,
+          "f1": 0.7256441717791411
+        },
+        "cross_source": {
+          "tp": 3946,
+          "fp": 478,
+          "fn": 3004,
+          "predicted": 4424,
+          "gold": 6950,
+          "precision": 0.8919529837251357,
+          "recall": 0.5677697841726619,
+          "f1": 0.6938631967645508
+        },
+        "b3": {
+          "precision": 0.9178327086679755,
+          "recall": 0.6597199084059596,
+          "f1": 0.7676606205598937
+        },
+        "clusters": 389,
+        "singleton_fraction": 0.08816705336426914,
+        "largest_wrong_cluster": 18,
+        "cluster_size_histogram": {
+          "1": 152,
+          "2": 59,
+          "3": 19,
+          "4": 28,
+          "5": 12,
+          "6": 18,
+          "7": 9,
+          "8": 13,
+          "9": 14,
+          "10": 13,
+          "11": 13,
+          "12": 10,
+          "13": 7,
+          "14": 7,
+          "15": 7,
+          "16": 3,
+          "17": 1,
+          "18": 4
+        }
+      }
+    }
+  ],
+  "protocol_sha256": "3cab1e81463529012af96bc64669e7dd06764e1b28be9c0753612c14e53e2f7a",
+  "hashes": {
+    "records": "77f351485882ae070286f3b351e0684406b5401df217acbe7f0f4e6b098b78ac",
+    "candidates": "676157171b1771479af2e3868bd01e3c9262f8a57e3fe0c2e13df4261aae0ed0",
+    "score_cache": "e6a296b3dc64154b382a52edbed60185e3ca5830328a0beac646cd25288997f5",
+    "embeddings": "123a4c63a98f5394e3b287faaa74db6d12798471454b20847bd4899241e88d47"
+  }
+}

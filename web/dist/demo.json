@@ -1,0 +1,2300 @@
+{
+  "schema": 1,
+  "sources": {
+    "quality": "reports/graph-test.json",
+    "examples": "reports/graph-examples.json",
+    "scale": "reports/feasibility/scale.json",
+    "cohort": "reports/data.json"
+  },
+  "cohort": {
+    "calibration": {
+      "records": 540,
+      "entities": 57,
+      "sha256": "7cd1412bcdef519d991fa795e4c09b2d7baac7ba7e93af616b9304e364d23502"
+    },
+    "test": {
+      "records": 1724,
+      "entities": 174,
+      "sha256": "77f351485882ae070286f3b351e0684406b5401df217acbe7f0f4e6b098b78ac"
+    }
+  },
+  "scale": {
+    "indexed": 200000,
+    "dimension": 384,
+    "HNSW_M": 32,
+    "efConstruction": 64,
+    "efSearch": 64,
+    "seconds_to_read_encode_and_index": 129.34707399999024,
+    "encode_seconds": 113.47302060003858,
+    "index_add_seconds": 14.185421399801271,
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "weights": "original pretrained checkpoint",
+    "max_tokens": 96,
+    "cuda_batch_size": 64,
+    "faiss_cpu_threads": 6,
+    "serialized_bytes": 361628130,
+    "queries": 64,
+    "k": 10,
+    "valid_ids_returned": 640,
+    "median_single_query_search_ms": 0.13469999248627573,
+    "p95_single_query_search_ms": 0.24798000958980987,
+    "torch_peak_allocated_MiB": 196.16748046875,
+    "process_peak_working_set_MiB_including_serialization": 1890.62890625
+  },
+  "graph": {
+    "runs": [
+      {
+        "policy": "connected_components",
+        "budget": 0,
+        "calls": 0,
+        "metrics": {
+          "all_pairs": {
+            "tp": 8724,
+            "fp": 294,
+            "fn": 859,
+            "predicted": 9018,
+            "gold": 9583,
+            "precision": 0.9673985362608117,
+            "recall": 0.9103620995512888,
+            "f1": 0.9380140852642331
+          },
+          "cross_source": {
+            "tp": 6357,
+            "fp": 193,
+            "fn": 593,
+            "predicted": 6550,
+            "gold": 6950,
+            "precision": 0.9705343511450382,
+            "recall": 0.9146762589928058,
+            "f1": 0.9417777777777778
+          },
+          "b3": {
+            "precision": 0.9816378130763281,
+            "recall": 0.8989442458706733,
+            "f1": 0.938472915229386
+          },
+          "clusters": 277,
+          "singleton_fraction": 0.06844547563805105,
+          "largest_wrong_cluster": 26,
+          "cluster_size_histogram": {
+            "1": 118,
+            "2": 17,
+            "3": 4,
+            "4": 6,
+            "5": 2,
+            "6": 4,
+            "7": 3,
+            "8": 7,
+            "9": 23,
+            "10": 17,
+            "11": 21,
+            "12": 13,
+            "13": 11,
+            "14": 3,
+            "15": 7,
+            "16": 7,
+            "17": 5,
+            "18": 5,
+            "19": 2,
+            "20": 1,
+            "26": 1
+          }
+        }
+      },
+      {
+        "policy": "lexical_components",
+        "budget": 0,
+        "calls": 0,
+        "metrics": {
+          "all_pairs": {
+            "tp": 8923,
+            "fp": 1000,
+            "fn": 660,
+            "predicted": 9923,
+            "gold": 9583,
+            "precision": 0.8992240249924418,
+            "recall": 0.9311280392361474,
+            "f1": 0.9148979801086845
+          },
+          "cross_source": {
+            "tp": 6441,
+            "fp": 14,
+            "fn": 509,
+            "predicted": 6455,
+            "gold": 6950,
+            "precision": 0.9978311386522076,
+            "recall": 0.9267625899280576,
+            "f1": 0.9609847071988065
+          },
+          "b3": {
+            "precision": 0.9650817087011982,
+            "recall": 0.9264260753971664,
+            "f1": 0.9453589008155491
+          },
+          "clusters": 207,
+          "singleton_fraction": 0.026102088167053363,
+          "largest_wrong_cluster": 44,
+          "cluster_size_histogram": {
+            "1": 45,
+            "2": 14,
+            "3": 4,
+            "4": 6,
+            "5": 4,
+            "6": 4,
+            "7": 3,
+            "8": 5,
+            "9": 21,
+            "10": 23,
+            "11": 20,
+            "12": 13,
+            "13": 13,
+            "14": 4,
+            "15": 6,
+            "16": 11,
+            "17": 4,
+            "18": 3,
+            "19": 2,
+            "20": 1,
+            "44": 1
+          }
+        }
+      },
+      {
+        "policy": "uncertainty",
+        "budget": 0,
+        "calls": 0,
+        "metrics": {
+          "all_pairs": {
+            "tp": 8667,
+            "fp": 1063,
+            "fn": 916,
+            "predicted": 9730,
+            "gold": 9583,
+            "precision": 0.8907502569373072,
+            "recall": 0.9044140665762287,
+            "f1": 0.8975301610314296
+          },
+          "cross_source": {
+            "tp": 6172,
+            "fp": 435,
+            "fn": 778,
+            "predicted": 6607,
+            "gold": 6950,
+            "precision": 0.9341607386105646,
+            "recall": 0.8880575539568345,
+            "f1": 0.9105259275650955
+          },
+          "b3": {
+            "precision": 0.9427379091855452,
+            "recall": 0.9104848130897242,
+            "f1": 0.9263306981079668
+          },
+          "clusters": 214,
+          "singleton_fraction": 0.02842227378190255,
+          "largest_wrong_cluster": 31,
+          "cluster_size_histogram": {
+            "1": 49,
+            "2": 16,
+            "3": 7,
+            "4": 6,
+            "5": 5,
+            "6": 3,
+            "7": 5,
+            "8": 9,
+            "9": 18,
+            "10": 15,
+            "11": 19,
+            "12": 16,
+            "13": 12,
+            "14": 4,
+            "15": 9,
+            "16": 8,
+            "17": 3,
+            "18": 4,
+            "19": 3,
+            "23": 1,
+            "26": 1,
+            "31": 1
+          }
+        }
+      },
+      {
+        "policy": "uncertainty",
+        "budget": 64,
+        "calls": 64,
+        "metrics": {
+          "all_pairs": {
+            "tp": 8637,
+            "fp": 592,
+            "fn": 946,
+            "predicted": 9229,
+            "gold": 9583,
+            "precision": 0.9358543720879835,
+            "recall": 0.9012835229051446,
+            "f1": 0.9182436742504784
+          },
+          "cross_source": {
+            "tp": 6146,
+            "fp": 87,
+            "fn": 804,
+            "predicted": 6233,
+            "gold": 6950,
+            "precision": 0.9860420343333868,
+            "recall": 0.88431654676259,
+            "f1": 0.9324129560797998
+          },
+          "b3": {
+            "precision": 0.9693241163940566,
+            "recall": 0.9080679530742564,
+            "f1": 0.9376966916545502
+          },
+          "clusters": 222,
+          "singleton_fraction": 0.02842227378190255,
+          "largest_wrong_cluster": 31,
+          "cluster_size_histogram": {
+            "1": 49,
+            "2": 20,
+            "3": 8,
+            "4": 6,
+            "5": 6,
+            "6": 3,
+            "7": 4,
+            "8": 9,
+            "9": 19,
+            "10": 17,
+            "11": 22,
+            "12": 17,
+            "13": 11,
+            "14": 6,
+            "15": 8,
+            "16": 6,
+            "17": 4,
+            "18": 4,
+            "19": 2,
+            "31": 1
+          }
+        }
+      },
+      {
+        "policy": "uncertainty",
+        "budget": 128,
+        "calls": 128,
+        "metrics": {
+          "all_pairs": {
+            "tp": 8614,
+            "fp": 582,
+            "fn": 969,
+            "predicted": 9196,
+            "gold": 9583,
+            "precision": 0.9367116137451066,
+            "recall": 0.89888343942398,
+            "f1": 0.9174077426913041
+          },
+          "cross_source": {
+            "tp": 6127,
+            "fp": 86,
+            "fn": 823,
+            "predicted": 6213,
+            "gold": 6950,
+            "precision": 0.986158055689683,
+            "recall": 0.8815827338129496,
+            "f1": 0.930942794195852
+          },
+          "b3": {
+            "precision": 0.9697511835264601,
+            "recall": 0.9052643954563135,
+            "f1": 0.9363988531491458
+          },
+          "clusters": 224,
+          "singleton_fraction": 0.029002320185614848,
+          "largest_wrong_cluster": 31,
+          "cluster_size_histogram": {
+            "1": 50,
+            "2": 21,
+            "3": 8,
+            "4": 6,
+            "5": 6,
+            "6": 3,
+            "7": 4,
+            "8": 9,
+            "9": 19,
+            "10": 18,
+            "11": 22,
+            "12": 16,
+            "13": 12,
+            "14": 5,
+            "15": 8,
+            "16": 6,
+            "17": 4,
+            "18": 4,
+            "19": 2,
+            "31": 1
+          }
+        }
+      },
+      {
+        "policy": "uncertainty",
+        "budget": 256,
+        "calls": 256,
+        "metrics": {
+          "all_pairs": {
+            "tp": 8608,
+            "fp": 572,
+            "fn": 975,
+            "predicted": 9180,
+            "gold": 9583,
+            "precision": 0.9376906318082788,
+            "recall": 0.8982573306897631,
+            "f1": 0.917550498321164
+          },
+          "cross_source": {
+            "tp": 6124,
+            "fp": 85,
+            "fn": 826,
+            "predicted": 6209,
+            "gold": 6950,
+            "precision": 0.9863101948784023,
+            "recall": 0.8811510791366907,
+            "f1": 0.9307698153355118
+          },
+          "b3": {
+            "precision": 0.9702494285142642,
+            "recall": 0.9035629260054242,
+            "f1": 0.935719535063219
+          },
+          "clusters": 226,
+          "singleton_fraction": 0.030162412993039442,
+          "largest_wrong_cluster": 31,
+          "cluster_size_histogram": {
+            "1": 52,
+            "2": 21,
+            "3": 8,
+            "4": 7,
+            "5": 5,
+            "6": 3,
+            "7": 4,
+            "8": 9,
+            "9": 19,
+            "10": 18,
+            "11": 22,
+            "12": 17,
+            "13": 11,
+            "14": 5,
+            "15": 8,
+            "16": 6,
+            "17": 4,
+            "18": 4,
+            "19": 2,
+            "31": 1
+          }
+        }
+      },
+      {
+        "policy": "uncertainty",
+        "budget": 512,
+        "calls": 512,
+        "metrics": {
+          "all_pairs": {
+            "tp": 8605,
+            "fp": 564,
+            "fn": 978,
+            "predicted": 9169,
+            "gold": 9583,
+            "precision": 0.9384883847747846,
+            "recall": 0.8979442763226547,
+            "f1": 0.917768771331058
+          },
+          "cross_source": {
+            "tp": 6124,
+            "fp": 84,
+            "fn": 826,
+            "predicted": 6208,
+            "gold": 6950,
+            "precision": 0.9864690721649485,
+            "recall": 0.8811510791366907,
+            "f1": 0.9308405532755738
+          },
+          "b3": {
+            "precision": 0.9706273375348647,
+            "recall": 0.9026928563998557,
+            "f1": 0.935428301745693
+          },
+          "clusters": 227,
+          "singleton_fraction": 0.03074245939675174,
+          "largest_wrong_cluster": 31,
+          "cluster_size_histogram": {
+            "1": 53,
+            "2": 21,
+            "3": 8,
+            "4": 7,
+            "5": 5,
+            "6": 3,
+            "7": 4,
+            "8": 9,
+            "9": 19,
+            "10": 18,
+            "11": 23,
+            "12": 16,
+            "13": 11,
+            "14": 5,
+            "15": 8,
+            "16": 6,
+            "17": 4,
+            "18": 4,
+            "19": 2,
+            "31": 1
+          }
+        }
+      },
+      {
+        "policy": "impact",
+        "budget": 0,
+        "calls": 0,
+        "metrics": {
+          "all_pairs": {
+            "tp": 8667,
+            "fp": 1063,
+            "fn": 916,
+            "predicted": 9730,
+            "gold": 9583,
+            "precision": 0.8907502569373072,
+            "recall": 0.9044140665762287,
+            "f1": 0.8975301610314296
+          },
+          "cross_source": {
+            "tp": 6172,
+            "fp": 435,
+            "fn": 778,
+            "predicted": 6607,
+            "gold": 6950,
+            "precision": 0.9341607386105646,
+            "recall": 0.8880575539568345,
+            "f1": 0.9105259275650955
+          },
+          "b3": {
+            "precision": 0.9427379091855452,
+            "recall": 0.9104848130897242,
+            "f1": 0.9263306981079668
+          },
+          "clusters": 214,
+          "singleton_fraction": 0.02842227378190255,
+          "largest_wrong_cluster": 31,
+          "cluster_size_histogram": {
+            "1": 49,
+            "2": 16,
+            "3": 7,
+            "4": 6,
+            "5": 5,
+            "6": 3,
+            "7": 5,
+            "8": 9,
+            "9": 18,
+            "10": 15,
+            "11": 19,
+            "12": 16,
+            "13": 12,
+            "14": 4,
+            "15": 9,
+            "16": 8,
+            "17": 3,
+            "18": 4,
+            "19": 3,
+            "23": 1,
+            "26": 1,
+            "31": 1
+          }
+        }
+      },
+      {
+        "policy": "impact",
+        "budget": 64,
+        "calls": 64,
+        "metrics": {
+          "all_pairs": {
+            "tp": 8647,
+            "fp": 606,
+            "fn": 936,
+            "predicted": 9253,
+            "gold": 9583,
+            "precision": 0.9345077272236032,
+            "recall": 0.9023270374621726,
+            "f1": 0.9181354852410278
+          },
+          "cross_source": {
+            "tp": 6156,
+            "fp": 87,
+            "fn": 794,
+            "predicted": 6243,
+            "gold": 6950,
+            "precision": 0.9860643921191735,
+            "recall": 0.8857553956834532,
+            "f1": 0.9332221632683999
+          },
+          "b3": {
+            "precision": 0.9678663607949402,
+            "recall": 0.9085513250773499,
+            "f1": 0.937271345520546
+          },
+          "clusters": 220,
+          "singleton_fraction": 0.02842227378190255,
+          "largest_wrong_cluster": 31,
+          "cluster_size_histogram": {
+            "1": 49,
+            "2": 17,
+            "3": 8,
+            "4": 7,
+            "5": 6,
+            "6": 3,
+            "7": 4,
+            "8": 9,
+            "9": 19,
+            "10": 17,
+            "11": 21,
+            "12": 17,
+            "13": 12,
+            "14": 5,
+            "15": 9,
+            "16": 7,
+            "17": 3,
+            "18": 4,
+            "19": 2,
+            "31": 1
+          }
+        }
+      },
+      {
+        "policy": "impact",
+        "budget": 128,
+        "calls": 128,
+        "metrics": {
+          "all_pairs": {
+            "tp": 8637,
+            "fp": 584,
+            "fn": 946,
+            "predicted": 9221,
+            "gold": 9583,
+            "precision": 0.9366663051729748,
+            "recall": 0.9012835229051446,
+            "f1": 0.9186343331206126
+          },
+          "cross_source": {
+            "tp": 6146,
+            "fp": 83,
+            "fn": 804,
+            "predicted": 6229,
+            "gold": 6950,
+            "precision": 0.9866752287686628,
+            "recall": 0.88431654676259,
+            "f1": 0.932695955687078
+          },
+          "b3": {
+            "precision": 0.9694081050135986,
+            "recall": 0.9080679530742564,
+            "f1": 0.9377359885055853
+          },
+          "clusters": 222,
+          "singleton_fraction": 0.02842227378190255,
+          "largest_wrong_cluster": 31,
+          "cluster_size_histogram": {
+            "1": 49,
+            "2": 20,
+            "3": 8,
+            "4": 6,
+            "5": 6,
+            "6": 3,
+            "7": 4,
+            "8": 9,
+            "9": 19,
+            "10": 17,
+            "11": 21,
+            "12": 17,
+            "13": 12,
+            "14": 6,
+            "15": 9,
+            "16": 6,
+            "17": 3,
+            "18": 4,
+            "19": 2,
+            "31": 1
+          }
+        }
+      },
+      {
+        "policy": "impact",
+        "budget": 256,
+        "calls": 256,
+        "metrics": {
+          "all_pairs": {
+            "tp": 8617,
+            "fp": 592,
+            "fn": 966,
+            "predicted": 9209,
+            "gold": 9583,
+            "precision": 0.9357150613530242,
+            "recall": 0.8991964937910883,
+            "f1": 0.917092379736058
+          },
+          "cross_source": {
+            "tp": 6127,
+            "fp": 87,
+            "fn": 823,
+            "predicted": 6214,
+            "gold": 6950,
+            "precision": 0.9859993562922433,
+            "recall": 0.8815827338129496,
+            "f1": 0.9308720753570343
+          },
+          "b3": {
+            "precision": 0.9693241163940566,
+            "recall": 0.906134465061882,
+            "f1": 0.9366647692090824
+          },
+          "clusters": 223,
+          "singleton_fraction": 0.02842227378190255,
+          "largest_wrong_cluster": 31,
+          "cluster_size_histogram": {
+            "1": 49,
+            "2": 21,
+            "3": 8,
+            "4": 6,
+            "5": 6,
+            "6": 3,
+            "7": 4,
+            "8": 9,
+            "9": 19,
+            "10": 18,
+            "11": 22,
+            "12": 16,
+            "13": 11,
+            "14": 6,
+            "15": 8,
+            "16": 6,
+            "17": 4,
+            "18": 4,
+            "19": 2,
+            "31": 1
+          }
+        }
+      },
+      {
+        "policy": "impact",
+        "budget": 512,
+        "calls": 512,
+        "metrics": {
+          "all_pairs": {
+            "tp": 8617,
+            "fp": 592,
+            "fn": 966,
+            "predicted": 9209,
+            "gold": 9583,
+            "precision": 0.9357150613530242,
+            "recall": 0.8991964937910883,
+            "f1": 0.917092379736058
+          },
+          "cross_source": {
+            "tp": 6127,
+            "fp": 87,
+            "fn": 823,
+            "predicted": 6214,
+            "gold": 6950,
+            "precision": 0.9859993562922433,
+            "recall": 0.8815827338129496,
+            "f1": 0.9308720753570343
+          },
+          "b3": {
+            "precision": 0.9693241163940566,
+            "recall": 0.906134465061882,
+            "f1": 0.9366647692090824
+          },
+          "clusters": 223,
+          "singleton_fraction": 0.02842227378190255,
+          "largest_wrong_cluster": 31,
+          "cluster_size_histogram": {
+            "1": 49,
+            "2": 21,
+            "3": 8,
+            "4": 6,
+            "5": 6,
+            "6": 3,
+            "7": 4,
+            "8": 9,
+            "9": 19,
+            "10": 18,
+            "11": 22,
+            "12": 16,
+            "13": 11,
+            "14": 6,
+            "15": 8,
+            "16": 6,
+            "17": 4,
+            "18": 4,
+            "19": 2,
+            "31": 1
+          }
+        }
+      },
+      {
+        "policy": "all_candidates",
+        "budget": 36627,
+        "calls": 36627,
+        "metrics": {
+          "all_pairs": {
+            "tp": 8592,
+            "fp": 409,
+            "fn": 991,
+            "predicted": 9001,
+            "gold": 9583,
+            "precision": 0.9545606043772914,
+            "recall": 0.8965877073985182,
+            "f1": 0.9246663796814464
+          },
+          "cross_source": {
+            "tp": 6131,
+            "fp": 62,
+            "fn": 819,
+            "predicted": 6193,
+            "gold": 6950,
+            "precision": 0.9899886969158728,
+            "recall": 0.8821582733812949,
+            "f1": 0.9329681199117401
+          },
+          "b3": {
+            "precision": 0.9729269975584975,
+            "recall": 0.9029134277434993,
+            "f1": 0.9366136249764496
+          },
+          "clusters": 229,
+          "singleton_fraction": 0.03074245939675174,
+          "largest_wrong_cluster": 25,
+          "cluster_size_histogram": {
+            "1": 53,
+            "2": 20,
+            "3": 11,
+            "4": 7,
+            "5": 6,
+            "6": 2,
+            "7": 4,
+            "8": 8,
+            "9": 20,
+            "10": 19,
+            "11": 22,
+            "12": 15,
+            "13": 12,
+            "14": 5,
+            "15": 8,
+            "16": 7,
+            "17": 3,
+            "18": 4,
+            "19": 2,
+            "25": 1
+          }
+        }
+      }
+    ],
+    "primary": {
+      "budget": 256,
+      "impact_fp": 87,
+      "uncertainty_fp": 85,
+      "fp_reduction_fraction": -0.0235294117647058,
+      "cross_source_recall_difference": 0.00043165467625894127,
+      "target_fp_reduction": 0.25,
+      "recall_margin": 0.01,
+      "met": false,
+      "paired_uncertainty": {
+        "method": "Paired percentile bootstrap over connected components of both predictions and gold. Conditional on this catalog, retrieval, and fitted models.",
+        "unit_count": 150,
+        "units_with_different_fp": 1,
+        "units_with_different_tp": 1,
+        "leave_one_unit_out_fp_difference_range": [
+          0,
+          2
+        ],
+        "largest_unit_listings": 183,
+        "draws": 2000,
+        "seed": 1327,
+        "delta": "impact minus uncertainty",
+        "interval_level": 0.95,
+        "fp_difference_interval": [
+          0.0,
+          6.0
+        ],
+        "recall_difference_interval": [
+          0.0,
+          0.001463652626443324
+        ]
+      },
+      "query_overlap": {
+        "shared": 193,
+        "impact_only": 63,
+        "uncertainty_only": 63
+      },
+      "query_composition": {
+        "uncertainty": {
+          "internal_seed_audits": 44,
+          "deferred_merge_evidence": 212,
+          "median_cross_source_exposure": 81.0,
+          "verified_veto_pairs": 115
+        },
+        "impact": {
+          "internal_seed_audits": 24,
+          "deferred_merge_evidence": 232,
+          "median_cross_source_exposure": 111.0,
+          "verified_veto_pairs": 103
+        }
+      }
+    },
+    "candidate_coverage": {
+      "candidates": 36627,
+      "all_possible": 1485226,
+      "gold": 9583,
+      "retained": 7586,
+      "recall": 0.7916101429614943,
+      "cross_source_gold": 6950,
+      "cross_source_retained": 5007,
+      "cross_source_recall": 0.720431654676259
+    },
+    "protocol_sha256": "3cab1e81463529012af96bc64669e7dd06764e1b28be9c0753612c14e53e2f7a",
+    "hashes": {
+      "records": "77f351485882ae070286f3b351e0684406b5401df217acbe7f0f4e6b098b78ac",
+      "candidates": "676157171b1771479af2e3868bd01e3c9262f8a57e3fe0c2e13df4261aae0ed0",
+      "score_cache": "e6a296b3dc64154b382a52edbed60185e3ca5830328a0beac646cd25288997f5",
+      "embeddings": "123a4c63a98f5394e3b287faaa74db6d12798471454b20847bd4899241e88d47"
+    }
+  },
+  "wdc": {
+    "block": {
+      "source": "reports/wdc-test.json",
+      "lock_sha256": "81e2ddab16b884c5518e86ab9c01038e618d948c7a962c277fdf1e0b77336811",
+      "split_audit": {
+        "train_entities": 2164,
+        "test_entities": 854,
+        "train_test_common_entities": 475,
+        "test_pairs_with_both_listings_in_train": 937,
+        "train_positives": 6454,
+        "validation_positives": 3226,
+        "train_pairs": 16956,
+        "valid_pairs": 8476,
+        "test_pairs": 4500,
+        "test_pair_overlap": {
+          "train": 92,
+          "valid": 41
+        },
+        "note": "Official pair split permits recurring products and listings."
+      },
+      "backbone": "sentence-transformers/all-MiniLM-L6-v2",
+      "references": 200000,
+      "selected_fast": "gbdt",
+      "neural_weight": 1.0,
+      "pair": {
+        "logistic": {
+          "n": 4500,
+          "positives": 500,
+          "tp": 450,
+          "fp": 727,
+          "fn": 50,
+          "tn": 3273,
+          "precision": 0.3823279524214104,
+          "recall": 0.9,
+          "f1": 0.5366726296958856,
+          "average_precision": 0.552350454885287,
+          "threshold": 0.32694676518440247
+        },
+        "gbdt": {
+          "n": 4500,
+          "positives": 500,
+          "tp": 452,
+          "fp": 569,
+          "fn": 48,
+          "tn": 3431,
+          "precision": 0.4427032321253673,
+          "recall": 0.904,
+          "f1": 0.5943458251150558,
+          "average_precision": 0.664166411001427,
+          "threshold": 0.41543124385130703
+        },
+        "cross": {
+          "n": 4500,
+          "positives": 500,
+          "tp": 450,
+          "fp": 450,
+          "fn": 50,
+          "tn": 3550,
+          "precision": 0.5,
+          "recall": 0.9,
+          "f1": 0.6428571428571429,
+          "average_precision": 0.710248503281271,
+          "threshold": 0.3909200429916382
+        },
+        "blend": {
+          "n": 4500,
+          "positives": 500,
+          "tp": 450,
+          "fp": 450,
+          "fn": 50,
+          "tn": 3550,
+          "precision": 0.5,
+          "recall": 0.9,
+          "f1": 0.6428571428571429,
+          "average_precision": 0.710248503281271,
+          "threshold": 0.3909200429916382
+        }
+      },
+      "retrieval": {
+        "bm25": {
+          "5": {
+            "hits": 274,
+            "positives": 500,
+            "recall": 0.548,
+            "macro_recall": 0.548,
+            "queries": 500,
+            "hit_rate": 0.548
+          },
+          "20": {
+            "hits": 422,
+            "positives": 500,
+            "recall": 0.844,
+            "macro_recall": 0.844,
+            "queries": 500,
+            "hit_rate": 0.844
+          },
+          "50": {
+            "hits": 473,
+            "positives": 500,
+            "recall": 0.946,
+            "macro_recall": 0.946,
+            "queries": 500,
+            "hit_rate": 0.946
+          },
+          "100": {
+            "hits": 492,
+            "positives": 500,
+            "recall": 0.984,
+            "macro_recall": 0.984,
+            "queries": 500,
+            "hit_rate": 0.984
+          }
+        },
+        "dense": {
+          "5": {
+            "hits": 221,
+            "positives": 500,
+            "recall": 0.442,
+            "macro_recall": 0.442,
+            "queries": 500,
+            "hit_rate": 0.442
+          },
+          "20": {
+            "hits": 385,
+            "positives": 500,
+            "recall": 0.77,
+            "macro_recall": 0.77,
+            "queries": 500,
+            "hit_rate": 0.77
+          },
+          "50": {
+            "hits": 463,
+            "positives": 500,
+            "recall": 0.926,
+            "macro_recall": 0.926,
+            "queries": 500,
+            "hit_rate": 0.926
+          },
+          "100": {
+            "hits": 479,
+            "positives": 500,
+            "recall": 0.958,
+            "macro_recall": 0.958,
+            "queries": 500,
+            "hit_rate": 0.958
+          }
+        },
+        "trained": {
+          "5": {
+            "hits": 300,
+            "positives": 500,
+            "recall": 0.6,
+            "macro_recall": 0.6,
+            "queries": 500,
+            "hit_rate": 0.6
+          },
+          "20": {
+            "hits": 433,
+            "positives": 500,
+            "recall": 0.866,
+            "macro_recall": 0.866,
+            "queries": 500,
+            "hit_rate": 0.866
+          },
+          "50": {
+            "hits": 451,
+            "positives": 500,
+            "recall": 0.902,
+            "macro_recall": 0.902,
+            "queries": 500,
+            "hit_rate": 0.902
+          },
+          "100": {
+            "hits": 457,
+            "positives": 500,
+            "recall": 0.914,
+            "macro_recall": 0.914,
+            "queries": 500,
+            "hit_rate": 0.914
+          }
+        },
+        "hybrid": {
+          "5": {
+            "hits": 317,
+            "positives": 500,
+            "recall": 0.634,
+            "macro_recall": 0.634,
+            "queries": 500,
+            "hit_rate": 0.634
+          },
+          "20": {
+            "hits": 464,
+            "positives": 500,
+            "recall": 0.928,
+            "macro_recall": 0.928,
+            "queries": 500,
+            "hit_rate": 0.928
+          },
+          "50": {
+            "hits": 487,
+            "positives": 500,
+            "recall": 0.974,
+            "macro_recall": 0.974,
+            "queries": 500,
+            "hit_rate": 0.974
+          },
+          "100": {
+            "hits": 494,
+            "positives": 500,
+            "recall": 0.988,
+            "macro_recall": 0.988,
+            "queries": 500,
+            "hit_rate": 0.988
+          }
+        },
+        "reranked": {
+          "5": {
+            "hits": 339,
+            "positives": 500,
+            "recall": 0.678,
+            "macro_recall": 0.678,
+            "queries": 500,
+            "hit_rate": 0.678
+          },
+          "20": {
+            "hits": 458,
+            "positives": 500,
+            "recall": 0.916,
+            "macro_recall": 0.916,
+            "queries": 500,
+            "hit_rate": 0.916
+          },
+          "50": {
+            "hits": 487,
+            "positives": 500,
+            "recall": 0.974,
+            "macro_recall": 0.974,
+            "queries": 500,
+            "hit_rate": 0.974
+          },
+          "100": {
+            "hits": 494,
+            "positives": 500,
+            "recall": 0.988,
+            "macro_recall": 0.988,
+            "queries": 500,
+            "hit_rate": 0.988
+          }
+        }
+      },
+      "frozen_dense_resources": {
+        "indexed": 200000,
+        "queries": 5000,
+        "k": 100,
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "faiss_cpu_threads": 6,
+        "m": 32,
+        "ef_search": 128,
+        "ef_construction": 64,
+        "encode_reference_seconds": 145.89170810001087,
+        "build_seconds": 15.625024399982067,
+        "query_encode_seconds": 3.4970268000033684,
+        "batch_search_seconds": 0.3991790000000037,
+        "index_bytes": 361628130,
+        "single_search_p50_ms": 0.33525000617373735,
+        "single_search_p95_ms": 0.5090049875434487,
+        "exact_top100_overlap": 0.98484375,
+        "audit_queries": 128,
+        "total_seconds": 166.96317860001,
+        "ranks_sha256": "b02ca0327932a219b98aa73539685eb1947c5962c308e8919c158d115df674b1",
+        "archive_sha256": "09dcd8e331f7a916c417bd244fbc40f3e058067ddd4423694649cfcc289f047f",
+        "index_sha256": "9fa067e5de4a59d96d5152a088898d301225af9f01ae6efb0cee55f7d142c52d",
+        "ids_sha256": "67c52424ec480e0dbfe9a910d21442a425cb81256d0f380739eeb591b44313a6",
+        "weights_sha256": null
+      },
+      "overlap_audit": {
+        "protocol": "WDC Block Medium",
+        "analysis": "Post hoc sensitivity audit; all thresholds, checkpoints and rankings are the original frozen artifacts.",
+        "exclusion": "Remove test (ltable_id, rtable_id) pairs appearing in either development pair file. This is pair-disjoint, and products can still recur.",
+        "lock_sha256": "81e2ddab16b884c5518e86ab9c01038e618d948c7a962c277fdf1e0b77336811",
+        "original_report_sha256": "ccfa13109ee3a591c4cebd384bc0f608005445178a2e725f7a00525444f9e531",
+        "predictions_sha256": "a297c492e5c51ed628c0845e898b8aed2c8a2486e7bf94c3ba0bc64c3319c167",
+        "original_pairs": 4500,
+        "original_positives": 500,
+        "overlap_train": 92,
+        "overlap_valid": 41,
+        "excluded_pairs": 133,
+        "excluded_positives": 54,
+        "remaining_pairs": 4367,
+        "remaining_positives": 446,
+        "working_corpus": {
+          "queries": 5000,
+          "references": 200000
+        },
+        "retrieval": {
+          "bm25": {
+            "5": {
+              "hits": 250,
+              "positives": 446,
+              "recall": 0.5605381165919282,
+              "macro_recall": 0.5605381165919282,
+              "queries": 446,
+              "hit_rate": 0.5605381165919282
+            },
+            "20": {
+              "hits": 381,
+              "positives": 446,
+              "recall": 0.8542600896860987,
+              "macro_recall": 0.8542600896860987,
+              "queries": 446,
+              "hit_rate": 0.8542600896860987
+            },
+            "50": {
+              "hits": 422,
+              "positives": 446,
+              "recall": 0.9461883408071748,
+              "macro_recall": 0.9461883408071748,
+              "queries": 446,
+              "hit_rate": 0.9461883408071748
+            },
+            "100": {
+              "hits": 439,
+              "positives": 446,
+              "recall": 0.984304932735426,
+              "macro_recall": 0.984304932735426,
+              "queries": 446,
+              "hit_rate": 0.984304932735426
+            }
+          },
+          "dense": {
+            "5": {
+              "hits": 203,
+              "positives": 446,
+              "recall": 0.4551569506726457,
+              "macro_recall": 0.4551569506726457,
+              "queries": 446,
+              "hit_rate": 0.4551569506726457
+            },
+            "20": {
+              "hits": 350,
+              "positives": 446,
+              "recall": 0.7847533632286996,
+              "macro_recall": 0.7847533632286996,
+              "queries": 446,
+              "hit_rate": 0.7847533632286996
+            },
+            "50": {
+              "hits": 416,
+              "positives": 446,
+              "recall": 0.9327354260089686,
+              "macro_recall": 0.9327354260089686,
+              "queries": 446,
+              "hit_rate": 0.9327354260089686
+            },
+            "100": {
+              "hits": 431,
+              "positives": 446,
+              "recall": 0.9663677130044843,
+              "macro_recall": 0.9663677130044843,
+              "queries": 446,
+              "hit_rate": 0.9663677130044843
+            }
+          },
+          "trained": {
+            "5": {
+              "hits": 270,
+              "positives": 446,
+              "recall": 0.6053811659192825,
+              "macro_recall": 0.6053811659192825,
+              "queries": 446,
+              "hit_rate": 0.6053811659192825
+            },
+            "20": {
+              "hits": 382,
+              "positives": 446,
+              "recall": 0.8565022421524664,
+              "macro_recall": 0.8565022421524664,
+              "queries": 446,
+              "hit_rate": 0.8565022421524664
+            },
+            "50": {
+              "hits": 399,
+              "positives": 446,
+              "recall": 0.8946188340807175,
+              "macro_recall": 0.8946188340807175,
+              "queries": 446,
+              "hit_rate": 0.8946188340807175
+            },
+            "100": {
+              "hits": 404,
+              "positives": 446,
+              "recall": 0.905829596412556,
+              "macro_recall": 0.905829596412556,
+              "queries": 446,
+              "hit_rate": 0.905829596412556
+            }
+          },
+          "hybrid": {
+            "5": {
+              "hits": 291,
+              "positives": 446,
+              "recall": 0.6524663677130045,
+              "macro_recall": 0.6524663677130045,
+              "queries": 446,
+              "hit_rate": 0.6524663677130045
+            },
+            "20": {
+              "hits": 413,
+              "positives": 446,
+              "recall": 0.9260089686098655,
+              "macro_recall": 0.9260089686098655,
+              "queries": 446,
+              "hit_rate": 0.9260089686098655
+            },
+            "50": {
+              "hits": 434,
+              "positives": 446,
+              "recall": 0.9730941704035875,
+              "macro_recall": 0.9730941704035875,
+              "queries": 446,
+              "hit_rate": 0.9730941704035875
+            },
+            "100": {
+              "hits": 441,
+              "positives": 446,
+              "recall": 0.9887892376681614,
+              "macro_recall": 0.9887892376681614,
+              "queries": 446,
+              "hit_rate": 0.9887892376681614
+            }
+          },
+          "reranked": {
+            "5": {
+              "hits": 310,
+              "positives": 446,
+              "recall": 0.695067264573991,
+              "macro_recall": 0.695067264573991,
+              "queries": 446,
+              "hit_rate": 0.695067264573991
+            },
+            "20": {
+              "hits": 410,
+              "positives": 446,
+              "recall": 0.9192825112107623,
+              "macro_recall": 0.9192825112107623,
+              "queries": 446,
+              "hit_rate": 0.9192825112107623
+            },
+            "50": {
+              "hits": 435,
+              "positives": 446,
+              "recall": 0.9753363228699552,
+              "macro_recall": 0.9753363228699552,
+              "queries": 446,
+              "hit_rate": 0.9753363228699552
+            },
+            "100": {
+              "hits": 441,
+              "positives": 446,
+              "recall": 0.9887892376681614,
+              "macro_recall": 0.9887892376681614,
+              "queries": 446,
+              "hit_rate": 0.9887892376681614
+            }
+          }
+        },
+        "retrieval_delta_vs_bm25": {
+          "hybrid": {
+            "5": {
+              "delta": 0.09192825112107623,
+              "percentile_95": [
+                0.053811659192825115,
+                0.13004484304932734
+              ],
+              "unit": "left product entity with a judged positive",
+              "groups": 446,
+              "draws": 1000,
+              "seed": 171
+            },
+            "20": {
+              "delta": 0.07174887892376682,
+              "percentile_95": [
+                0.04035874439461883,
+                0.1031390134529148
+              ],
+              "unit": "left product entity with a judged positive",
+              "groups": 446,
+              "draws": 1000,
+              "seed": 171
+            },
+            "100": {
+              "delta": 0.004484304932735426,
+              "percentile_95": [
+                -0.009024663677130042,
+                0.020179372197309416
+              ],
+              "unit": "left product entity with a judged positive",
+              "groups": 446,
+              "draws": 1000,
+              "seed": 171
+            }
+          },
+          "reranked": {
+            "5": {
+              "delta": 0.13452914798206278,
+              "percentile_95": [
+                0.09417040358744394,
+                0.17488789237668162
+              ],
+              "unit": "left product entity with a judged positive",
+              "groups": 446,
+              "draws": 1000,
+              "seed": 171
+            },
+            "20": {
+              "delta": 0.06502242152466367,
+              "percentile_95": [
+                0.03139013452914798,
+                0.09865470852017937
+              ],
+              "unit": "left product entity with a judged positive",
+              "groups": 446,
+              "draws": 1000,
+              "seed": 171
+            },
+            "100": {
+              "delta": 0.004484304932735426,
+              "percentile_95": [
+                -0.009024663677130042,
+                0.020179372197309416
+              ],
+              "unit": "left product entity with a judged positive",
+              "groups": 446,
+              "draws": 1000,
+              "seed": 171
+            }
+          }
+        },
+        "pair_methods": {
+          "logistic": {
+            "n": 4367,
+            "positives": 446,
+            "tp": 402,
+            "fp": 693,
+            "fn": 44,
+            "tn": 3228,
+            "precision": 0.36712328767123287,
+            "recall": 0.9013452914798207,
+            "f1": 0.5217391304347826,
+            "average_precision": 0.5391282101424307,
+            "threshold": 0.32694676518440247
+          },
+          "gbdt": {
+            "n": 4367,
+            "positives": 446,
+            "tp": 400,
+            "fp": 544,
+            "fn": 46,
+            "tn": 3377,
+            "precision": 0.423728813559322,
+            "recall": 0.8968609865470852,
+            "f1": 0.5755395683453236,
+            "average_precision": 0.6483611494947146,
+            "threshold": 0.41543124385130703
+          },
+          "cross": {
+            "n": 4367,
+            "positives": 446,
+            "tp": 398,
+            "fp": 437,
+            "fn": 48,
+            "tn": 3484,
+            "precision": 0.47664670658682634,
+            "recall": 0.8923766816143498,
+            "f1": 0.6213895394223262,
+            "average_precision": 0.6898954979502887,
+            "threshold": 0.3909200429916382
+          },
+          "blend": {
+            "n": 4367,
+            "positives": 446,
+            "tp": 398,
+            "fp": 437,
+            "fn": 48,
+            "tn": 3484,
+            "precision": 0.47664670658682634,
+            "recall": 0.8923766816143498,
+            "f1": 0.6213895394223262,
+            "average_precision": 0.6898954979502887,
+            "threshold": 0.3909200429916382
+          }
+        },
+        "paired_f1_delta_vs_selected_cheap": {
+          "metric": "blend F1 minus selected cheap F1",
+          "unit": "left product entity",
+          "dependence": "Conditions on right-side entities; dependencies crossing left-entity groups may remain.",
+          "groups": 677,
+          "draws": 1000,
+          "seed": 171,
+          "percentile_95": [
+            0.019600622848554947,
+            0.07098152980088411
+          ]
+        }
+      }
+    },
+    "unseen": {
+      "source": "reports/unseen-test.json",
+      "lock_sha256": "e64011679c97891da11106aac22ac668fccdd9c2ac12e747f8ddedf05ced92ba",
+      "split_audit": {
+        "train_entities": 500,
+        "validation_entities": 500,
+        "test_entities": 500,
+        "train_test_common_entities": 0,
+        "validation_test_common_entities": 0,
+        "development": {
+          "archives": {
+            "80pair.zip": "b2044939cee5ea6f12148a2f3551508de3cb77660dfc91767c44daaf9d8a9c4a",
+            "val_pair.zip": "15bb323e9aff4771be1baaeb048c9b6ef7459446ccbadca61cc9cb1272cb4143"
+          },
+          "files": {
+            "train": "wdcproducts80cc20rnd000un_train_large.json.gz",
+            "valid": "wdcproducts80cc20rnd100un_valid_large.json.gz",
+            "test": "wdcproducts80cc20rnd100un_gs.json.gz"
+          },
+          "training_pairs": 19835,
+          "training_positive": 8471,
+          "validation_pairs": 4500,
+          "validation_positive": 500,
+          "train_entities": 500,
+          "validation_entities": 500,
+          "train_validation_entity_overlap": 250,
+          "selection_pairs": 1569,
+          "selection_positives": 250,
+          "selection": "both validation entities absent from training"
+        }
+      },
+      "backbone": "FacebookAI/roberta-base",
+      "references": null,
+      "selected_fast": "gbdt",
+      "neural_weight": 1.0,
+      "pair": {
+        "logistic": {
+          "n": 4500,
+          "positives": 500,
+          "tp": 338,
+          "fp": 362,
+          "fn": 162,
+          "tn": 3638,
+          "precision": 0.4828571428571429,
+          "recall": 0.676,
+          "f1": 0.5633333333333335,
+          "average_precision": 0.5539883097724737,
+          "threshold": 0.5138095021247864
+        },
+        "gbdt": {
+          "n": 4500,
+          "positives": 500,
+          "tp": 307,
+          "fp": 254,
+          "fn": 193,
+          "tn": 3746,
+          "precision": 0.5472370766488414,
+          "recall": 0.614,
+          "f1": 0.5786993402450519,
+          "average_precision": 0.5855258603566564,
+          "threshold": 0.636030154552596
+        },
+        "cross": {
+          "n": 4500,
+          "positives": 500,
+          "tp": 368,
+          "fp": 134,
+          "fn": 132,
+          "tn": 3866,
+          "precision": 0.7330677290836654,
+          "recall": 0.736,
+          "f1": 0.7345309381237526,
+          "average_precision": 0.8052739248098508,
+          "threshold": 0.9732630848884583
+        },
+        "blend": {
+          "n": 4500,
+          "positives": 500,
+          "tp": 368,
+          "fp": 134,
+          "fn": 132,
+          "tn": 3866,
+          "precision": 0.7330677290836654,
+          "recall": 0.736,
+          "f1": 0.7345309381237526,
+          "average_precision": 0.8052739248098508,
+          "threshold": 0.9732630848884583
+        }
+      },
+      "retrieval": {},
+      "frozen_dense_resources": null
+    }
+  },
+  "search": {
+    "method": "Recorded requests to the frozen WDC dense reference index",
+    "queries": [
+      {
+        "query": "Logitech M185 wireless mouse",
+        "method": "Frozen MiniLM + Faiss HNSW",
+        "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "index_sha256": "9fa067e5de4a59d96d5152a088898d301225af9f01ae6efb0cee55f7d142c52d",
+        "catalog_size": 200000,
+        "cold_index": true,
+        "results": [
+          {
+            "id": "2640",
+            "title": "Logitech Wireless Laser Mouse M705",
+            "brand": "",
+            "source": "",
+            "rank": 1,
+            "cosine_similarity": 0.8357133865356445
+          },
+          {
+            "id": "10082",
+            "title": "Mouse Wireless LOGITECH M280 Negru",
+            "brand": "",
+            "source": "",
+            "rank": 2,
+            "cosine_similarity": 0.8087079524993896
+          },
+          {
+            "id": "548",
+            "title": "Logitech M705 Marathon Wireless Mouse 910-001949",
+            "brand": "",
+            "source": "",
+            "rank": 3,
+            "cosine_similarity": 0.7969490885734558
+          },
+          {
+            "id": "112017",
+            "title": "Logitech M171 muis RF Wireless Optical 1000 DPI Ambidextrous blauw",
+            "brand": "",
+            "source": "",
+            "rank": 4,
+            "cosine_similarity": 0.7460719347000122
+          },
+          {
+            "id": "28380",
+            "title": "Logitech M171 Wireless Mouse - Red",
+            "brand": "",
+            "source": "",
+            "rank": 5,
+            "cosine_similarity": 0.7457597255706787
+          }
+        ],
+        "timing_ms": {
+          "index_ready": 2579.256199998781,
+          "encode": 9456.341399985831,
+          "faiss_search": 0.6266999989748001,
+          "service_total": 12036.261900007958
+        }
+      },
+      {
+        "query": "Canon EOS Rebel camera",
+        "method": "Frozen MiniLM + Faiss HNSW",
+        "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "index_sha256": "9fa067e5de4a59d96d5152a088898d301225af9f01ae6efb0cee55f7d142c52d",
+        "catalog_size": 200000,
+        "cold_index": false,
+        "results": [
+          {
+            "id": "3063",
+            "title": "Canon EOS Rebel SL3 Kit",
+            "brand": "",
+            "source": "",
+            "rank": 1,
+            "cosine_similarity": 0.7145435810089111
+          },
+          {
+            "id": "1739",
+            "title": "Canon EOS Rebel SL3 DSLR Camera with 18-55mm STM Lens [Black]",
+            "brand": "",
+            "source": "",
+            "rank": 2,
+            "cosine_similarity": 0.7082532048225403
+          },
+          {
+            "id": "432",
+            "title": "Canon EOS Rebel SL3 with EF-S 18-55mm STM Lens Kit (Black)",
+            "brand": "",
+            "source": "",
+            "rank": 3,
+            "cosine_similarity": 0.6999737024307251
+          },
+          {
+            "id": "119788",
+            "title": "Canon EOS 4000D Rebel T100 18MP Digital SLR Camera + 18-55mm Lens + 32GB Bundle",
+            "brand": "",
+            "source": "",
+            "rank": 4,
+            "cosine_similarity": 0.686446487903595
+          },
+          {
+            "id": "2729",
+            "title": "Canon EOS Rebel SL3 DSLR Camera Body with EF-S 18-55mm IS STM Lens Kit - Black",
+            "brand": "",
+            "source": "",
+            "rank": 5,
+            "cosine_similarity": 0.6736664772033691
+          }
+        ],
+        "timing_ms": {
+          "index_ready": 0.0043000036384910345,
+          "encode": 11.074700014432892,
+          "faiss_search": 0.39149998337961733,
+          "service_total": 11.497100000269711
+        }
+      },
+      {
+        "query": "Samsung Galaxy Tab 3",
+        "method": "Frozen MiniLM + Faiss HNSW",
+        "encoder_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+        "index_sha256": "9fa067e5de4a59d96d5152a088898d301225af9f01ae6efb0cee55f7d142c52d",
+        "catalog_size": 200000,
+        "cold_index": false,
+        "results": [
+          {
+            "id": "125404",
+            "title": "Samsung T800 Galaxy Tab S Orjinal Batarya Pil",
+            "brand": "",
+            "source": "",
+            "rank": 1,
+            "cosine_similarity": 0.6881934404373169
+          },
+          {
+            "id": "187816",
+            "title": "SAMSUNG SM-T580 GALAXY TAB A 10.1\\\"",
+            "brand": "",
+            "source": "",
+            "rank": 2,
+            "cosine_similarity": 0.6388633847236633
+          },
+          {
+            "id": "131015",
+            "title": "Tablette Samsung Galaxy Tab 2 P3110 7\\\" 8Go Wifi Noir",
+            "brand": "",
+            "source": "",
+            "rank": 3,
+            "cosine_similarity": 0.638583242893219
+          },
+          {
+            "id": "176786",
+            "title": "Samsung Galaxy Tab S6 - Gray",
+            "brand": "Samsung",
+            "source": "",
+            "rank": 4,
+            "cosine_similarity": 0.6318044662475586
+          },
+          {
+            "id": "184834",
+            "title": "Samsung Galaxy Tab 10.1\\\" SM-T580-16GB Black-Octa-Core,1.6GHz-2GB Ram,Android 6.0",
+            "brand": "",
+            "source": "",
+            "rank": 5,
+            "cosine_similarity": 0.6309216022491455
+          }
+        ],
+        "timing_ms": {
+          "index_ready": 0.002300017513334751,
+          "encode": 8.93109999014996,
+          "faiss_search": 1.347100012935698,
+          "service_total": 10.308600001735613
+        }
+      }
+    ]
+  },
+  "protocol": {
+    "no_codes_config": {
+      "anchor": 0.5,
+      "mean": 0.4,
+      "coverage": 0.6,
+      "veto": 0.08,
+      "cheap_coef": [
+        -0.3806472810585588,
+        1.2789042389710552,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint_coef": [
+        -1.806613780090595,
+        1.1749209061920436,
+        0.8254513783518242,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "dominant_only_config": {
+      "anchor": 0.8,
+      "mean": 0.2,
+      "coverage": 0.1,
+      "veto": 0.08,
+      "cheap_coef": [
+        -2.02089324208061,
+        1.1207579244641332,
+        5.021223743588063,
+        -0.7766113616507844,
+        0.0
+      ],
+      "joint_coef": [
+        -2.9101386056358445,
+        1.0452119273432234,
+        0.5935184590788969,
+        4.449846780067596,
+        -0.7212852385370699,
+        0.0
+      ]
+    },
+    "lexical_threshold": 1.0,
+    "version": 1,
+    "config": {
+      "anchor": 0.5,
+      "mean": 0.2,
+      "coverage": 0.35,
+      "veto": 0.08,
+      "cheap_coef": [
+        -2.0020868481754883,
+        1.0504612059485832,
+        4.950958935296547,
+        -1.0840096365699372,
+        4.925908798047735
+      ],
+      "joint_coef": [
+        -2.982976249487465,
+        0.9848762842865555,
+        0.623721923428142,
+        4.420865823530416,
+        -1.0257831462883358,
+        4.75003875092037
+      ]
+    },
+    "cc_threshold": 0.9759592679536856,
+    "budgets": [
+      0,
+      64,
+      128,
+      256,
+      512
+    ],
+    "primary_budget": 256,
+    "calibration_hashes": {
+      "records": "7cd1412bcdef519d991fa795e4c09b2d7baac7ba7e93af616b9304e364d23502",
+      "candidates": "6367bc5d85495ea7982c07ae4b8a6a1cd88ccc4e569881d35616513821f72345",
+      "score_cache": "ccba23abc5fc3ea4e8651e35114455439802a5959dad929f60c0dfed009376f5",
+      "embeddings": "50cafcb7ab36804755b22ae70a1c8f1456e7ff783fb069cdcf743c26592c1119"
+    },
+    "lexical_baseline": "Pick the most frequent eligible model-like title token in each catalog; earliest title occurrence breaks ties. Exclude unit/resolution specifications. Form connected components only on retrieved edges with identical nonempty keys. This recipe was selected on calibration.",
+    "retrieval": "Independent title char_wb TF-IDF 3..5 + frozen normalized MiniLM embeddings. Union of directed top 20 positive cosine neighbors per listing per channel; ties by record ID.",
+    "universe": "All unordered candidates, whether within or between initial seeds. One unique candidate evaluation costs one call.",
+    "scoring": "Two calibration-only L2 logistic models predict gold on candidate pairs from log odds of WDC cheap or WDC cheap+cross-encoder probabilities, plus binary flags for agreement/conflict of dominant title model codes, and optional presence of a shared alternate when dominant codes conflict. No reweighting.",
+    "selection": "Maximize cheap-only cross-source F0.5 on calibration, break ties using B3 F1 then all-pair F1. Independent threshold search for connected components. Identical seeds and parameters for both policies.",
+    "policies": "Each seed dendrogram cut or inter-seed pair defines a fixed group. Rank by uncertainty around tightest anchor/mean gate divided by evidence rank. Impact multiplies by log2(2 + number of cross-source pairs in that cut). Evidence rank, candidates, and all other rules are shared. Rebuild with purchased scores; low verified joint scores hard-veto any containing merge.",
+    "uncertainty": "Paired bootstrap resamples connected blocks of the two partitions and gold together; conditions on these fitted models and this catalog.",
+    "target": "At 256 unique calls, at least 25% fewer false cross-source implied pairs than uncertainty and cross-source recall no more than one percentage point lower. Undefined relative gain if uncertainty has zero errors.",
+    "timing": "Offline score replay measures quality and charged requests. Neural forward-pass measurements are recorded separately."
+  },
+  "examples": [
+    {
+      "label": "Low mean",
+      "origin": "Test replay · impact · 256 verifier calls",
+      "groups": [
+        [
+          {
+            "id": "www.ebay.com//18180",
+            "source": "www.ebay.com",
+            "title": "Asus VS228H P 21 5 LED LCD Monitor 16 9 5 MS Adjustable Display Angle 1 0777781887877 | eBay",
+            "brand": "ASUS Computer International",
+            "model_code": "vs228h"
+          },
+          {
+            "id": "www.ebay.com//11717",
+            "source": "www.ebay.com",
+            "title": "Asus VS228H P 21 5\" Widescreen LED Blacklit LCD Monitor 50 000 000 1 5ms 192 0777781887877 | eBay",
+            "brand": "",
+            "model_code": "vs228h"
+          },
+          {
+            "id": "www.ebay.com//11833",
+            "source": "www.ebay.com",
+            "title": "Asus VS228H P 22 inch Full HD 5ms LED Lit LCD Monitor 0777781887877 | eBay",
+            "brand": "ASUS",
+            "model_code": "vs228h"
+          },
+          {
+            "id": "www.ebay.com//12083",
+            "source": "www.ebay.com",
+            "title": "Used Asus VS228H P 21 5\" Widescreen LED Monitor Black 0777781887877 | eBay",
+            "brand": "ASUS",
+            "model_code": "vs228h"
+          },
+          {
+            "id": "www.ebay.com//15835",
+            "source": "www.ebay.com",
+            "title": "Asus VS228H P 22 inch Full HD 5ms LED Lit LCD Monitor 0777781887877 | eBay",
+            "brand": "",
+            "model_code": "vs228h"
+          }
+        ],
+        [
+          {
+            "id": "www.pc-canada.com//328",
+            "source": "www.pc-canada.com",
+            "title": "VE228H - Asus Ve228h Widescreen Lcd Monitor - PC-Canada.com",
+            "brand": "ASUS Computer International",
+            "model_code": "ve228h"
+          },
+          {
+            "id": "ca.pcpartpicker.com//363",
+            "source": "ca.pcpartpicker.com",
+            "title": "Asus VE228H 21.5\" Monitor (VE228H) - PCPartPicker Canada",
+            "brand": "Asus",
+            "model_code": "ve228h"
+          },
+          {
+            "id": "ce.yikus.com//1309",
+            "source": "ce.yikus.com",
+            "title": "Asus Ve228h 21.5 Inch Full Hd Led Monitor Integrated Speakers  - Yikus.com",
+            "brand": ": Asus",
+            "model_code": "ve228h"
+          },
+          {
+            "id": "www.ebay.com//10100",
+            "source": "www.ebay.com",
+            "title": "Asus VE228H 21 5\" LED LCD Monitor 16 9 5 MS SYNX2765049 4719543326008 | eBay",
+            "brand": "",
+            "model_code": "ve228h"
+          },
+          {
+            "id": "www.ebay.com//11054",
+            "source": "www.ebay.com",
+            "title": "22\" Asus VE228H 21 5\" LED 1920x1080 LCD Monitor Speakers HDMI DVI VGA Inputs 4719543326008 | eBay",
+            "brand": "",
+            "model_code": "ve228h"
+          }
+        ]
+      ],
+      "edge": [
+        "www.ebay.com//18180",
+        "www.pc-canada.com//328"
+      ],
+      "details": {
+        "Gold relation": "Different products",
+        "Final relation": "Separate clusters",
+        "Merge decision": "low mean",
+        "Trigger score": "0.566 (minimum 0.500)",
+        "Mean evidence": "0.089 (minimum 0.200)",
+        "Evidence coverage": "0.105 (minimum 0.350)",
+        "Compared title tokens": "vs228h / ve228h",
+        "Listed brands": "ASUS Computer International / ASUS Computer International",
+        "Final cluster sizes": "19 and 16",
+        "Cross-cluster evidence": "32 candidate pairs"
+      }
+    },
+    {
+      "label": "Verified veto",
+      "origin": "Test replay · impact · 256 verifier calls",
+      "groups": [
+        [
+          {
+            "id": "www.ebay.com//19927",
+            "source": "www.ebay.com",
+            "title": "ELO Touch Intellitouch 1515L 15\" Touch Screen Monitor ET1515L 8CWC 1 GY G | eBay",
+            "brand": "Elo",
+            "model_code": "1515l"
+          },
+          {
+            "id": "catalog.com//254",
+            "source": "catalog.com",
+            "title": "Elo Touch 1515L 15\" LCD Monitor - Pricing and Details - Catalog.com",
+            "brand": "",
+            "model_code": "1515l"
+          },
+          {
+            "id": "catalog.com//596",
+            "source": "catalog.com",
+            "title": "Elo Touch IntelliTouch 1515L 15\" Touch Screen Monitor - Pricing and Details - Catalog.com",
+            "brand": "",
+            "model_code": "1515l"
+          },
+          {
+            "id": "ce.yikus.com//1219",
+            "source": "ce.yikus.com",
+            "title": "Elo 1515l Desktop Touchscreen Lcd Monitor 15 Inch Surface  - Yikus.com",
+            "brand": ": ELO",
+            "model_code": "1515l"
+          },
+          {
+            "id": "www.ebay.com//12307",
+            "source": "www.ebay.com",
+            "title": "ELO 1000 Series 1515L Touch Screen Monitor IGRMV21394 | eBay",
+            "brand": "Elo",
+            "model_code": "1515l"
+          }
+        ],
+        [
+          {
+            "id": "www.ohc24.ch//318",
+            "source": "www.ohc24.ch",
+            "title": "OHC24 Shop : Monitor > Monitor search help > Elo - 1515L IntelliTouch E399324",
+            "brand": "",
+            "model_code": "ohc24"
+          },
+          {
+            "id": "www.best-deal-items.com//738",
+            "source": "www.best-deal-items.com",
+            "title": "Elo 1717L 17\" LED LCD Touchscreen Monitor   5:4   5 Ms 5 Wire Resistive E649473 | UK | Ebay Items | Best Deal Items | Auctions | Free Shipping | Goods | Services | Wholesales | Retail | Trade",
+            "brand": "",
+            "model_code": "1717l"
+          },
+          {
+            "id": "www.nexus-t.co.uk//50",
+            "source": "www.nexus-t.co.uk",
+            "title": "ASUS VS248H 24\" Widescreen LED Black Monitor (1920x1080/2ms/VGA/DVI-D/HDMI) : Monitors : Monitors : Nexus Technology UK, Colchester, Essex",
+            "brand": "ASUS",
+            "model_code": "vs248h"
+          },
+          {
+            "id": "www.ohc24.ch//160",
+            "source": "www.ohc24.ch",
+            "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1919L Projected Capacitive E309750",
+            "brand": "",
+            "model_code": "ohc24"
+          },
+          {
+            "id": "www.ohc24.ch//18",
+            "source": "www.ohc24.ch",
+            "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions 1919L 18.5-INCH LCD ACCUTOUCH DUAL E706956",
+            "brand": "",
+            "model_code": "ohc24"
+          }
+        ]
+      ],
+      "edge": [
+        "www.ebay.com//19927",
+        "www.ohc24.ch//318"
+      ],
+      "details": {
+        "Gold relation": "Same product",
+        "Final relation": "Separate clusters",
+        "Cheap probability": "0.880",
+        "Neural probability": "0.441",
+        "Calibrated probability": "0.676",
+        "Merge decision": "verified veto",
+        "Trigger score": "0.676 (minimum 0.500)",
+        "Mean evidence": "0.175 (minimum 0.200)",
+        "Evidence coverage": "0.040 (minimum 0.350)",
+        "Verified veto": "A verified pair across these groups scored below the veto threshold.",
+        "Compared title tokens": "1515l / ohc24",
+        "Final cluster sizes": "16 and 31",
+        "Cross-cluster evidence": "20 candidate pairs"
+      }
+    },
+    {
+      "label": "Sparse evidence",
+      "origin": "Test replay · impact · 256 verifier calls",
+      "groups": [
+        [
+          {
+            "id": "www.ohc24.ch//239",
+            "source": "www.ohc24.ch",
+            "title": "OHC24 Shop : Monitor > Monitor search help > 3M M2767PW 68 > 6CM 27IN LED 68.6 cm (27\")/ DE272920880",
+            "brand": "",
+            "model_code": "ohc24"
+          },
+          {
+            "id": "www.best-deal-items.com//738",
+            "source": "www.best-deal-items.com",
+            "title": "Elo 1717L 17\" LED LCD Touchscreen Monitor   5:4   5 Ms 5 Wire Resistive E649473 | UK | Ebay Items | Best Deal Items | Auctions | Free Shipping | Goods | Services | Wholesales | Retail | Trade",
+            "brand": "",
+            "model_code": "1717l"
+          },
+          {
+            "id": "www.nexus-t.co.uk//50",
+            "source": "www.nexus-t.co.uk",
+            "title": "ASUS VS248H 24\" Widescreen LED Black Monitor (1920x1080/2ms/VGA/DVI-D/HDMI) : Monitors : Monitors : Nexus Technology UK, Colchester, Essex",
+            "brand": "ASUS",
+            "model_code": "vs248h"
+          },
+          {
+            "id": "www.ohc24.ch//160",
+            "source": "www.ohc24.ch",
+            "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1919L Projected Capacitive E309750",
+            "brand": "",
+            "model_code": "ohc24"
+          },
+          {
+            "id": "www.ohc24.ch//18",
+            "source": "www.ohc24.ch",
+            "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions 1919L 18.5-INCH LCD ACCUTOUCH DUAL E706956",
+            "brand": "",
+            "model_code": "ohc24"
+          }
+        ],
+        [
+          {
+            "id": "www.ohc24.ch//772",
+            "source": "www.ohc24.ch",
+            "title": "OHC24 Shop : Monitor > Monitor search help > Hewlett-Packard Z30i 30IN IPS LED Display 76.2 cm (30 D7P94A4#UUZ",
+            "brand": "",
+            "model_code": "ohc24"
+          },
+          {
+            "id": "ca.pcpartpicker.com//432",
+            "source": "ca.pcpartpicker.com",
+            "title": "HP Smartbuy Z30i 60Hz 30.0\" Monitor (D7P94A8#ABA) - PCPartPicker Canada",
+            "brand": "HP",
+            "model_code": "z30i"
+          },
+          {
+            "id": "www.ebay.com//15988",
+            "source": "www.ebay.com",
+            "title": "Hewlett Packard HP Business Z30I 30 LED LCD Monitor 16 10 8 MS D7P94A8 ABA | eBay",
+            "brand": "Hewlett-Packard",
+            "model_code": "z30i"
+          },
+          {
+            "id": "www.getprice.com.au//265",
+            "source": "www.getprice.com.au",
+            "title": "HP Z30I 30inch LED Monitor | Compare Prices & Save shopping in Australia",
+            "brand": "",
+            "model_code": "z30i"
+          },
+          {
+            "id": "www.getprice.com.au//392",
+            "source": "www.getprice.com.au",
+            "title": "HP Z30i D7P94A4 30inch LCD Monitors | Compare Prices & Save shopping in Australia",
+            "brand": "",
+            "model_code": "z30i"
+          }
+        ]
+      ],
+      "edge": [
+        "www.ohc24.ch//239",
+        "www.ohc24.ch//772"
+      ],
+      "details": {
+        "Gold relation": "Different products",
+        "Final relation": "Separate clusters",
+        "Merge decision": "sparse evidence",
+        "Trigger score": "0.738 (minimum 0.500)",
+        "Mean evidence": "0.864 (minimum 0.200)",
+        "Evidence coverage": "0.027 (minimum 0.350)",
+        "Compared title tokens": "ohc24 / ohc24",
+        "Final cluster sizes": "31 and 18",
+        "Cross-cluster evidence": "15 candidate pairs"
+      }
+    },
+    {
+      "label": "Missed match",
+      "origin": "Test replay · impact · 256 verifier calls",
+      "groups": [
+        [
+          {
+            "id": "ca.pcpartpicker.com//17",
+            "source": "ca.pcpartpicker.com",
+            "title": "HP Z24i 60Hz 24.0\" Monitor (D7P53A4#ABA) - PCPartPicker Canada",
+            "brand": "HP",
+            "model_code": "z24i"
+          },
+          {
+            "id": "ca.pcpartpicker.com//476",
+            "source": "ca.pcpartpicker.com",
+            "title": "HP Z24i 60Hz 24.0\" Monitor (D7P53A8#ABA) - PCPartPicker Canada",
+            "brand": "HP",
+            "model_code": "z24i"
+          },
+          {
+            "id": "www.ebay.com//22495",
+            "source": "www.ebay.com",
+            "title": "HP Business Z24I 24\" LED Monitor 16 10 8 MS 1920x1200 300 NIT 1000 1 DVI VGA USB | eBay",
+            "brand": "Hewlett-Packard",
+            "model_code": "z24i"
+          },
+          {
+            "id": "www.ebay.com//22618",
+            "source": "www.ebay.com",
+            "title": "HP Business Z24I 24\" LED LCD Monitor 16 10 8 MS Adjustable Display D7P53A4 ABA | eBay",
+            "brand": "",
+            "model_code": "z24i"
+          },
+          {
+            "id": "www.getprice.com.au//240",
+            "source": "www.getprice.com.au",
+            "title": "HP Z Display Z24i 24inch LED Monitor | Compare Prices & Save shopping in Australia",
+            "brand": "",
+            "model_code": "z24i"
+          }
+        ],
+        [
+          {
+            "id": "www.best-deal-items.com//2261",
+            "source": "www.best-deal-items.com",
+            "title": "HEWLETT PACKARD NEW HP Z24I 24 INCH IPS MONITOR | UK | Ebay Items | Best Deal Items | Auctions | Free Shipping | Goods | Services | Wholesales | Retail | Trade",
+            "brand": "",
+            "model_code": "z24i"
+          },
+          {
+            "id": "www.planet-computer.it//102",
+            "source": "www.planet-computer.it",
+            "title": "Hp Hewlett Packard HP Z24i D7P92AT ABB Planet Computer.it",
+            "brand": "",
+            "model_code": "z24i"
+          }
+        ]
+      ],
+      "edge": [
+        "ca.pcpartpicker.com//17",
+        "www.best-deal-items.com//2261"
+      ],
+      "details": {
+        "Gold relation": "Same product",
+        "Final relation": "Separate clusters",
+        "Compared title tokens": "z24i / z24i",
+        "Final cluster sizes": "14 and 2"
+      }
+    },
+    {
+      "label": "Accepted",
+      "origin": "Test replay · impact · 256 verifier calls",
+      "groups": [
+        [
+          {
+            "id": "www.ohc24.ch//363",
+            "source": "www.ohc24.ch",
+            "title": "OHC24 Shop : Monitor > 80 Zoll and greater > NEC V801 LCD 203.2 CM 80IN ANA/DIG LCD-Display/ 203.2 cm 60003482",
+            "brand": "",
+            "model_code": "ohc24"
+          },
+          {
+            "id": "www.ohc24.ch//683",
+            "source": "www.ohc24.ch",
+            "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions ET1717L TOUCHDISPLAY E649473",
+            "brand": "",
+            "model_code": "ohc24"
+          },
+          {
+            "id": "www.best-deal-items.com//738",
+            "source": "www.best-deal-items.com",
+            "title": "Elo 1717L 17\" LED LCD Touchscreen Monitor   5:4   5 Ms 5 Wire Resistive E649473 | UK | Ebay Items | Best Deal Items | Auctions | Free Shipping | Goods | Services | Wholesales | Retail | Trade",
+            "brand": "",
+            "model_code": "1717l"
+          },
+          {
+            "id": "www.nexus-t.co.uk//50",
+            "source": "www.nexus-t.co.uk",
+            "title": "ASUS VS248H 24\" Widescreen LED Black Monitor (1920x1080/2ms/VGA/DVI-D/HDMI) : Monitors : Monitors : Nexus Technology UK, Colchester, Essex",
+            "brand": "ASUS",
+            "model_code": "vs248h"
+          },
+          {
+            "id": "www.ohc24.ch//160",
+            "source": "www.ohc24.ch",
+            "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1919L Projected Capacitive E309750",
+            "brand": "",
+            "model_code": "ohc24"
+          }
+        ]
+      ],
+      "edge": [
+        "www.ohc24.ch//363",
+        "www.ohc24.ch//683"
+      ],
+      "details": {
+        "Gold relation": "Different products",
+        "Final relation": "Same cluster",
+        "Merge decision": "accepted",
+        "Trigger score": "0.887 (minimum 0.500)",
+        "Mean evidence": "0.609 (minimum 0.200)",
+        "Evidence coverage": "0.544 (minimum 0.350)",
+        "Compared title tokens": "ohc24 / ohc24",
+        "Final cluster sizes": "31",
+        "Cross-cluster evidence": "49 candidate pairs"
+      }
+    },
+    {
+      "label": "False merge",
+      "origin": "Test replay · impact · 256 verifier calls",
+      "groups": [
+        [
+          {
+            "id": "ca.pcpartpicker.com//409",
+            "source": "ca.pcpartpicker.com",
+            "title": "Samsung S22C650D 21.5\" Monitor (S22C650D) - PCPartPicker Canada",
+            "brand": "Samsung",
+            "model_code": "s22c650d"
+          },
+          {
+            "id": "www.ebay.com//9783",
+            "source": "www.ebay.com",
+            "title": "Samsung Samsung S22C650D 21 5 inch Screen LCD Monitor 887276017808 | eBay",
+            "brand": "",
+            "model_code": "s22c650d"
+          },
+          {
+            "id": "www.ebay.com//11280",
+            "source": "www.ebay.com",
+            "title": "Samsung S22C650D 21 5\" Widescreen LED Monitor 16 9 5ms 1920x1080 1000 1 250NIT 887276017808 | eBay",
+            "brand": "",
+            "model_code": "s22c650d"
+          },
+          {
+            "id": "www.ebay.com//22164",
+            "source": "www.ebay.com",
+            "title": "Samsung 21 5\" Matte Black S22C650D 5ms Widescreen LED Backlight LCD Monitor | eBay",
+            "brand": "",
+            "model_code": "s22c650d"
+          },
+          {
+            "id": "www.ebay.com//23190",
+            "source": "www.ebay.com",
+            "title": "Samsung S22C650D 21 5\" LCD Monitor 413095 Free Shipping 887276017808 | eBay",
+            "brand": "Samsung",
+            "model_code": "s22c650d"
+          }
+        ]
+      ],
+      "edge": [
+        "ca.pcpartpicker.com//409",
+        "www.ebay.com//9783"
+      ],
+      "details": {
+        "Gold relation": "Different products",
+        "Final relation": "Same cluster",
+        "Compared title tokens": "s22c650d / s22c650d",
+        "Final cluster sizes": "9"
+      }
+    }
+  ]
+}

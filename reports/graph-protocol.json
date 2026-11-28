@@ -1,0 +1,91 @@
+{
+  "no_codes_config": {
+    "anchor": 0.5,
+    "mean": 0.4,
+    "coverage": 0.6,
+    "veto": 0.08,
+    "cheap_coef": [
+      -0.3806472810585588,
+      1.2789042389710552,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "joint_coef": [
+      -1.806613780090595,
+      1.1749209061920436,
+      0.8254513783518242,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "dominant_only_config": {
+    "anchor": 0.8,
+    "mean": 0.2,
+    "coverage": 0.1,
+    "veto": 0.08,
+    "cheap_coef": [
+      -2.02089324208061,
+      1.1207579244641332,
+      5.021223743588063,
+      -0.7766113616507844,
+      0.0
+    ],
+    "joint_coef": [
+      -2.9101386056358445,
+      1.0452119273432234,
+      0.5935184590788969,
+      4.449846780067596,
+      -0.7212852385370699,
+      0.0
+    ]
+  },
+  "lexical_threshold": 1.0,
+  "version": 1,
+  "config": {
+    "anchor": 0.5,
+    "mean": 0.2,
+    "coverage": 0.35,
+    "veto": 0.08,
+    "cheap_coef": [
+      -2.0020868481754883,
+      1.0504612059485832,
+      4.950958935296547,
+      -1.0840096365699372,
+      4.925908798047735
+    ],
+    "joint_coef": [
+      -2.982976249487465,
+      0.9848762842865555,
+      0.623721923428142,
+      4.420865823530416,
+      -1.0257831462883358,
+      4.75003875092037
+    ]
+  },
+  "cc_threshold": 0.9759592679536856,
+  "budgets": [
+    0,
+    64,
+    128,
+    256,
+    512
+  ],
+  "primary_budget": 256,
+  "calibration_hashes": {
+    "records": "7cd1412bcdef519d991fa795e4c09b2d7baac7ba7e93af616b9304e364d23502",
+    "candidates": "6367bc5d85495ea7982c07ae4b8a6a1cd88ccc4e569881d35616513821f72345",
+    "score_cache": "ccba23abc5fc3ea4e8651e35114455439802a5959dad929f60c0dfed009376f5",
+    "embeddings": "50cafcb7ab36804755b22ae70a1c8f1456e7ff783fb069cdcf743c26592c1119"
+  },
+  "lexical_baseline": "Pick the most frequent eligible model-like title token in each catalog; earliest title occurrence breaks ties. Exclude unit/resolution specifications. Form connected components only on retrieved edges with identical nonempty keys. This recipe was selected on calibration.",
+  "retrieval": "Independent title char_wb TF-IDF 3..5 + frozen normalized MiniLM embeddings. Union of directed top 20 positive cosine neighbors per listing per channel; ties by record ID.",
+  "universe": "All unordered candidates, whether within or between initial seeds. One unique candidate evaluation costs one call.",
+  "scoring": "Two calibration-only L2 logistic models predict gold on candidate pairs from log odds of WDC cheap or WDC cheap+cross-encoder probabilities, plus binary flags for agreement/conflict of dominant title model codes, and optional presence of a shared alternate when dominant codes conflict. No reweighting.",
+  "selection": "Maximize cheap-only cross-source F0.5 on calibration, break ties using B3 F1 then all-pair F1. Independent threshold search for connected components. Identical seeds and parameters for both policies.",
+  "policies": "Each seed dendrogram cut or inter-seed pair defines a fixed group. Rank by uncertainty around tightest anchor/mean gate divided by evidence rank. Impact multiplies by log2(2 + number of cross-source pairs in that cut). Evidence rank, candidates, and all other rules are shared. Rebuild with purchased scores; low verified joint scores hard-veto any containing merge.",
+  "uncertainty": "Paired bootstrap resamples connected blocks of the two partitions and gold together; conditions on these fitted models and this catalog.",
+  "target": "At 256 unique calls, at least 25% fewer false cross-source implied pairs than uncertainty and cross-source recall no more than one percentage point lower. Undefined relative gain if uncertainty has zero errors.",
+  "timing": "Offline score replay measures quality and charged requests. Neural forward-pass measurements are recorded separately."
+}

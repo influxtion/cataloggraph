@@ -1,0 +1,115 @@
+{
+  "purpose": "Functional demonstration with two illustrative merchant listings, real trained models, and a temporary SQLite catalog.",
+  "execution": {
+    "device": "cpu",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "cpu_threads": 2,
+    "gpu": null,
+    "python": "3.12.10",
+    "torch": "2.6.0+cu124"
+  },
+  "inputs": {
+    "initial": [
+      {
+        "id": "north-297",
+        "source": "north.example",
+        "brand": "ASUS",
+        "title": "ASUS VS228H-P 21.5 inch Full HD LED monitor"
+      },
+      {
+        "id": "display-107",
+        "source": "display.example",
+        "brand": "ASUS",
+        "title": "ASUS VS228H-P 21.5 inch Full HD LED monitor"
+      }
+    ],
+    "corrected": {
+      "id": "display-107",
+      "source": "display.example",
+      "brand": "Dell",
+      "title": "Dell UltraSharp U2723QE 27 inch 4K USB-C monitor"
+    }
+  },
+  "artifacts": {
+    "fast_weights_sha256": "cea6629d7a983cd2a09063b13d503bab7d74158dcd1229ead56a291975880612",
+    "cross_weights_sha256": "38330def9bb23af7406115b01dac024379c0e09dd9a054adf4408c0d4246a3c5",
+    "graph_protocol_sha256": "3cab1e81463529012af96bc64669e7dd06764e1b28be9c0753612c14e53e2f7a"
+  },
+  "initial_upsert": {
+    "catalog_revision": 1,
+    "changed": 2
+  },
+  "idempotent_retry": {
+    "catalog_revision": 1,
+    "changed": 0
+  },
+  "initial_rebuild": {
+    "version": "539cb36eca57c6327cfca29bb3fc88e251379d434f2e6e8bbb821a8821667f91",
+    "catalog_revision": 1,
+    "clusters": 1,
+    "calls": 1,
+    "verification_requests": 1,
+    "neural_evaluations": 1,
+    "neural_cache_hits": 0
+  },
+  "warm_rebuild": {
+    "version": "539cb36eca57c6327cfca29bb3fc88e251379d434f2e6e8bbb821a8821667f91",
+    "catalog_revision": 1,
+    "clusters": 1,
+    "calls": 1,
+    "verification_requests": 1,
+    "neural_evaluations": 0,
+    "neural_cache_hits": 1
+  },
+  "merged_clusters": [
+    [
+      "display-107",
+      "north-297"
+    ]
+  ],
+  "correction": {
+    "catalog_revision": 2,
+    "changed": 1
+  },
+  "active_read_after_update_status": 409,
+  "rebuild_after_correction": {
+    "version": "8ea68cb411c10c8dc252773a6e5343d38cdc8480319bf6d4205affc9b8db2921",
+    "catalog_revision": 2,
+    "clusters": 2,
+    "calls": 1,
+    "verification_requests": 1,
+    "neural_evaluations": 0,
+    "neural_cache_hits": 1
+  },
+  "split_clusters": [
+    [
+      "display-107"
+    ],
+    [
+      "north-297"
+    ]
+  ],
+  "historical_read": {
+    "version": "539cb36eca57c6327cfca29bb3fc88e251379d434f2e6e8bbb821a8821667f91",
+    "stale": true,
+    "clusters": [
+      [
+        "display-107",
+        "north-297"
+      ]
+    ],
+    "original_title": "ASUS VS228H-P 21.5 inch Full HD LED monitor"
+  },
+  "edited_pair_match": {
+    "model": "cross",
+    "model_version": "6ea493419c96e805daf6131bc5b9560fa7f21ab4679b47386e58cfc37847c316",
+    "probability": 0.007073899731040001,
+    "cached": false
+  },
+  "reversed_pair_match": {
+    "model": "cross",
+    "model_version": "6ea493419c96e805daf6131bc5b9560fa7f21ab4679b47386e58cfc37847c316",
+    "probability": 0.007073899731040001,
+    "cached": true
+  }
+}

@@ -1,0 +1,1755 @@
+{
+  "policy": "impact",
+  "budget": 256,
+  "split": "test",
+  "examples": [
+    {
+      "kind": "verified_veto",
+      "listings": [
+        {
+          "id": "www.ebay.com//19927",
+          "title": "ELO Touch Intellitouch 1515L 15\" Touch Screen Monitor ET1515L 8CWC 1 GY G | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#002"
+        },
+        {
+          "id": "www.ohc24.ch//318",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo - 1515L IntelliTouch E399324",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#002"
+        }
+      ],
+      "same_gold": true,
+      "same_seed": false,
+      "same_final": false,
+      "left_cluster": [
+        {
+          "id": "catalog.com//254",
+          "title": "Elo Touch 1515L 15\" LCD Monitor - Pricing and Details - Catalog.com",
+          "source": "catalog.com",
+          "entity_id": "ENTITY#002"
+        },
+        {
+          "id": "catalog.com//596",
+          "title": "Elo Touch IntelliTouch 1515L 15\" Touch Screen Monitor - Pricing and Details - Catalog.com",
+          "source": "catalog.com",
+          "entity_id": "ENTITY#002"
+        },
+        {
+          "id": "ce.yikus.com//1219",
+          "title": "Elo 1515l Desktop Touchscreen Lcd Monitor 15 Inch Surface  - Yikus.com",
+          "source": "ce.yikus.com",
+          "entity_id": "ENTITY#002"
+        },
+        {
+          "id": "www.ebay.com//12307",
+          "title": "ELO 1000 Series 1515L Touch Screen Monitor IGRMV21394 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#002"
+        },
+        {
+          "id": "www.ebay.com//14413",
+          "title": "ELO LCD Touchscreen Monitor 1515L E779029 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#002"
+        },
+        {
+          "id": "www.ebay.com//16628",
+          "title": "ELO Touch 1515L 15\" Touch Screen Point of Sale USB Serial POS LCD Monitor | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#002"
+        },
+        {
+          "id": "www.ebay.com//19927",
+          "title": "ELO Touch Intellitouch 1515L 15\" Touch Screen Monitor ET1515L 8CWC 1 GY G | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#002"
+        },
+        {
+          "id": "www.ebay.com//22113",
+          "title": "Elo Touch IntelliTouch 1515L 15\" Touch Screen Point of Sale POS LCD Monitor",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#002"
+        },
+        {
+          "id": "www.ebay.com//23335",
+          "title": "ELO Touch Intellitouch 1515L 15\" Touch Screen Monitor | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#002"
+        },
+        {
+          "id": "www.ebay.com//23720",
+          "title": "ELO 1515L 15\" LCD Touchscreen Monitor 4 3 14 20 MS IGRMLJ9313 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#002"
+        },
+        {
+          "id": "www.getprice.com.au//280",
+          "title": "Elo 1515L 15inch Touch LCD Monitor | Compare Prices & Save shopping in Australia",
+          "source": "www.getprice.com.au",
+          "entity_id": "ENTITY#002"
+        },
+        {
+          "id": "www.makingbuyingeasy.co.uk//388",
+          "title": "Elo TouchSystems 1515L - MBE",
+          "source": "www.makingbuyingeasy.co.uk",
+          "entity_id": "ENTITY#002"
+        },
+        {
+          "id": "www.makingbuyingeasy.co.uk//489",
+          "title": "Elo TouchSystems 1515L - MBE",
+          "source": "www.makingbuyingeasy.co.uk",
+          "entity_id": "ENTITY#002"
+        },
+        {
+          "id": "www.makingbuyingeasy.co.uk//585",
+          "title": "Elo TouchSystems 1515L - MBE",
+          "source": "www.makingbuyingeasy.co.uk",
+          "entity_id": "ENTITY#002"
+        },
+        {
+          "id": "www.officedepot.com//255",
+          "title": "Elo 1515L 15 LCD Touchscreen Monitor 43 1420 ms by Office Depot",
+          "source": "www.officedepot.com",
+          "entity_id": "ENTITY#002"
+        },
+        {
+          "id": "www.officedepot.com//289",
+          "title": "Elo 1000 Series 1515L Touch Screen Monitor by Office Depot",
+          "source": "www.officedepot.com",
+          "entity_id": "ENTITY#002"
+        }
+      ],
+      "right_cluster": [
+        {
+          "id": "www.best-deal-items.com//738",
+          "title": "Elo 1717L 17\" LED LCD Touchscreen Monitor   5:4   5 Ms 5 Wire Resistive E649473 | UK | Ebay Items | Best Deal Items | Auctions | Free Shipping | Goods | Services | Wholesales | Retail | Trade",
+          "source": "www.best-deal-items.com",
+          "entity_id": "ENTITY#014"
+        },
+        {
+          "id": "www.nexus-t.co.uk//50",
+          "title": "ASUS VS248H 24\" Widescreen LED Black Monitor (1920x1080/2ms/VGA/DVI-D/HDMI) : Monitors : Monitors : Nexus Technology UK, Colchester, Essex",
+          "source": "www.nexus-t.co.uk",
+          "entity_id": "ENTITY#183"
+        },
+        {
+          "id": "www.ohc24.ch//160",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1919L Projected Capacitive E309750",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#019"
+        },
+        {
+          "id": "www.ohc24.ch//18",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions 1919L 18.5-INCH LCD ACCUTOUCH DUAL E706956",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#019"
+        },
+        {
+          "id": "www.ohc24.ch//186",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1519L iTouch Plus E287348",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#003"
+        },
+        {
+          "id": "www.ohc24.ch//209",
+          "title": "OHC24 Shop : Monitor > 80 Zoll and greater > NEC MultiSync - V801 IRT (MultiTouch) 60003718",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#205"
+        },
+        {
+          "id": "www.ohc24.ch//22",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Dell U2713HM 27\" >  8ms >  350cd >  2560x1440 >  16:9 210-40673",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#156"
+        },
+        {
+          "id": "www.ohc24.ch//239",
+          "title": "OHC24 Shop : Monitor > Monitor search help > 3M M2767PW 68 > 6CM 27IN LED 68.6 cm (27\")/ DE272920880",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#225"
+        },
+        {
+          "id": "www.ohc24.ch//304",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1519L Projected Capacitive E651942",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#003"
+        },
+        {
+          "id": "www.ohc24.ch//315",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1717L iTouch Zero-Bezel E017030",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#014"
+        },
+        {
+          "id": "www.ohc24.ch//316",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Philips 272P4QPJKEB/00 27\" LED PLS >  Quad HD",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#038"
+        },
+        {
+          "id": "www.ohc24.ch//318",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo - 1515L IntelliTouch E399324",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#002"
+        },
+        {
+          "id": "www.ohc24.ch//332",
+          "title": "OHC24 Shop : Monitor > 80 Zoll and greater > LG Electronics 84WS70MS 213CM 84IN ANA/DIG 84WS70MS-B.AEU",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#207"
+        },
+        {
+          "id": "www.ohc24.ch//363",
+          "title": "OHC24 Shop : Monitor > 80 Zoll and greater > NEC V801 LCD 203.2 CM 80IN ANA/DIG LCD-Display/ 203.2 cm 60003482",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#205"
+        },
+        {
+          "id": "www.ohc24.ch//412",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1928L IntelliTouch E188117",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#020"
+        },
+        {
+          "id": "www.ohc24.ch//443",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions 1919L - 19IN IT - dark grey E015447",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#019"
+        },
+        {
+          "id": "www.ohc24.ch//450",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Asus VS248H 24W TN LED 1920X1080 250CD/IN 2MS 90LME3101Q00041C",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#183"
+        },
+        {
+          "id": "www.ohc24.ch//453",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions ET1717L Touchdisplay E679434",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#014"
+        },
+        {
+          "id": "www.ohc24.ch//471",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Samsung Monitor 24\" S.masterS24C650BW LS24C65KBWV/EN",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#140"
+        },
+        {
+          "id": "www.ohc24.ch//509",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Dell - E2414H 860-10215",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#085"
+        },
+        {
+          "id": "www.ohc24.ch//51",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions 1529L AccuTouch TallStand E785333",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#004"
+        },
+        {
+          "id": "www.ohc24.ch//624",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions 1519L >  15.6-INCH LCD >  ITOUCH >  DUAL E114849",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#003"
+        },
+        {
+          "id": "www.ohc24.ch//673",
+          "title": "OHC24 Shop : Monitor > 80 Zoll and greater > LG Electronics Display 84\" 84WS70MS E-LED",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#207"
+        },
+        {
+          "id": "www.ohc24.ch//683",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions ET1717L TOUCHDISPLAY E649473",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#014"
+        },
+        {
+          "id": "www.ohc24.ch//720",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions ET1717L Touchdisplay E227652",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#014"
+        },
+        {
+          "id": "www.ohc24.ch//811",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo - 1915L AccuTouch E607608",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#018"
+        },
+        {
+          "id": "www.ohc24.ch//826",
+          "title": "OHC24 Shop : Monitor > Monitor search help > ASUS - MX299Q 90LM0080-B01170",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#117"
+        },
+        {
+          "id": "www.ohc24.ch//83",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Philips C272P4QPKEW/00 27\" LED Clinical PLS",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#038"
+        },
+        {
+          "id": "www.ohc24.ch//843",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo - 1715L AccuTouch E603162",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#013"
+        },
+        {
+          "id": "www.ohc24.ch//872",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Dell - P2314H 859-BBCV",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#124"
+        },
+        {
+          "id": "www.ohc24.ch//89",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1919L iTouch Plus E902720",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#019"
+        }
+      ],
+      "query": {
+        "pair": [
+          "www.ebay.com//19927",
+          "www.ohc24.ch//318"
+        ],
+        "kind": "deferred_merge",
+        "cross_source_exposure": 496,
+        "uncertainty": 0.9755969910412553,
+        "priority": 2.1853377311623636,
+        "evidence_rank": 4,
+        "cheap": 0.879926742291992,
+        "raw_neural": 0.4414607286453247,
+        "verified": 0.6763387444939448
+      },
+      "decision": {
+        "trigger": [
+          "www.ebay.com//19927",
+          "www.ohc24.ch//318"
+        ],
+        "anchor": 0.6763387444939448,
+        "mean": 0.17546335230899635,
+        "coverage": 0.04032258064516129,
+        "left": [
+          "catalog.com//254",
+          "catalog.com//596",
+          "ce.yikus.com//1219",
+          "www.ebay.com//12307",
+          "www.ebay.com//14413",
+          "www.ebay.com//16628",
+          "www.ebay.com//19927",
+          "www.ebay.com//22113",
+          "www.ebay.com//23335",
+          "www.ebay.com//23720",
+          "www.getprice.com.au//280",
+          "www.makingbuyingeasy.co.uk//388",
+          "www.makingbuyingeasy.co.uk//489",
+          "www.makingbuyingeasy.co.uk//585",
+          "www.officedepot.com//255",
+          "www.officedepot.com//289"
+        ],
+        "right": [
+          "www.best-deal-items.com//738",
+          "www.nexus-t.co.uk//50",
+          "www.ohc24.ch//160",
+          "www.ohc24.ch//18",
+          "www.ohc24.ch//186",
+          "www.ohc24.ch//209",
+          "www.ohc24.ch//22",
+          "www.ohc24.ch//239",
+          "www.ohc24.ch//304",
+          "www.ohc24.ch//315",
+          "www.ohc24.ch//316",
+          "www.ohc24.ch//318",
+          "www.ohc24.ch//332",
+          "www.ohc24.ch//363",
+          "www.ohc24.ch//412",
+          "www.ohc24.ch//443",
+          "www.ohc24.ch//450",
+          "www.ohc24.ch//453",
+          "www.ohc24.ch//471",
+          "www.ohc24.ch//509",
+          "www.ohc24.ch//51",
+          "www.ohc24.ch//624",
+          "www.ohc24.ch//673",
+          "www.ohc24.ch//683",
+          "www.ohc24.ch//720",
+          "www.ohc24.ch//811",
+          "www.ohc24.ch//826",
+          "www.ohc24.ch//83",
+          "www.ohc24.ch//843",
+          "www.ohc24.ch//872",
+          "www.ohc24.ch//89"
+        ],
+        "evidence_count": 20,
+        "conflict": [
+          "www.best-deal-items.com//738",
+          "www.ebay.com//23335"
+        ],
+        "reason": "verified_veto"
+      }
+    },
+    {
+      "kind": "low_mean",
+      "listings": [
+        {
+          "id": "www.ebay.com//18180",
+          "title": "Asus VS228H P 21 5 LED LCD Monitor 16 9 5 MS Adjustable Display Angle 1 0777781887877 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#179"
+        },
+        {
+          "id": "www.pc-canada.com//328",
+          "title": "VE228H - Asus Ve228h Widescreen Lcd Monitor - PC-Canada.com",
+          "source": "www.pc-canada.com",
+          "entity_id": "ENTITY#165"
+        }
+      ],
+      "same_gold": false,
+      "same_seed": false,
+      "same_final": false,
+      "left_cluster": [
+        {
+          "id": "www.ebay.com//11717",
+          "title": "Asus VS228H P 21 5\" Widescreen LED Blacklit LCD Monitor 50 000 000 1 5ms 192 0777781887877 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#179"
+        },
+        {
+          "id": "www.ebay.com//11833",
+          "title": "Asus VS228H P 22 inch Full HD 5ms LED Lit LCD Monitor 0777781887877 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#179"
+        },
+        {
+          "id": "www.ebay.com//12083",
+          "title": "Used Asus VS228H P 21 5\" Widescreen LED Monitor Black 0777781887877 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#179"
+        },
+        {
+          "id": "www.ebay.com//15835",
+          "title": "Asus VS228H P 22 inch Full HD 5ms LED Lit LCD Monitor 0777781887877 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#179"
+        },
+        {
+          "id": "www.ebay.com//18180",
+          "title": "Asus VS228H P 21 5 LED LCD Monitor 16 9 5 MS Adjustable Display Angle 1 0777781887877 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#179"
+        },
+        {
+          "id": "www.ebay.com//18581",
+          "title": "For Parts Fix as Is Asus VS228H P 22 inch Full HD 5ms LED Lit LCD Monitor 0777781887877 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#179"
+        },
+        {
+          "id": "www.ebay.com//18893",
+          "title": "Asus VS228H P 22 inch Full HD 5ms LED Lit LCD Monitor Free Shipping 0777781887877 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#179"
+        },
+        {
+          "id": "www.ebay.com//19958",
+          "title": "Asus VS228H P 21 5 inch Full HD LED Monitor Black Brand New 0777781887877 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#179"
+        },
+        {
+          "id": "www.ebay.com//20155",
+          "title": "Asus VS228H P 21 5\" Screen LED Lit Monitor 410113 Free Shipping 0777781887877 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#179"
+        },
+        {
+          "id": "www.ebay.com//20385",
+          "title": "Asus VS228H P 22 inch Full HD 5ms LED Lit LCD Monitor 0777781887877 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#179"
+        },
+        {
+          "id": "www.ebay.com//21072",
+          "title": "Asus VS228H P 22 inch Full HD 5ms LED Lit LCD Monitor Free Shipping New 0777781887877 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#179"
+        },
+        {
+          "id": "www.ebay.com//21358",
+          "title": "Used Asus VS228H P 21 5\" Widescreen LED Monitor Black Read 0777781887877 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#179"
+        },
+        {
+          "id": "www.ebay.com//22151",
+          "title": "22\" LED Asus vs VS228H P 21 5\" LED LCD Monitor HDMI DVI VGA 1920x1080 0777781887877 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#179"
+        },
+        {
+          "id": "www.ebay.com//22161",
+          "title": "Asus VS228H P 22 inch Full HD 5ms LED Lit LCD Monitor 4 3 and 50000 1 2 0777781887877 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#179"
+        },
+        {
+          "id": "www.ebay.com//22966",
+          "title": "Asus VS228H P 22 inch Full HD 5ms LED Lit LCD Monitor 0777781887877 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#179"
+        },
+        {
+          "id": "www.ebay.com//23385",
+          "title": "Asus VS228H P 22 inch Full HD 5ms LED Lit LCD Monitor 4 3 and 50000 1 1 0777781887877 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#179"
+        },
+        {
+          "id": "www.ebay.com//9436",
+          "title": "Asus VS228H P 22\" Widescreen LED LCD Monitor 0777781887877 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#179"
+        },
+        {
+          "id": "www.officedepot.com//14",
+          "title": "Asus VS228H P 215 LED LCD Monitor 169 5 ms by Office Depot",
+          "source": "www.officedepot.com",
+          "entity_id": "ENTITY#179"
+        },
+        {
+          "id": "www.shopmania.com//655",
+          "title": "Compare prices for Asus VS228H monitor, Asus VS 228H reviews - ShopMania",
+          "source": "www.shopmania.com",
+          "entity_id": "ENTITY#179"
+        }
+      ],
+      "right_cluster": [
+        {
+          "id": "ca.pcpartpicker.com//363",
+          "title": "Asus VE228H 21.5\" Monitor (VE228H) - PCPartPicker Canada",
+          "source": "ca.pcpartpicker.com",
+          "entity_id": "ENTITY#165"
+        },
+        {
+          "id": "ce.yikus.com//1309",
+          "title": "Asus Ve228h 21.5 Inch Full Hd Led Monitor Integrated Speakers  - Yikus.com",
+          "source": "ce.yikus.com",
+          "entity_id": "ENTITY#165"
+        },
+        {
+          "id": "www.ebay.com//10100",
+          "title": "Asus VE228H 21 5\" LED LCD Monitor 16 9 5 MS SYNX2765049 4719543326008 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#165"
+        },
+        {
+          "id": "www.ebay.com//11054",
+          "title": "22\" Asus VE228H 21 5\" LED 1920x1080 LCD Monitor Speakers HDMI DVI VGA Inputs 4719543326008 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#165"
+        },
+        {
+          "id": "www.ebay.com//19711",
+          "title": "Asus VE228H 21 5 inch Full HD LED Monitor with Integrated Speakers Brand New 4719543326008 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#165"
+        },
+        {
+          "id": "www.ebay.com//22316",
+          "title": "Asus VE228H 21 5\" 22inch 22\" Widescreen LED LCD Monitor 4719543326008 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#165"
+        },
+        {
+          "id": "www.ebay.com//22427",
+          "title": "Asus VE228H 21 5\" Full HD LED Monitor Computer Desktop | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#165"
+        },
+        {
+          "id": "www.ebay.com//22672",
+          "title": "Asus VE228H 22\" Widescreen Flat Panel LED Monitor 4719543326008 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#165"
+        },
+        {
+          "id": "www.ebay.com//22751",
+          "title": "Asus VE228H 22\" LED Flat Panel TFT LCD Computer Monitor 4719543326008 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#165"
+        },
+        {
+          "id": "www.ebay.com//23425",
+          "title": "Asus ve VE228H 21 5\" LED LCD Monitor Built in Speakers 4719543326008 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#165"
+        },
+        {
+          "id": "www.getprice.com.au//340",
+          "title": "Asus VE228H 21.5inch LCD Monitor | Compare Prices & Save shopping in Australia",
+          "source": "www.getprice.com.au",
+          "entity_id": "ENTITY#165"
+        },
+        {
+          "id": "www.officedepot.com//263",
+          "title": "Asus VE228H 215 LED LCD Monitor 169 5 ms by Office Depot",
+          "source": "www.officedepot.com",
+          "entity_id": "ENTITY#165"
+        },
+        {
+          "id": "www.pc-canada.com//328",
+          "title": "VE228H - Asus Ve228h Widescreen Lcd Monitor - PC-Canada.com",
+          "source": "www.pc-canada.com",
+          "entity_id": "ENTITY#165"
+        },
+        {
+          "id": "www.shopmania.com//673",
+          "title": "Compare prices for Asus VE228H monitor, Asus VE 228H reviews - ShopMania",
+          "source": "www.shopmania.com",
+          "entity_id": "ENTITY#165"
+        },
+        {
+          "id": "www.softwarecity.ca//5653",
+          "title": "Asus Ve228h 21.5\" Led Lcd Monitor - 16:9 - 5 Ms - Adjustable Display Angle - 1920 X 1080 - 16.7 Million Colors - 250 Nit - 10,000,000:1 - Full Hd - Speakers - Dvi - Hdmi - Vga - 29 W - Black - Energy Star, Weee - (VE228H) - SoftwareCity.ca - Canada",
+          "source": "www.softwarecity.ca",
+          "entity_id": "ENTITY#165"
+        },
+        {
+          "id": "www.vology.com//2660",
+          "title": "ASUS VE228H - Vology",
+          "source": "www.vology.com",
+          "entity_id": "ENTITY#165"
+        }
+      ],
+      "query": null,
+      "decision": {
+        "trigger": [
+          "www.ebay.com//18180",
+          "www.pc-canada.com//328"
+        ],
+        "anchor": 0.5661389437990381,
+        "mean": 0.08901960710525339,
+        "coverage": 0.10526315789473684,
+        "left": [
+          "www.ebay.com//11717",
+          "www.ebay.com//11833",
+          "www.ebay.com//12083",
+          "www.ebay.com//15835",
+          "www.ebay.com//18180",
+          "www.ebay.com//18581",
+          "www.ebay.com//18893",
+          "www.ebay.com//19958",
+          "www.ebay.com//20155",
+          "www.ebay.com//20385",
+          "www.ebay.com//21072",
+          "www.ebay.com//21358",
+          "www.ebay.com//22151",
+          "www.ebay.com//22161",
+          "www.ebay.com//22966",
+          "www.ebay.com//23385",
+          "www.ebay.com//9436",
+          "www.officedepot.com//14",
+          "www.shopmania.com//655"
+        ],
+        "right": [
+          "ca.pcpartpicker.com//363",
+          "ce.yikus.com//1309",
+          "www.ebay.com//10100",
+          "www.ebay.com//11054",
+          "www.ebay.com//19711",
+          "www.ebay.com//22316",
+          "www.ebay.com//22427",
+          "www.ebay.com//22672",
+          "www.ebay.com//22751",
+          "www.ebay.com//23425",
+          "www.getprice.com.au//340",
+          "www.officedepot.com//263",
+          "www.pc-canada.com//328",
+          "www.shopmania.com//673",
+          "www.softwarecity.ca//5653",
+          "www.vology.com//2660"
+        ],
+        "evidence_count": 32,
+        "conflict": null,
+        "reason": "low_mean"
+      }
+    },
+    {
+      "kind": "sparse_evidence",
+      "listings": [
+        {
+          "id": "www.ohc24.ch//239",
+          "title": "OHC24 Shop : Monitor > Monitor search help > 3M M2767PW 68 > 6CM 27IN LED 68.6 cm (27\")/ DE272920880",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#225"
+        },
+        {
+          "id": "www.ohc24.ch//772",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Hewlett-Packard Z30i 30IN IPS LED Display 76.2 cm (30 D7P94A4#UUZ",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#200"
+        }
+      ],
+      "same_gold": false,
+      "same_seed": false,
+      "same_final": false,
+      "left_cluster": [
+        {
+          "id": "www.best-deal-items.com//738",
+          "title": "Elo 1717L 17\" LED LCD Touchscreen Monitor   5:4   5 Ms 5 Wire Resistive E649473 | UK | Ebay Items | Best Deal Items | Auctions | Free Shipping | Goods | Services | Wholesales | Retail | Trade",
+          "source": "www.best-deal-items.com",
+          "entity_id": "ENTITY#014"
+        },
+        {
+          "id": "www.nexus-t.co.uk//50",
+          "title": "ASUS VS248H 24\" Widescreen LED Black Monitor (1920x1080/2ms/VGA/DVI-D/HDMI) : Monitors : Monitors : Nexus Technology UK, Colchester, Essex",
+          "source": "www.nexus-t.co.uk",
+          "entity_id": "ENTITY#183"
+        },
+        {
+          "id": "www.ohc24.ch//160",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1919L Projected Capacitive E309750",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#019"
+        },
+        {
+          "id": "www.ohc24.ch//18",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions 1919L 18.5-INCH LCD ACCUTOUCH DUAL E706956",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#019"
+        },
+        {
+          "id": "www.ohc24.ch//186",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1519L iTouch Plus E287348",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#003"
+        },
+        {
+          "id": "www.ohc24.ch//209",
+          "title": "OHC24 Shop : Monitor > 80 Zoll and greater > NEC MultiSync - V801 IRT (MultiTouch) 60003718",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#205"
+        },
+        {
+          "id": "www.ohc24.ch//22",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Dell U2713HM 27\" >  8ms >  350cd >  2560x1440 >  16:9 210-40673",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#156"
+        },
+        {
+          "id": "www.ohc24.ch//239",
+          "title": "OHC24 Shop : Monitor > Monitor search help > 3M M2767PW 68 > 6CM 27IN LED 68.6 cm (27\")/ DE272920880",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#225"
+        },
+        {
+          "id": "www.ohc24.ch//304",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1519L Projected Capacitive E651942",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#003"
+        },
+        {
+          "id": "www.ohc24.ch//315",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1717L iTouch Zero-Bezel E017030",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#014"
+        },
+        {
+          "id": "www.ohc24.ch//316",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Philips 272P4QPJKEB/00 27\" LED PLS >  Quad HD",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#038"
+        },
+        {
+          "id": "www.ohc24.ch//318",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo - 1515L IntelliTouch E399324",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#002"
+        },
+        {
+          "id": "www.ohc24.ch//332",
+          "title": "OHC24 Shop : Monitor > 80 Zoll and greater > LG Electronics 84WS70MS 213CM 84IN ANA/DIG 84WS70MS-B.AEU",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#207"
+        },
+        {
+          "id": "www.ohc24.ch//363",
+          "title": "OHC24 Shop : Monitor > 80 Zoll and greater > NEC V801 LCD 203.2 CM 80IN ANA/DIG LCD-Display/ 203.2 cm 60003482",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#205"
+        },
+        {
+          "id": "www.ohc24.ch//412",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1928L IntelliTouch E188117",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#020"
+        },
+        {
+          "id": "www.ohc24.ch//443",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions 1919L - 19IN IT - dark grey E015447",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#019"
+        },
+        {
+          "id": "www.ohc24.ch//450",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Asus VS248H 24W TN LED 1920X1080 250CD/IN 2MS 90LME3101Q00041C",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#183"
+        },
+        {
+          "id": "www.ohc24.ch//453",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions ET1717L Touchdisplay E679434",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#014"
+        },
+        {
+          "id": "www.ohc24.ch//471",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Samsung Monitor 24\" S.masterS24C650BW LS24C65KBWV/EN",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#140"
+        },
+        {
+          "id": "www.ohc24.ch//509",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Dell - E2414H 860-10215",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#085"
+        },
+        {
+          "id": "www.ohc24.ch//51",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions 1529L AccuTouch TallStand E785333",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#004"
+        },
+        {
+          "id": "www.ohc24.ch//624",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions 1519L >  15.6-INCH LCD >  ITOUCH >  DUAL E114849",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#003"
+        },
+        {
+          "id": "www.ohc24.ch//673",
+          "title": "OHC24 Shop : Monitor > 80 Zoll and greater > LG Electronics Display 84\" 84WS70MS E-LED",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#207"
+        },
+        {
+          "id": "www.ohc24.ch//683",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions ET1717L TOUCHDISPLAY E649473",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#014"
+        },
+        {
+          "id": "www.ohc24.ch//720",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions ET1717L Touchdisplay E227652",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#014"
+        },
+        {
+          "id": "www.ohc24.ch//811",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo - 1915L AccuTouch E607608",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#018"
+        },
+        {
+          "id": "www.ohc24.ch//826",
+          "title": "OHC24 Shop : Monitor > Monitor search help > ASUS - MX299Q 90LM0080-B01170",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#117"
+        },
+        {
+          "id": "www.ohc24.ch//83",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Philips C272P4QPKEW/00 27\" LED Clinical PLS",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#038"
+        },
+        {
+          "id": "www.ohc24.ch//843",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo - 1715L AccuTouch E603162",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#013"
+        },
+        {
+          "id": "www.ohc24.ch//872",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Dell - P2314H 859-BBCV",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#124"
+        },
+        {
+          "id": "www.ohc24.ch//89",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1919L iTouch Plus E902720",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#019"
+        }
+      ],
+      "right_cluster": [
+        {
+          "id": "ca.pcpartpicker.com//432",
+          "title": "HP Smartbuy Z30i 60Hz 30.0\" Monitor (D7P94A8#ABA) - PCPartPicker Canada",
+          "source": "ca.pcpartpicker.com",
+          "entity_id": "ENTITY#200"
+        },
+        {
+          "id": "www.ebay.com//15988",
+          "title": "Hewlett Packard HP Business Z30I 30 LED LCD Monitor 16 10 8 MS D7P94A8 ABA | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#200"
+        },
+        {
+          "id": "www.getprice.com.au//265",
+          "title": "HP Z30I 30inch LED Monitor | Compare Prices & Save shopping in Australia",
+          "source": "www.getprice.com.au",
+          "entity_id": "ENTITY#200"
+        },
+        {
+          "id": "www.getprice.com.au//392",
+          "title": "HP Z30i D7P94A4 30inch LCD Monitors | Compare Prices & Save shopping in Australia",
+          "source": "www.getprice.com.au",
+          "entity_id": "ENTITY#200"
+        },
+        {
+          "id": "www.makingbuyingeasy.co.uk//141",
+          "title": "HP Z30i - MBE",
+          "source": "www.makingbuyingeasy.co.uk",
+          "entity_id": "ENTITY#200"
+        },
+        {
+          "id": "www.makingbuyingeasy.co.uk//250",
+          "title": "HP Z30i - MBE",
+          "source": "www.makingbuyingeasy.co.uk",
+          "entity_id": "ENTITY#200"
+        },
+        {
+          "id": "www.makingbuyingeasy.co.uk//334",
+          "title": "HP Z30i - MBE",
+          "source": "www.makingbuyingeasy.co.uk",
+          "entity_id": "ENTITY#200"
+        },
+        {
+          "id": "www.makingbuyingeasy.co.uk//494",
+          "title": "HP Z30i - MBE",
+          "source": "www.makingbuyingeasy.co.uk",
+          "entity_id": "ENTITY#200"
+        },
+        {
+          "id": "www.makingbuyingeasy.co.uk//570",
+          "title": "HP Z30i - MBE",
+          "source": "www.makingbuyingeasy.co.uk",
+          "entity_id": "ENTITY#200"
+        },
+        {
+          "id": "www.makingbuyingeasy.co.uk//69",
+          "title": "HP Z30i - MBE",
+          "source": "www.makingbuyingeasy.co.uk",
+          "entity_id": "ENTITY#200"
+        },
+        {
+          "id": "www.mediashopuk.com//46",
+          "title": "HP Z30i - MediaShopUK",
+          "source": "www.mediashopuk.com",
+          "entity_id": "ENTITY#200"
+        },
+        {
+          "id": "www.mrhightech.com//11",
+          "title": "HP Z30i - MrHighTech Shop",
+          "source": "www.mrhightech.com",
+          "entity_id": "ENTITY#200"
+        },
+        {
+          "id": "www.ohc24.ch//772",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Hewlett-Packard Z30i 30IN IPS LED Display 76.2 cm (30 D7P94A4#UUZ",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#200"
+        },
+        {
+          "id": "www.planet-computer.it//239",
+          "title": "Hp Hewlett Packard HP Z30i D7P94A4 ABB Planet Computer.it",
+          "source": "www.planet-computer.it",
+          "entity_id": "ENTITY#200"
+        },
+        {
+          "id": "www.softwarecity.ca//1533",
+          "title": "Hp Business Z30i 30\" Led Lcd Monitor - 16:10 - 8 Ms - Adjustable Display Angle - 2560 X 1600 - 350 Cd/mÂ² - 1,000:1 - Wqxga - Dvi - Hdmi - Vga - Displayport - Usb - 125 W - Black - Energy Star, Epeat Gold, Tco Certified Edge - (D7P94A4#ABA) - SoftwareCity.ca - Canada",
+          "source": "www.softwarecity.ca",
+          "entity_id": "ENTITY#200"
+        },
+        {
+          "id": "www.softwarecity.ca//5699",
+          "title": "Hp Business Z30i 30\" Led Lcd Monitor - 16:10 - 8 Ms - Adjustable Display Angle - 2560 X 1600 - 350 Nit - 1,000:1 - Wqxga - Dvi - Hdmi - Vga - Displayport - Usb - 125 W - Black - Energy Star, Epeat Gold, Tco Certified Edge Displays 1.2 - (D7P94A8#ABA) - SoftwareCity.ca - Canada",
+          "source": "www.softwarecity.ca",
+          "entity_id": "ENTITY#200"
+        },
+        {
+          "id": "www.vology.com//2542",
+          "title": "HP D7P94A8#ABA Z Display Z30i LED Monitor - 30\" - Smart Buy - Vology",
+          "source": "www.vology.com",
+          "entity_id": "ENTITY#200"
+        },
+        {
+          "id": "www.vology.com//2544",
+          "title": "HP D7P94A4#ABA Z Display Z30i LED Monitor - 30\" - Vology",
+          "source": "www.vology.com",
+          "entity_id": "ENTITY#200"
+        }
+      ],
+      "query": null,
+      "decision": {
+        "trigger": [
+          "www.ohc24.ch//239",
+          "www.ohc24.ch//772"
+        ],
+        "anchor": 0.7384483327603262,
+        "mean": 0.8640677238170972,
+        "coverage": 0.026881720430107527,
+        "left": [
+          "www.best-deal-items.com//738",
+          "www.nexus-t.co.uk//50",
+          "www.ohc24.ch//160",
+          "www.ohc24.ch//18",
+          "www.ohc24.ch//186",
+          "www.ohc24.ch//209",
+          "www.ohc24.ch//22",
+          "www.ohc24.ch//239",
+          "www.ohc24.ch//304",
+          "www.ohc24.ch//315",
+          "www.ohc24.ch//316",
+          "www.ohc24.ch//318",
+          "www.ohc24.ch//332",
+          "www.ohc24.ch//363",
+          "www.ohc24.ch//412",
+          "www.ohc24.ch//443",
+          "www.ohc24.ch//450",
+          "www.ohc24.ch//453",
+          "www.ohc24.ch//471",
+          "www.ohc24.ch//509",
+          "www.ohc24.ch//51",
+          "www.ohc24.ch//624",
+          "www.ohc24.ch//673",
+          "www.ohc24.ch//683",
+          "www.ohc24.ch//720",
+          "www.ohc24.ch//811",
+          "www.ohc24.ch//826",
+          "www.ohc24.ch//83",
+          "www.ohc24.ch//843",
+          "www.ohc24.ch//872",
+          "www.ohc24.ch//89"
+        ],
+        "right": [
+          "ca.pcpartpicker.com//432",
+          "www.ebay.com//15988",
+          "www.getprice.com.au//265",
+          "www.getprice.com.au//392",
+          "www.makingbuyingeasy.co.uk//141",
+          "www.makingbuyingeasy.co.uk//250",
+          "www.makingbuyingeasy.co.uk//334",
+          "www.makingbuyingeasy.co.uk//494",
+          "www.makingbuyingeasy.co.uk//570",
+          "www.makingbuyingeasy.co.uk//69",
+          "www.mediashopuk.com//46",
+          "www.mrhightech.com//11",
+          "www.ohc24.ch//772",
+          "www.planet-computer.it//239",
+          "www.softwarecity.ca//1533",
+          "www.softwarecity.ca//5699",
+          "www.vology.com//2542",
+          "www.vology.com//2544"
+        ],
+        "evidence_count": 15,
+        "conflict": null,
+        "reason": "sparse_evidence"
+      }
+    },
+    {
+      "kind": "accepted",
+      "listings": [
+        {
+          "id": "www.ohc24.ch//363",
+          "title": "OHC24 Shop : Monitor > 80 Zoll and greater > NEC V801 LCD 203.2 CM 80IN ANA/DIG LCD-Display/ 203.2 cm 60003482",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#205"
+        },
+        {
+          "id": "www.ohc24.ch//683",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions ET1717L TOUCHDISPLAY E649473",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#014"
+        }
+      ],
+      "same_gold": false,
+      "same_seed": true,
+      "same_final": true,
+      "left_cluster": [
+        {
+          "id": "www.best-deal-items.com//738",
+          "title": "Elo 1717L 17\" LED LCD Touchscreen Monitor   5:4   5 Ms 5 Wire Resistive E649473 | UK | Ebay Items | Best Deal Items | Auctions | Free Shipping | Goods | Services | Wholesales | Retail | Trade",
+          "source": "www.best-deal-items.com",
+          "entity_id": "ENTITY#014"
+        },
+        {
+          "id": "www.nexus-t.co.uk//50",
+          "title": "ASUS VS248H 24\" Widescreen LED Black Monitor (1920x1080/2ms/VGA/DVI-D/HDMI) : Monitors : Monitors : Nexus Technology UK, Colchester, Essex",
+          "source": "www.nexus-t.co.uk",
+          "entity_id": "ENTITY#183"
+        },
+        {
+          "id": "www.ohc24.ch//160",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1919L Projected Capacitive E309750",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#019"
+        },
+        {
+          "id": "www.ohc24.ch//18",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions 1919L 18.5-INCH LCD ACCUTOUCH DUAL E706956",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#019"
+        },
+        {
+          "id": "www.ohc24.ch//186",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1519L iTouch Plus E287348",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#003"
+        },
+        {
+          "id": "www.ohc24.ch//209",
+          "title": "OHC24 Shop : Monitor > 80 Zoll and greater > NEC MultiSync - V801 IRT (MultiTouch) 60003718",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#205"
+        },
+        {
+          "id": "www.ohc24.ch//22",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Dell U2713HM 27\" >  8ms >  350cd >  2560x1440 >  16:9 210-40673",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#156"
+        },
+        {
+          "id": "www.ohc24.ch//239",
+          "title": "OHC24 Shop : Monitor > Monitor search help > 3M M2767PW 68 > 6CM 27IN LED 68.6 cm (27\")/ DE272920880",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#225"
+        },
+        {
+          "id": "www.ohc24.ch//304",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1519L Projected Capacitive E651942",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#003"
+        },
+        {
+          "id": "www.ohc24.ch//315",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1717L iTouch Zero-Bezel E017030",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#014"
+        },
+        {
+          "id": "www.ohc24.ch//316",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Philips 272P4QPJKEB/00 27\" LED PLS >  Quad HD",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#038"
+        },
+        {
+          "id": "www.ohc24.ch//318",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo - 1515L IntelliTouch E399324",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#002"
+        },
+        {
+          "id": "www.ohc24.ch//332",
+          "title": "OHC24 Shop : Monitor > 80 Zoll and greater > LG Electronics 84WS70MS 213CM 84IN ANA/DIG 84WS70MS-B.AEU",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#207"
+        },
+        {
+          "id": "www.ohc24.ch//363",
+          "title": "OHC24 Shop : Monitor > 80 Zoll and greater > NEC V801 LCD 203.2 CM 80IN ANA/DIG LCD-Display/ 203.2 cm 60003482",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#205"
+        },
+        {
+          "id": "www.ohc24.ch//412",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1928L IntelliTouch E188117",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#020"
+        },
+        {
+          "id": "www.ohc24.ch//443",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions 1919L - 19IN IT - dark grey E015447",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#019"
+        },
+        {
+          "id": "www.ohc24.ch//450",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Asus VS248H 24W TN LED 1920X1080 250CD/IN 2MS 90LME3101Q00041C",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#183"
+        },
+        {
+          "id": "www.ohc24.ch//453",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions ET1717L Touchdisplay E679434",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#014"
+        },
+        {
+          "id": "www.ohc24.ch//471",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Samsung Monitor 24\" S.masterS24C650BW LS24C65KBWV/EN",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#140"
+        },
+        {
+          "id": "www.ohc24.ch//509",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Dell - E2414H 860-10215",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#085"
+        },
+        {
+          "id": "www.ohc24.ch//51",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions 1529L AccuTouch TallStand E785333",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#004"
+        },
+        {
+          "id": "www.ohc24.ch//624",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions 1519L >  15.6-INCH LCD >  ITOUCH >  DUAL E114849",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#003"
+        },
+        {
+          "id": "www.ohc24.ch//673",
+          "title": "OHC24 Shop : Monitor > 80 Zoll and greater > LG Electronics Display 84\" 84WS70MS E-LED",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#207"
+        },
+        {
+          "id": "www.ohc24.ch//683",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions ET1717L TOUCHDISPLAY E649473",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#014"
+        },
+        {
+          "id": "www.ohc24.ch//720",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions ET1717L Touchdisplay E227652",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#014"
+        },
+        {
+          "id": "www.ohc24.ch//811",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo - 1915L AccuTouch E607608",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#018"
+        },
+        {
+          "id": "www.ohc24.ch//826",
+          "title": "OHC24 Shop : Monitor > Monitor search help > ASUS - MX299Q 90LM0080-B01170",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#117"
+        },
+        {
+          "id": "www.ohc24.ch//83",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Philips C272P4QPKEW/00 27\" LED Clinical PLS",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#038"
+        },
+        {
+          "id": "www.ohc24.ch//843",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo - 1715L AccuTouch E603162",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#013"
+        },
+        {
+          "id": "www.ohc24.ch//872",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Dell - P2314H 859-BBCV",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#124"
+        },
+        {
+          "id": "www.ohc24.ch//89",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1919L iTouch Plus E902720",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#019"
+        }
+      ],
+      "right_cluster": [
+        {
+          "id": "www.best-deal-items.com//738",
+          "title": "Elo 1717L 17\" LED LCD Touchscreen Monitor   5:4   5 Ms 5 Wire Resistive E649473 | UK | Ebay Items | Best Deal Items | Auctions | Free Shipping | Goods | Services | Wholesales | Retail | Trade",
+          "source": "www.best-deal-items.com",
+          "entity_id": "ENTITY#014"
+        },
+        {
+          "id": "www.nexus-t.co.uk//50",
+          "title": "ASUS VS248H 24\" Widescreen LED Black Monitor (1920x1080/2ms/VGA/DVI-D/HDMI) : Monitors : Monitors : Nexus Technology UK, Colchester, Essex",
+          "source": "www.nexus-t.co.uk",
+          "entity_id": "ENTITY#183"
+        },
+        {
+          "id": "www.ohc24.ch//160",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1919L Projected Capacitive E309750",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#019"
+        },
+        {
+          "id": "www.ohc24.ch//18",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions 1919L 18.5-INCH LCD ACCUTOUCH DUAL E706956",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#019"
+        },
+        {
+          "id": "www.ohc24.ch//186",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1519L iTouch Plus E287348",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#003"
+        },
+        {
+          "id": "www.ohc24.ch//209",
+          "title": "OHC24 Shop : Monitor > 80 Zoll and greater > NEC MultiSync - V801 IRT (MultiTouch) 60003718",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#205"
+        },
+        {
+          "id": "www.ohc24.ch//22",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Dell U2713HM 27\" >  8ms >  350cd >  2560x1440 >  16:9 210-40673",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#156"
+        },
+        {
+          "id": "www.ohc24.ch//239",
+          "title": "OHC24 Shop : Monitor > Monitor search help > 3M M2767PW 68 > 6CM 27IN LED 68.6 cm (27\")/ DE272920880",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#225"
+        },
+        {
+          "id": "www.ohc24.ch//304",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1519L Projected Capacitive E651942",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#003"
+        },
+        {
+          "id": "www.ohc24.ch//315",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1717L iTouch Zero-Bezel E017030",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#014"
+        },
+        {
+          "id": "www.ohc24.ch//316",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Philips 272P4QPJKEB/00 27\" LED PLS >  Quad HD",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#038"
+        },
+        {
+          "id": "www.ohc24.ch//318",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo - 1515L IntelliTouch E399324",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#002"
+        },
+        {
+          "id": "www.ohc24.ch//332",
+          "title": "OHC24 Shop : Monitor > 80 Zoll and greater > LG Electronics 84WS70MS 213CM 84IN ANA/DIG 84WS70MS-B.AEU",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#207"
+        },
+        {
+          "id": "www.ohc24.ch//363",
+          "title": "OHC24 Shop : Monitor > 80 Zoll and greater > NEC V801 LCD 203.2 CM 80IN ANA/DIG LCD-Display/ 203.2 cm 60003482",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#205"
+        },
+        {
+          "id": "www.ohc24.ch//412",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1928L IntelliTouch E188117",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#020"
+        },
+        {
+          "id": "www.ohc24.ch//443",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions 1919L - 19IN IT - dark grey E015447",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#019"
+        },
+        {
+          "id": "www.ohc24.ch//450",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Asus VS248H 24W TN LED 1920X1080 250CD/IN 2MS 90LME3101Q00041C",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#183"
+        },
+        {
+          "id": "www.ohc24.ch//453",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions ET1717L Touchdisplay E679434",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#014"
+        },
+        {
+          "id": "www.ohc24.ch//471",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Samsung Monitor 24\" S.masterS24C650BW LS24C65KBWV/EN",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#140"
+        },
+        {
+          "id": "www.ohc24.ch//509",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Dell - E2414H 860-10215",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#085"
+        },
+        {
+          "id": "www.ohc24.ch//51",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions 1529L AccuTouch TallStand E785333",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#004"
+        },
+        {
+          "id": "www.ohc24.ch//624",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions 1519L >  15.6-INCH LCD >  ITOUCH >  DUAL E114849",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#003"
+        },
+        {
+          "id": "www.ohc24.ch//673",
+          "title": "OHC24 Shop : Monitor > 80 Zoll and greater > LG Electronics Display 84\" 84WS70MS E-LED",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#207"
+        },
+        {
+          "id": "www.ohc24.ch//683",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions ET1717L TOUCHDISPLAY E649473",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#014"
+        },
+        {
+          "id": "www.ohc24.ch//720",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Touch Solutions ET1717L Touchdisplay E227652",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#014"
+        },
+        {
+          "id": "www.ohc24.ch//811",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo - 1915L AccuTouch E607608",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#018"
+        },
+        {
+          "id": "www.ohc24.ch//826",
+          "title": "OHC24 Shop : Monitor > Monitor search help > ASUS - MX299Q 90LM0080-B01170",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#117"
+        },
+        {
+          "id": "www.ohc24.ch//83",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Philips C272P4QPKEW/00 27\" LED Clinical PLS",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#038"
+        },
+        {
+          "id": "www.ohc24.ch//843",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo - 1715L AccuTouch E603162",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#013"
+        },
+        {
+          "id": "www.ohc24.ch//872",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Dell - P2314H 859-BBCV",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#124"
+        },
+        {
+          "id": "www.ohc24.ch//89",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Elo Desktop Touchmonitors - 1919L iTouch Plus E902720",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#019"
+        }
+      ],
+      "query": null,
+      "decision": {
+        "trigger": [
+          "www.ohc24.ch//363",
+          "www.ohc24.ch//683"
+        ],
+        "anchor": 0.887016075715275,
+        "mean": 0.6094435912811826,
+        "coverage": 0.5444444444444444,
+        "left": [
+          "www.ohc24.ch//160",
+          "www.ohc24.ch//18",
+          "www.ohc24.ch//186",
+          "www.ohc24.ch//209",
+          "www.ohc24.ch//22",
+          "www.ohc24.ch//239",
+          "www.ohc24.ch//304",
+          "www.ohc24.ch//316",
+          "www.ohc24.ch//332",
+          "www.ohc24.ch//363",
+          "www.ohc24.ch//443",
+          "www.ohc24.ch//471",
+          "www.ohc24.ch//509",
+          "www.ohc24.ch//624",
+          "www.ohc24.ch//673",
+          "www.ohc24.ch//83",
+          "www.ohc24.ch//872",
+          "www.ohc24.ch//89"
+        ],
+        "right": [
+          "www.best-deal-items.com//738",
+          "www.ohc24.ch//315",
+          "www.ohc24.ch//453",
+          "www.ohc24.ch//683",
+          "www.ohc24.ch//720"
+        ],
+        "evidence_count": 49,
+        "conflict": null,
+        "reason": "accepted"
+      }
+    },
+    {
+      "kind": "false_merge",
+      "listings": [
+        {
+          "id": "ca.pcpartpicker.com//409",
+          "title": "Samsung S22C650D 21.5\" Monitor (S22C650D) - PCPartPicker Canada",
+          "source": "ca.pcpartpicker.com",
+          "entity_id": "ENTITY#140"
+        },
+        {
+          "id": "www.ebay.com//9783",
+          "title": "Samsung Samsung S22C650D 21 5 inch Screen LCD Monitor 887276017808 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#205"
+        }
+      ],
+      "same_gold": false,
+      "same_seed": true,
+      "same_final": true,
+      "left_cluster": [
+        {
+          "id": "ca.pcpartpicker.com//409",
+          "title": "Samsung S22C650D 21.5\" Monitor (S22C650D) - PCPartPicker Canada",
+          "source": "ca.pcpartpicker.com",
+          "entity_id": "ENTITY#140"
+        },
+        {
+          "id": "www.ebay.com//11280",
+          "title": "Samsung S22C650D 21 5\" Widescreen LED Monitor 16 9 5ms 1920x1080 1000 1 250NIT 887276017808 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#140"
+        },
+        {
+          "id": "www.ebay.com//22164",
+          "title": "Samsung 21 5\" Matte Black S22C650D 5ms Widescreen LED Backlight LCD Monitor | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#140"
+        },
+        {
+          "id": "www.ebay.com//23190",
+          "title": "Samsung S22C650D 21 5\" LCD Monitor 413095 Free Shipping 887276017808 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#140"
+        },
+        {
+          "id": "www.ebay.com//9783",
+          "title": "Samsung Samsung S22C650D 21 5 inch Screen LCD Monitor 887276017808 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#205"
+        },
+        {
+          "id": "www.hardware-planet.it//158",
+          "title": "Samsung 22 S22C650D MONITOR LED",
+          "source": "www.hardware-planet.it",
+          "entity_id": "ENTITY#140"
+        },
+        {
+          "id": "www.makingbuyingeasy.co.uk//10",
+          "title": "Samsung S22C650D - MBE",
+          "source": "www.makingbuyingeasy.co.uk",
+          "entity_id": "ENTITY#140"
+        },
+        {
+          "id": "www.ohc24.ch//260",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Samsung Monitor 21.5\"S.master S22C650D LS22C65UDS/EN",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#140"
+        },
+        {
+          "id": "www.ohc24.ch//868",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Samsung Monitor 21.5\"S.master S22C650D LS22C65UDC/EN",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#140"
+        }
+      ],
+      "right_cluster": [
+        {
+          "id": "ca.pcpartpicker.com//409",
+          "title": "Samsung S22C650D 21.5\" Monitor (S22C650D) - PCPartPicker Canada",
+          "source": "ca.pcpartpicker.com",
+          "entity_id": "ENTITY#140"
+        },
+        {
+          "id": "www.ebay.com//11280",
+          "title": "Samsung S22C650D 21 5\" Widescreen LED Monitor 16 9 5ms 1920x1080 1000 1 250NIT 887276017808 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#140"
+        },
+        {
+          "id": "www.ebay.com//22164",
+          "title": "Samsung 21 5\" Matte Black S22C650D 5ms Widescreen LED Backlight LCD Monitor | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#140"
+        },
+        {
+          "id": "www.ebay.com//23190",
+          "title": "Samsung S22C650D 21 5\" LCD Monitor 413095 Free Shipping 887276017808 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#140"
+        },
+        {
+          "id": "www.ebay.com//9783",
+          "title": "Samsung Samsung S22C650D 21 5 inch Screen LCD Monitor 887276017808 | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#205"
+        },
+        {
+          "id": "www.hardware-planet.it//158",
+          "title": "Samsung 22 S22C650D MONITOR LED",
+          "source": "www.hardware-planet.it",
+          "entity_id": "ENTITY#140"
+        },
+        {
+          "id": "www.makingbuyingeasy.co.uk//10",
+          "title": "Samsung S22C650D - MBE",
+          "source": "www.makingbuyingeasy.co.uk",
+          "entity_id": "ENTITY#140"
+        },
+        {
+          "id": "www.ohc24.ch//260",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Samsung Monitor 21.5\"S.master S22C650D LS22C65UDS/EN",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#140"
+        },
+        {
+          "id": "www.ohc24.ch//868",
+          "title": "OHC24 Shop : Monitor > Monitor search help > Samsung Monitor 21.5\"S.master S22C650D LS22C65UDC/EN",
+          "source": "www.ohc24.ch",
+          "entity_id": "ENTITY#140"
+        }
+      ],
+      "query": null,
+      "decision": null
+    },
+    {
+      "kind": "missed_match",
+      "listings": [
+        {
+          "id": "ca.pcpartpicker.com//17",
+          "title": "HP Z24i 60Hz 24.0\" Monitor (D7P53A4#ABA) - PCPartPicker Canada",
+          "source": "ca.pcpartpicker.com",
+          "entity_id": "ENTITY#198"
+        },
+        {
+          "id": "www.best-deal-items.com//2261",
+          "title": "HEWLETT PACKARD NEW HP Z24I 24 INCH IPS MONITOR | UK | Ebay Items | Best Deal Items | Auctions | Free Shipping | Goods | Services | Wholesales | Retail | Trade",
+          "source": "www.best-deal-items.com",
+          "entity_id": "ENTITY#198"
+        }
+      ],
+      "same_gold": true,
+      "same_seed": false,
+      "same_final": false,
+      "left_cluster": [
+        {
+          "id": "ca.pcpartpicker.com//17",
+          "title": "HP Z24i 60Hz 24.0\" Monitor (D7P53A4#ABA) - PCPartPicker Canada",
+          "source": "ca.pcpartpicker.com",
+          "entity_id": "ENTITY#198"
+        },
+        {
+          "id": "ca.pcpartpicker.com//476",
+          "title": "HP Z24i 60Hz 24.0\" Monitor (D7P53A8#ABA) - PCPartPicker Canada",
+          "source": "ca.pcpartpicker.com",
+          "entity_id": "ENTITY#198"
+        },
+        {
+          "id": "www.ebay.com//22495",
+          "title": "HP Business Z24I 24\" LED Monitor 16 10 8 MS 1920x1200 300 NIT 1000 1 DVI VGA USB | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#198"
+        },
+        {
+          "id": "www.ebay.com//22618",
+          "title": "HP Business Z24I 24\" LED LCD Monitor 16 10 8 MS Adjustable Display D7P53A4 ABA | eBay",
+          "source": "www.ebay.com",
+          "entity_id": "ENTITY#198"
+        },
+        {
+          "id": "www.getprice.com.au//240",
+          "title": "HP Z Display Z24i 24inch LED Monitor | Compare Prices & Save shopping in Australia",
+          "source": "www.getprice.com.au",
+          "entity_id": "ENTITY#198"
+        },
+        {
+          "id": "www.makingbuyingeasy.co.uk//218",
+          "title": "HP Z24i - MBE",
+          "source": "www.makingbuyingeasy.co.uk",
+          "entity_id": "ENTITY#198"
+        },
+        {
+          "id": "www.makingbuyingeasy.co.uk//280",
+          "title": "HP Z24i - MBE",
+          "source": "www.makingbuyingeasy.co.uk",
+          "entity_id": "ENTITY#198"
+        },
+        {
+          "id": "www.officedepot.com//267",
+          "title": "HP Promo Z24i 24 LED LCD Monitor 8 ms by Office Depot",
+          "source": "www.officedepot.com",
+          "entity_id": "ENTITY#198"
+        },
+        {
+          "id": "www.pcconnection.com//2234",
+          "title": "Buy HP 24\" Z24I Full HD LED-LCD Monitor, Black Monitors - LED-LCD D7P53A4#ABA today at PC Connection",
+          "source": "www.pcconnection.com",
+          "entity_id": "ENTITY#198"
+        },
+        {
+          "id": "www.planet-computer.it//141",
+          "title": "Hp Hewlett Packard HP Z24i D7P53AT ABB Planet Computer.it",
+          "source": "www.planet-computer.it",
+          "entity_id": "ENTITY#198"
+        },
+        {
+          "id": "www.softwarecity.ca//5715",
+          "title": "Hp Promo Z24i 24\" Led Lcd Monitor - 8 Ms - Adjustable Display Angle - 1920 X 1200 - 300 Nit - 1,000:1 - Wuxga - Dvi - Vga - Displayport - 55 W - (D7P53A8#ABA) - SoftwareCity.ca - Canada",
+          "source": "www.softwarecity.ca",
+          "entity_id": "ENTITY#198"
+        },
+        {
+          "id": "www.softwarecity.ca//5894",
+          "title": "Hp Business Z24i 24\" Led Lcd Monitor - 16:10 - 8 Ms - Adjustable Display Angle - 1920 X 1200 - 300 Nit - 1,000:1 - Wuxga - Dvi - Vga - Displayport - Usb - 55 W - Black - Energy Star, Epeat Gold, Tco Certified Displays, Reach - (D7P53A4#ABA) - SoftwareCity.ca - Canada",
+          "source": "www.softwarecity.ca",
+          "entity_id": "ENTITY#198"
+        },
+        {
+          "id": "www.vology.com//2551",
+          "title": "HP D7P53A8#ABA Z Display Z24i LED Monitor - 24\" - Smart Buy - Vology",
+          "source": "www.vology.com",
+          "entity_id": "ENTITY#198"
+        },
+        {
+          "id": "www.vology.com//2684",
+          "title": "HP D7P53A4#ABA Z Display Z24i LED Monitor - 24\" - Vology",
+          "source": "www.vology.com",
+          "entity_id": "ENTITY#198"
+        }
+      ],
+      "right_cluster": [
+        {
+          "id": "www.best-deal-items.com//2261",
+          "title": "HEWLETT PACKARD NEW HP Z24I 24 INCH IPS MONITOR | UK | Ebay Items | Best Deal Items | Auctions | Free Shipping | Goods | Services | Wholesales | Retail | Trade",
+          "source": "www.best-deal-items.com",
+          "entity_id": "ENTITY#198"
+        },
+        {
+          "id": "www.planet-computer.it//102",
+          "title": "Hp Hewlett Packard HP Z24i D7P92AT ABB Planet Computer.it",
+          "source": "www.planet-computer.it",
+          "entity_id": "ENTITY#198"
+        }
+      ],
+      "query": null,
+      "decision": null
+    }
+  ]
+}

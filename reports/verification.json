@@ -1,0 +1,29 @@
+{
+  "automated_tests": {
+    "command": "python -m pytest -q",
+    "passed": 41,
+    "failed": 0,
+    "seconds": 9.07,
+    "warning": "Starlette deprecates the installed httpx TestClient transport; tests pass."
+  },
+  "functional_checks": {
+    "local_launcher": "run_local.ps1 -Port 8010 started the API; /health and /explorer/ returned HTTP 200; owned process stopped afterward",
+    "real_model_edit_workflow": "reports/service-smoke.json",
+    "graph_live_replay": "All 15 timed policy partitions exactly match offline quality replay",
+    "graph_probability_audit": "512 calibration pairs match stored scores and reversed input orientation",
+    "browser": "Desktop graph selection, recorded search and budget controls passed; 390px viewport had no page overflow; no console errors"
+  },
+  "pretest_commits": {
+    "wdc": "9a4b414",
+    "unseen": "246320e",
+    "source_bytes_verified_against_both_manifests": true
+  },
+  "ci": "GitHub Actions workflow is configured; remote CI has not been run",
+  "packaging": {
+    "runtime_archive_crc": "passed, 118 files",
+    "runtime_bytes": 1647575364,
+    "runtime_sha256": "95176a6e2d1c06063df8ce71eb8784825b5232b811a4d0d5b14c0f8965a67d4c",
+    "wheel_matches_final_source": true
+  },
+  "final_browser": "Audited 92.60% recall@20 and 73.45% unseen F1 visibly match reports; 133 development repeats disclosed; no console errors"
+}

@@ -1,0 +1,40 @@
+{
+  "selection": "First 512 calibration candidate pairs ordered by SHA-256 of the JSON pair ID. Fresh model probabilities in both input orientations.",
+  "sample_size": 512,
+  "tolerance": 1e-05,
+  "checks": {
+    "cheap": {
+      "max_abs_cached_difference": 0.0,
+      "mean_abs_cached_difference": 0.0,
+      "mismatched_above_1e_5": 0,
+      "max_abs_reverse_orientation_difference": 0.0
+    },
+    "neural": {
+      "max_abs_cached_difference": 0.0,
+      "mean_abs_cached_difference": 0.0,
+      "mismatched_above_1e_5": 0,
+      "max_abs_reverse_orientation_difference": 0.0
+    }
+  },
+  "protocol_sha256": "3cab1e81463529012af96bc64669e7dd06764e1b28be9c0753612c14e53e2f7a",
+  "models": {
+    "fast_sha256": "cea6629d7a983cd2a09063b13d503bab7d74158dcd1229ead56a291975880612",
+    "neural_sha256": "38330def9bb23af7406115b01dac024379c0e09dd9a054adf4408c0d4246a3c5"
+  },
+  "split_manifests": {
+    "calibration": {
+      "pairs": 10178,
+      "scores_sha256": "ccba23abc5fc3ea4e8651e35114455439802a5959dad929f60c0dfed009376f5",
+      "fast_sha256": "cea6629d7a983cd2a09063b13d503bab7d74158dcd1229ead56a291975880612",
+      "neural_sha256": "38330def9bb23af7406115b01dac024379c0e09dd9a054adf4408c0d4246a3c5",
+      "candidates_sha256": "6367bc5d85495ea7982c07ae4b8a6a1cd88ccc4e569881d35616513821f72345"
+    },
+    "test": {
+      "pairs": 36627,
+      "scores_sha256": "e6a296b3dc64154b382a52edbed60185e3ca5830328a0beac646cd25288997f5",
+      "fast_sha256": "cea6629d7a983cd2a09063b13d503bab7d74158dcd1229ead56a291975880612",
+      "neural_sha256": "38330def9bb23af7406115b01dac024379c0e09dd9a054adf4408c0d4246a3c5",
+      "candidates_sha256": "676157171b1771479af2e3868bd01e3c9262f8a57e3fe0c2e13df4261aae0ed0"
+    }
+  }
+}

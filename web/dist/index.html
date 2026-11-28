@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101e32" />
+    <title>CatalogGraph · Product identity explorer</title>
+    <meta
+      name="description"
+      content="Explore how a matching system groups product listings under a limited neural scoring budget."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="wrap headrow">
+        <a href="#top" class="wordmark" aria-label="CatalogGraph home"
+          ><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              d="M6 8 24 7 16 24Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            />
+            <circle cx="6" cy="8" r="4" fill="currentColor" />
+            <circle cx="25" cy="7" r="4" fill="currentColor" />
+            <circle cx="16" cy="24" r="4" fill="currentColor" /></svg
+          >CatalogGraph</a
+        >
+        <nav aria-label="Main">
+          <a href="#explorer">Explorer</a><a href="#benchmark">Benchmarks</a
+          ><a href="#reference">Search</a>
+        </nav>
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="wrap herogrid">
+          <div>
+            <div class="kicker">
+              <span class="rule"></span> MACHINE LEARNING / ENTITY RESOLUTION
+            </div>
+            <h1>One product.<br /><em>Many listings.</em></h1>
+            <p>
+              Which listings describe the same monitor? Explore how a catalog
+              matcher uses a limited number of neural comparisons to connect
+              them.
+            </p>
+            <a class="button primary" href="#explorer">Explore the graph</a>
+          </div>
+          <div class="herofigure">
+            <div class="figurehead">
+              <span>Product identity graph</span
+              ><span id="hero-source">ALASKA / MONITORS</span>
+            </div>
+            <svg
+              id="herograph"
+              viewBox="0 0 490 188"
+              aria-label="Graph of benchmark listings"
+              role="img"
+            ></svg>
+            <div class="figurefoot" id="hero-caption">
+              Loading recorded example…
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="strip" aria-label="Benchmark scope">
+        <div id="scope" class="wrap scope"></div>
+      </section>
+      <div class="wrap content">
+        <section id="explorer">
+          <div class="sectiontop">
+            <div class="kicker">GRAPH EXPLORER</div>
+            <div class="headingline">
+              <h2>Inspect a match</h2>
+              <span class="status">Recorded evidence</span>
+            </div>
+            <p>
+              Select a listing to inspect its source and the decisions around
+              it.
+            </p>
+          </div>
+          <div class="workspace">
+            <div class="canvas">
+              <div class="toolbar">
+                <label for="example">Example</label
+                ><select id="example"></select>
+              </div>
+              <div class="plot">
+                <svg
+                  id="graph"
+                  viewBox="0 0 620 300"
+                  aria-label="Listing graph. Select a node to inspect its source."
+                ></svg>
+              </div>
+              <div id="node-picker"></div>
+              <div class="legend">
+                <span><i class="blue"></i>Cluster A</span
+                ><span><i class="teal"></i>Cluster B</span
+                ><span><b></b>Recorded edge</span>
+              </div>
+            </div>
+            <aside class="detail" id="detail" aria-live="polite"></aside>
+          </div>
+        </section>
+        <section id="reference">
+          <div class="sectiontop">
+            <div class="kicker">REFERENCE CATALOG</div>
+            <h2>Search the catalog</h2>
+            <p>
+              Recorded queries use frozen MiniLM and Faiss HNSW to retrieve WDC offers. The local API can also serve a fine-tuned encoder and its matching index.
+            </p>
+          </div>
+          <div class="search-panel">
+            <div class="toolbar">
+              <label for="search-mode">Search mode</label>
+              <select id="search-mode">
+                <option value="recorded">Recorded queries</option>
+                <option value="live">Local API</option>
+              </select>
+            </div>
+            <div class="search-input" id="recorded-search">
+              <label for="saved-query">Example query</label
+              ><select id="saved-query"></select>
+            </div>
+            <form class="search-input" id="live-search" hidden>
+              <label for="query">Product title</label
+              ><input
+                id="query"
+                maxlength="1000"
+                required
+                placeholder="Enter a brand, model, or title"
+              /><button type="submit" class="button primary">Search</button>
+            </form>
+            <div id="search-results" aria-live="polite"></div>
+          </div>
+        </section>
+        <section id="benchmark">
+          <div class="sectiontop">
+            <div class="kicker">QUALITY UNDER A CALL BUDGET</div>
+            <div class="headingline">
+              <h2>Compare policies</h2>
+              <a
+                class="download"
+                href="demo.json"
+                download="cataloggraph-demo.json"
+                >Download JSON</a
+              >
+            </div>
+            <p>
+              Compare clustering quality on the same held-out listings as the
+              allowance for expensive comparisons changes.
+            </p>
+          </div>
+          <div class="bench">
+            <div class="benchcontrol">
+              <label for="budget">Verifier call budget</label
+              ><select id="budget"></select>
+            </div>
+            <div id="benchmark-results" aria-live="polite"></div>
+          </div>
+          <div id="wdc-results"></div>
+        </section>
+        <section id="methods">
+          <div class="sectiontop">
+            <div class="kicker">METHOD &amp; PROVENANCE</div>
+            <h2>Behind the graph</h2>
+          </div>
+          <div class="methodgrid">
+            <article>
+              <h3>Matching quality</h3>
+              <p>
+                ALASKA provides monitor listings with known product identities.
+                Products are split between calibration and testing. The gold
+                identities are used to evaluate clusters.
+              </p>
+              <a href="https://github.com/merialdo/research.alaska"
+                >ALASKA dataset</a
+              >
+            </article>
+            <article>
+              <h3>Indexing capacity</h3>
+              <p id="scale-method"></p>
+              <a
+                href="https://webdatacommons.org/largescaleproductcorpus/wdc-block/"
+                >WDC Block benchmark</a
+              >
+            </article>
+            <article>
+              <h3>Local inference</h3>
+              <p>
+                The public explorer replays benchmark results. With the local
+                API running, you can score two listing titles using the trained
+                fast matcher.
+              </p>
+              <details>
+                <summary>Try a local pair</summary>
+                <form id="match">
+                  <label
+                    >First title<input
+                      name="left"
+                      maxlength="1000"
+                      required /></label
+                  ><label
+                    >Second title<input
+                      name="right"
+                      maxlength="1000"
+                      required /></label
+                  ><button class="button" type="submit">
+                    Score pair locally</button
+                  ><output id="match-result" aria-live="polite"></output>
+                </form>
+              </details>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        CatalogGraph <span>Product entity resolution</span>
+      </div>
+    </footer>
+  </body>
+</html>
