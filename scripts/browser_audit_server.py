@@ -35,5 +35,8 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_response(200); self.end_headers(); self.wfile.write(b'OK')
 
 if __name__ == '__main__':
-    print('Audit server: http://127.0.0.1:4176/audit-local.html', flush=True)
-    ThreadingHTTPServer(('127.0.0.1', 4176), Handler).serve_forever()
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument('--variant',choices=['v2','v3'],default='v2');parser.add_argument('--port',type=int,default=4176)
+    args=parser.parse_args();OUT=ROOT/f'experiments/browser-wasm-{args.variant}';OUT.mkdir(parents=True,exist_ok=True)
+    print(f'Audit server: http://127.0.0.1:{args.port}/audit-local.html?model=accurate-{args.variant}', flush=True)
+    ThreadingHTTPServer(('127.0.0.1', args.port), Handler).serve_forever()

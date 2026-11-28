@@ -27,7 +27,7 @@ class Export(torch.nn.Module):
         return self.model(input_ids=input_ids, attention_mask=attention_mask).logits
 
 
-def run(folder, destination):
+def run(folder, destination, reduce_range=False, validation_only=False):
     torch.set_num_threads(3)
     destination = Path(destination)
     destination.mkdir(parents=True, exist_ok=True)
@@ -48,7 +48,7 @@ def run(folder, destination):
             input_names=['input_ids', 'attention_mask'], output_names=['logits'],
             dynamic_axes={'input_ids': {0:'batch', 1:'sequence'}, 'attention_mask':{0:'batch',1:'sequence'}, 'logits':{0:'batch'}},
             opset_version=17, dynamo=False)
-        quantize_dynamic(str(original), str(quantized), weight_type=QuantType.QInt8, per_channel=True,
+        quantize_dynamic(str(original), str(quantized), weight_type=QuantType.QInt8, per_channel=True, reduce_range=reduce_range,
                          op_types_to_quantize=['MatMul', 'Gemm', 'Gather'])
     options = ort.SessionOptions()
     options.intra_op_num_threads = 3
@@ -63,11 +63,15 @@ def run(folder, destination):
     _, _, valid, labels = development()
     p = predict(valid)
     threshold = operating_threshold(labels, p)
-    test, y = read('test')
-    test_p = predict(test)
-    fp = scorer.predict_proba(test[:64], batch_size=8)
-    report = dict(validation=classification(labels, p, threshold), test=classification(y,test_p,threshold),
-        fp32_probability_max_error_on_first64=float(np.max(np.abs(fp-test_p[:64]))),
+    test_p=np.array([]);test_metrics=None;fp_error=None
+    if not validation_only:
+        test, y = read('test')
+        test_p = predict(test)
+        fp = scorer.predict_proba(test[:64], batch_size=8)
+        test_metrics=classification(y,test_p,threshold)
+        fp_error=float(np.max(np.abs(fp-test_p[:64])))
+    report = dict(validation=classification(labels, p, threshold), test=test_metrics,
+        fp32_probability_max_error_on_first64=fp_error,reduce_range=reduce_range,
         bytes=quantized.stat().st_size, source=str(folder), max_length=scorer.max_length,
         batch_size=1, quantization='dynamic int8, per-channel; one pair per call makes score caching independent of batch companions')
     parts = []
@@ -90,4 +94,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--folder',default='models/unseen-roberta/cross')
     p.add_argument('--destination',default='web/dist/models/accurate')
+    p.add_argument('--reduce-range',action='store_true')
+    p.add_argument('--validation-only',action='store_true')
     run(**vars(p.parse_args()))

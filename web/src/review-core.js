@@ -36,7 +36,10 @@ export function importCSV(text) {
     const product = r.title ? r : products.get(handle);
     if (r.title && handle) products.set(handle, r);
     // Shopify image-only continuation rows are not new variants.
-    if (!r.title && !r['variant sku'] && !r['option1 value'] && !r['option2 value']) { skipped++; continue; }
+    if (!r.title && !r['variant sku'] && ![1,2,3].some(i=>r[`option${i} value`])) {
+      if(handle&&r['image src']&&product) { skipped++; continue; }
+      throw new Error('A row has no title or variant identity. Only Shopify image-only rows can be skipped.');
+    }
     if (!product?.title) throw new Error('Each product needs a Title. Shopify continuation rows must follow their product.');
     const options = [1,2,3].map(i => r[`option${i} value`]).filter(x => x && x !== 'Default Title');
     const variant = options.join(' / ');

@@ -3,7 +3,9 @@ import * as ort from 'onnxruntime-web/wasm';
 import {pairTokenIds} from './model-input.js';
 
 let session, tokenizer, manifest;
-const base = new URL('./models/accurate-v2/', self.location.href);
+const variant=new URL(self.location.href).searchParams.get('model')||'accurate-v2';
+if(!['accurate-v2','accurate-v3'].includes(variant))throw new Error('Unknown model variant');
+const base = new URL(`./models/${variant}/`, self.location.href);
 env.allowRemoteModels = false;
 env.allowLocalModels = true;
 env.localModelPath = new URL('./models/', self.location.href).href;

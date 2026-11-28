@@ -1,0 +1,415 @@
+{
+  "validation_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    30,
+    37,
+    264,
+    420,
+    701,
+    948,
+    1353,
+    1539
+  ],
+  "onnxruntime": "1.31.1",
+  "modes": {
+    "all": [
+      {
+        "index": 0,
+        "probability": 0.00018261665536556393,
+        "wasm_probability": 0.00019942998816365614,
+        "error_vs_wasm": 1.6813332798092215e-05
+      },
+      {
+        "index": 1,
+        "probability": 0.00024539799778722227,
+        "wasm_probability": 0.0002685916555354706,
+        "error_vs_wasm": 2.3193657748248357e-05
+      },
+      {
+        "index": 2,
+        "probability": 0.9910495281219482,
+        "wasm_probability": 0.9891845513995902,
+        "error_vs_wasm": 0.0018649767223580804
+      },
+      {
+        "index": 3,
+        "probability": 0.00036036220262758434,
+        "wasm_probability": 0.00034930994152038543,
+        "error_vs_wasm": 1.1052261107198907e-05
+      },
+      {
+        "index": 4,
+        "probability": 0.0002063124702544883,
+        "wasm_probability": 0.0001887206068767178,
+        "error_vs_wasm": 1.7591863377770496e-05
+      },
+      {
+        "index": 5,
+        "probability": 0.0010595385683700442,
+        "wasm_probability": 0.0009692917284576187,
+        "error_vs_wasm": 9.024683991242552e-05
+      },
+      {
+        "index": 6,
+        "probability": 0.0005220334860496223,
+        "wasm_probability": 0.00048582592537778325,
+        "error_vs_wasm": 3.620756067183905e-05
+      },
+      {
+        "index": 7,
+        "probability": 0.0001863150973804295,
+        "wasm_probability": 0.00019122680456178613,
+        "error_vs_wasm": 4.911707181356627e-06
+      },
+      {
+        "index": 30,
+        "probability": 0.9697889089584351,
+        "wasm_probability": 0.14909814575246194,
+        "error_vs_wasm": 0.8206907632059731
+      },
+      {
+        "index": 37,
+        "probability": 0.27307286858558655,
+        "wasm_probability": 0.9812676713402715,
+        "error_vs_wasm": 0.7081948027546849
+      },
+      {
+        "index": 264,
+        "probability": 0.9196150302886963,
+        "wasm_probability": 0.02905792316267331,
+        "error_vs_wasm": 0.890557107126023
+      },
+      {
+        "index": 420,
+        "probability": 0.06600890308618546,
+        "wasm_probability": 0.6693675665111996,
+        "error_vs_wasm": 0.6033586634250141
+      },
+      {
+        "index": 701,
+        "probability": 0.8461113572120667,
+        "wasm_probability": 0.17722614107946869,
+        "error_vs_wasm": 0.668885216132598
+      },
+      {
+        "index": 948,
+        "probability": 0.9906278848648071,
+        "wasm_probability": 0.10108972788417687,
+        "error_vs_wasm": 0.8895381569806302
+      },
+      {
+        "index": 1353,
+        "probability": 0.6886510848999023,
+        "wasm_probability": 0.01297385732854478,
+        "error_vs_wasm": 0.6756772275713576
+      },
+      {
+        "index": 1539,
+        "probability": 0.048094261437654495,
+        "wasm_probability": 0.6078077782249002,
+        "error_vs_wasm": 0.5597135167872457
+      }
+    ],
+    "basic": [
+      {
+        "index": 0,
+        "probability": 0.00017988232139032334,
+        "wasm_probability": 0.00019942998816365614,
+        "error_vs_wasm": 1.9547666773332803e-05
+      },
+      {
+        "index": 1,
+        "probability": 0.00024716852931305766,
+        "wasm_probability": 0.0002685916555354706,
+        "error_vs_wasm": 2.1423126222412962e-05
+      },
+      {
+        "index": 2,
+        "probability": 0.9907495379447937,
+        "wasm_probability": 0.9891845513995902,
+        "error_vs_wasm": 0.0015649865452035394
+      },
+      {
+        "index": 3,
+        "probability": 0.00039068114710971713,
+        "wasm_probability": 0.00034930994152038543,
+        "error_vs_wasm": 4.13712055893317e-05
+      },
+      {
+        "index": 4,
+        "probability": 0.00019180495291948318,
+        "wasm_probability": 0.0001887206068767178,
+        "error_vs_wasm": 3.084346042765392e-06
+      },
+      {
+        "index": 5,
+        "probability": 0.0009995249565690756,
+        "wasm_probability": 0.0009692917284576187,
+        "error_vs_wasm": 3.0233228111456868e-05
+      },
+      {
+        "index": 6,
+        "probability": 0.0006158274482004344,
+        "wasm_probability": 0.00048582592537778325,
+        "error_vs_wasm": 0.0001300015228226512
+      },
+      {
+        "index": 7,
+        "probability": 0.00018362027185503393,
+        "wasm_probability": 0.00019122680456178613,
+        "error_vs_wasm": 7.606532706752199e-06
+      },
+      {
+        "index": 30,
+        "probability": 0.9511595368385315,
+        "wasm_probability": 0.14909814575246194,
+        "error_vs_wasm": 0.8020613910860696
+      },
+      {
+        "index": 37,
+        "probability": 0.3620779812335968,
+        "wasm_probability": 0.9812676713402715,
+        "error_vs_wasm": 0.6191896901066747
+      },
+      {
+        "index": 264,
+        "probability": 0.842653751373291,
+        "wasm_probability": 0.02905792316267331,
+        "error_vs_wasm": 0.8135958282106177
+      },
+      {
+        "index": 420,
+        "probability": 0.8646937012672424,
+        "wasm_probability": 0.6693675665111996,
+        "error_vs_wasm": 0.19532613475604288
+      },
+      {
+        "index": 701,
+        "probability": 0.8104885220527649,
+        "wasm_probability": 0.17722614107946869,
+        "error_vs_wasm": 0.6332623809732962
+      },
+      {
+        "index": 948,
+        "probability": 0.6378861665725708,
+        "wasm_probability": 0.10108972788417687,
+        "error_vs_wasm": 0.5367964386883939
+      },
+      {
+        "index": 1353,
+        "probability": 0.024658266454935074,
+        "wasm_probability": 0.01297385732854478,
+        "error_vs_wasm": 0.011684409126390294
+      },
+      {
+        "index": 1539,
+        "probability": 0.013323167338967323,
+        "wasm_probability": 0.6078077782249002,
+        "error_vs_wasm": 0.5944846108859329
+      }
+    ],
+    "disabled": [
+      {
+        "index": 0,
+        "probability": 0.00017988232139032334,
+        "wasm_probability": 0.00019942998816365614,
+        "error_vs_wasm": 1.9547666773332803e-05
+      },
+      {
+        "index": 1,
+        "probability": 0.00024716852931305766,
+        "wasm_probability": 0.0002685916555354706,
+        "error_vs_wasm": 2.1423126222412962e-05
+      },
+      {
+        "index": 2,
+        "probability": 0.9907495379447937,
+        "wasm_probability": 0.9891845513995902,
+        "error_vs_wasm": 0.0015649865452035394
+      },
+      {
+        "index": 3,
+        "probability": 0.00039068114710971713,
+        "wasm_probability": 0.00034930994152038543,
+        "error_vs_wasm": 4.13712055893317e-05
+      },
+      {
+        "index": 4,
+        "probability": 0.00019180495291948318,
+        "wasm_probability": 0.0001887206068767178,
+        "error_vs_wasm": 3.084346042765392e-06
+      },
+      {
+        "index": 5,
+        "probability": 0.0009995249565690756,
+        "wasm_probability": 0.0009692917284576187,
+        "error_vs_wasm": 3.0233228111456868e-05
+      },
+      {
+        "index": 6,
+        "probability": 0.0006158274482004344,
+        "wasm_probability": 0.00048582592537778325,
+        "error_vs_wasm": 0.0001300015228226512
+      },
+      {
+        "index": 7,
+        "probability": 0.00018362027185503393,
+        "wasm_probability": 0.00019122680456178613,
+        "error_vs_wasm": 7.606532706752199e-06
+      },
+      {
+        "index": 30,
+        "probability": 0.9511595368385315,
+        "wasm_probability": 0.14909814575246194,
+        "error_vs_wasm": 0.8020613910860696
+      },
+      {
+        "index": 37,
+        "probability": 0.3620779812335968,
+        "wasm_probability": 0.9812676713402715,
+        "error_vs_wasm": 0.6191896901066747
+      },
+      {
+        "index": 264,
+        "probability": 0.842653751373291,
+        "wasm_probability": 0.02905792316267331,
+        "error_vs_wasm": 0.8135958282106177
+      },
+      {
+        "index": 420,
+        "probability": 0.8646937012672424,
+        "wasm_probability": 0.6693675665111996,
+        "error_vs_wasm": 0.19532613475604288
+      },
+      {
+        "index": 701,
+        "probability": 0.8104885220527649,
+        "wasm_probability": 0.17722614107946869,
+        "error_vs_wasm": 0.6332623809732962
+      },
+      {
+        "index": 948,
+        "probability": 0.6378861665725708,
+        "wasm_probability": 0.10108972788417687,
+        "error_vs_wasm": 0.5367964386883939
+      },
+      {
+        "index": 1353,
+        "probability": 0.024658266454935074,
+        "wasm_probability": 0.01297385732854478,
+        "error_vs_wasm": 0.011684409126390294
+      },
+      {
+        "index": 1539,
+        "probability": 0.013323167338967323,
+        "wasm_probability": 0.6078077782249002,
+        "error_vs_wasm": 0.5944846108859329
+      }
+    ],
+    "no_prepack": [
+      {
+        "index": 0,
+        "probability": 0.00018261665536556393,
+        "wasm_probability": 0.00019942998816365614,
+        "error_vs_wasm": 1.6813332798092215e-05
+      },
+      {
+        "index": 1,
+        "probability": 0.00024539799778722227,
+        "wasm_probability": 0.0002685916555354706,
+        "error_vs_wasm": 2.3193657748248357e-05
+      },
+      {
+        "index": 2,
+        "probability": 0.9910495281219482,
+        "wasm_probability": 0.9891845513995902,
+        "error_vs_wasm": 0.0018649767223580804
+      },
+      {
+        "index": 3,
+        "probability": 0.00036036220262758434,
+        "wasm_probability": 0.00034930994152038543,
+        "error_vs_wasm": 1.1052261107198907e-05
+      },
+      {
+        "index": 4,
+        "probability": 0.0002063124702544883,
+        "wasm_probability": 0.0001887206068767178,
+        "error_vs_wasm": 1.7591863377770496e-05
+      },
+      {
+        "index": 5,
+        "probability": 0.0010595385683700442,
+        "wasm_probability": 0.0009692917284576187,
+        "error_vs_wasm": 9.024683991242552e-05
+      },
+      {
+        "index": 6,
+        "probability": 0.0005220334860496223,
+        "wasm_probability": 0.00048582592537778325,
+        "error_vs_wasm": 3.620756067183905e-05
+      },
+      {
+        "index": 7,
+        "probability": 0.0001863150973804295,
+        "wasm_probability": 0.00019122680456178613,
+        "error_vs_wasm": 4.911707181356627e-06
+      },
+      {
+        "index": 30,
+        "probability": 0.9697889089584351,
+        "wasm_probability": 0.14909814575246194,
+        "error_vs_wasm": 0.8206907632059731
+      },
+      {
+        "index": 37,
+        "probability": 0.27307286858558655,
+        "wasm_probability": 0.9812676713402715,
+        "error_vs_wasm": 0.7081948027546849
+      },
+      {
+        "index": 264,
+        "probability": 0.9196150302886963,
+        "wasm_probability": 0.02905792316267331,
+        "error_vs_wasm": 0.890557107126023
+      },
+      {
+        "index": 420,
+        "probability": 0.06600890308618546,
+        "wasm_probability": 0.6693675665111996,
+        "error_vs_wasm": 0.6033586634250141
+      },
+      {
+        "index": 701,
+        "probability": 0.8461113572120667,
+        "wasm_probability": 0.17722614107946869,
+        "error_vs_wasm": 0.668885216132598
+      },
+      {
+        "index": 948,
+        "probability": 0.9906278848648071,
+        "wasm_probability": 0.10108972788417687,
+        "error_vs_wasm": 0.8895381569806302
+      },
+      {
+        "index": 1353,
+        "probability": 0.6886510848999023,
+        "wasm_probability": 0.01297385732854478,
+        "error_vs_wasm": 0.6756772275713576
+      },
+      {
+        "index": 1539,
+        "probability": 0.048094261437654495,
+        "wasm_probability": 0.6078077782249002,
+        "error_vs_wasm": 0.5597135167872457
+      }
+    ]
+  }
+}
