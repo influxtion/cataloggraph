@@ -1,0 +1,23 @@
+{
+  "validation": {
+    "n": 1569,
+    "positives": 250,
+    "tp": 197,
+    "fp": 84,
+    "fn": 53,
+    "tn": 1235,
+    "precision": 0.701067615658363,
+    "recall": 0.788,
+    "f1": 0.7419962335216572,
+    "average_precision": 0.8320601354267856,
+    "threshold": 0.2123316526412964
+  },
+  "test": null,
+  "fp32_probability_max_error_on_first64": null,
+  "reduce_range": true,
+  "bytes": 125901122,
+  "source": "models/unseen-roberta/cross",
+  "max_length": 160,
+  "batch_size": 1,
+  "quantization": "dynamic int8, per-channel; one pair per call makes score caching independent of batch companions"
+}
