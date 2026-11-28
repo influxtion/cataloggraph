@@ -3,6 +3,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {groups,decide,contentKey} from '../src/review-core.js';
 import {rankCheap} from '../src/triage.js';
 import {rankReviewQueue,rankRefinementQueue} from '../src/review-policy.js';
+import {groupMetrics} from './group-metrics.mjs';
 const read=async p=>JSON.parse(await readFile(p,'utf8'));
 const model=await read('dist/gate.json'),manifest=await read('dist/models/accurate-v2/manifest.json');
 const protocol={status:'Exploratory follow-up after seeing progressive camera results; no model or threshold refit.',
@@ -24,6 +25,6 @@ for(const category of ['camera','notebook']){
   state=decide(state,e.a,e.b,byId.get(e.a).entity_id===byId.get(e.b).entity_id?'match':'different');
   if(protocol.budgets.includes(reviewed)){const g=groups(records,state.decisions),implied=g.reduce((s,x)=>s+x.length*(x.length-1)/2,0);curve.push({reviews:reviewed,correct_reviews:state.decisions.filter(d=>d.action==='match').length,implied_positive_pairs:implied,all_pair_recall:implied/total,neural_calls:calls,nontrivial_groups:g.filter(x=>x.length>1).length,largest_group:Math.max(...g.map(x=>x.length))});}
  }
- output.categories[category]={curve,simulation_seconds:(performance.now()-started)/1000};console.log(category,JSON.stringify(curve.at(-1)));
+ output.categories[category]={curve,coverage_audit:groupMetrics(records,groups(records,state.decisions)),simulation_seconds:(performance.now()-started)/1000};console.log(category,JSON.stringify(curve.at(-1)));
  await writeFile('../reports/impact-refinement.json',JSON.stringify(output,null,2)+'\n');
 }

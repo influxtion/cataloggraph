@@ -1,0 +1,42 @@
+{
+  "passed": 27,
+  "raw_scores_checked": true,
+  "checks": [
+    "browser-wasm-v2/full",
+    "browser-wasm-v2/gated",
+    "portable-classifier/validation",
+    "portable-classifier/test",
+    "unseen-test/pair/methods/logistic",
+    "unseen-test/pair/methods/gbdt",
+    "unseen-test/pair/methods/cross",
+    "unseen-test/pair/methods/blend",
+    "unseen-test/pair/precision_constrained_point",
+    "camera/cheap-score replay totals",
+    "camera/cheap-coverage replay totals",
+    "camera/full-score replay totals",
+    "camera/full-coverage replay totals",
+    "camera/progressive-score replay totals",
+    "camera/progressive-coverage replay totals",
+    "camera/targeted replay totals",
+    "notebook/cheap-score replay totals",
+    "notebook/cheap-coverage replay totals",
+    "notebook/full-score replay totals",
+    "notebook/full-coverage replay totals",
+    "notebook/progressive-score replay totals",
+    "notebook/progressive-coverage replay totals",
+    "notebook/targeted replay totals",
+    "browser full raw-score recomputation",
+    "browser gated raw-score recomputation",
+    "portable classifier raw-score recomputation",
+    "Raw predictions match published headline metrics"
+  ],
+  "input_sha256": {
+    "reports/browser-wasm-v2.json": "39644eba11547dea439737caa8e819992aa0d77ac28183b089aed101fc9ad635",
+    "reports/portable-classifier.json": "beb21da04efdc01d118c085e533c6aaae6255f19ac36504ca757644d3028b13f",
+    "reports/unseen-test.json": "05ddb10c6328b61ee5bf0837e3ef273696af628fb404180eb7b37d5de146bdd2",
+    "reports/progressive-review.json": "9452d94a51f59e34e9e3e4604a1290563dfc5c1fcd60d101d8f64203712935b5",
+    "reports/impact-refinement.json": "93eb13715baa89998e0b74096c38d91f065928a5265fa51e58bfa7216374f8a1",
+    "reports/quick-ranking-optimization.json": "d319595611226b12f30af9d51ae62c811d481ff1a0a78e14cb32a80a8b31fdd0",
+    "experiments/browser-wasm-v2/test.json": "59c8b988aca6e4c010ea39f3011d5c28d1d523ddeae64c980926d7c91412e656"
+  }
+}

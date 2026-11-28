@@ -14,6 +14,10 @@ required=['reports/controlled-neural.json','reports/runtime-ablation.json','repo
 for name in required:
     if not (root/name).exists():raise RuntimeError('Required final report missing: '+name)
 files=set(root.joinpath('reports').glob('*.json'))
+files.discard(root/'reports/evidence-release.json')
+files.update(root.joinpath('experiments/transfer-catalogs').glob('*protocol*.json'))
+files.update(root.joinpath('experiments/transfer-catalogs').glob('*native-scores.json'))
+files.update(root.joinpath('experiments/portable-classifier-v1').glob('*.json'))
 files.update(root.joinpath('experiments/controlled-evaluation').glob('*.npy'))
 files.update(root.joinpath('experiments/controlled-evaluation').glob('*.json'))
 for p in trials:files.update(p/name for name in ['valid.npy','selection.json','history.json','complete.json','remote.json'])

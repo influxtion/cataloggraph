@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {codeBridges} from '../src/code-bridges.js';
-import {rankReviewQueue} from '../src/review-policy.js';
+import {rankReviewQueue,rankRefinementQueue} from '../src/review-policy.js';
 import {importCSV,candidates,decide,groups,edit,exportCSV,unresolvedEdges,edgeKey,contentKey} from '../src/review-core.js';
 const records=[{id:'a',title:'Dell U2412M monitor',brand:'Dell'},{id:'b',title:'Dell U2412M 24 inch',brand:'Dell'},{id:'c',title:'Dell U2414H monitor',brand:'Dell'}];
 const state=()=>({records,decisions:[],revision:1});
@@ -14,6 +14,10 @@ test('coverage order uses confirmed component gain within a confidence tier',()=
  assert.equal(rankReviewQueue(rows,s.decisions,edges,scores,{},.945,'coverage')[0].key,edges[0].key);
  scores[edges[0].content].probability=.8;
  assert.equal(rankReviewQueue(rows,s.decisions,edges,scores,{},.945,'coverage')[0].key,edges[1].key);
+ const fast={[edges[0].content]:.6,[edges[1].content]:.99};
+ assert.equal(rankRefinementQueue(rows,s.decisions,edges,{},fast,.125)[0].key,edges[0].key);
+ assert.equal(rankReviewQueue(rows,s.decisions,edges,{},fast,.945,'coverage')[0].key,edges[1].key);
+ assert.equal(rankRefinementQueue(rows,s.decisions,edges,{},fast,.7)[0].key,edges[1].key);
 });
 test('a negative review removes implied negatives across confirmed groups and an edit restores them',()=>{
  let s=decide(state(),'a','b','match');s=decide(s,'a','c','different');

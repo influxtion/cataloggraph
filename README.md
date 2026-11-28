@@ -10,11 +10,15 @@ The browser app executes the actual 125M-parameter matcher in a Web Worker throu
 
 The live workspace's sparse candidate generation processed 5,000 real WDC listings into 40,368 candidate pairs in a median 1.55 seconds in Node, including content cache keys. Its fast classifier ranks those pairs in **0.87 seconds**, a **4.55× speedup** over repeated feature extraction in a controlled comparison with identical scores. These separate timings exclude rendering and neural scoring. A real browser import and quick-ranking pass was also verified at 5,000 listings. Confirmed groups remove redundant questions, explicit different-product decisions block conflicting merges, and edits invalidate only affected evidence. [Candidate generation](reports/browser-catalog-scale.json) · [Ranking comparison](reports/quick-ranking-optimization.json)
 
+The adaptive review policy recovers **4.66× more camera relationships and 2.68× more notebook relationships** than progressive neural refinement with the same coverage review order under the same **512-review / 512-neural-call caps**. It chooses neural queries using both the fast score and confirmed group sizes, then propagates positive and negative human decisions. A strong fast-only coverage baseline is included. These are exploratory offline replays with perfect human feedback; larger-group coverage improves while review breadth and individual merge yield can decrease. One large product contributes about 69% of targeted coverage; removing that same product from both methods’ final metrics leaves gains of **1.63× / 1.28×**. [Complete policy comparison and concentration audit](reports/adaptive-review-study.md)
+
 With no target-label tuning, the frozen WDC pipeline found **508 correct camera matches in 512 reviews**, versus 489 for model-code ranking; on notebooks it found **402 versus 254**. The fast classifier was competitive at 504 and 391. These are offline simulations with perfect reviewer decisions, not merchant outcomes. [All methods, budgets and limitations](reports/transfer-study.md)
 
 The browser release remains on v2. A reduced-range v3 candidate improved validation but reached only 71.24 browser-test F1 with more neural calls; its frozen policy and unfavorable result are retained in the [release comparison](reports/browser-release-decision.json).
 
 The motivation comes from [Shopify's cross-store catalog engineering](https://shopify.engineering/catalog-clustering-part-ii): candidate retrieval, tiered pair scoring, and cluster decisions address different parts of the identity problem. This project implements those ideas at a laptop-sized scale using public benchmarks. Its exact-product labels differ from Shopify's product-and-variant grouping semantics. It is neither a Shopify integration nor a reproduction of their internal models.
+
+[Three-minute demonstration guide](DEMO.md)
 
 ## What is implemented
 
@@ -26,14 +30,18 @@ The motivation comes from [Shopify's cross-store catalog engineering](https://sh
 
 ```mermaid
 flowchart LR
-    A[Merchant listing text] --> B[Lexical + embedding retrieval]
-    B --> C[Cheap pair scorer]
-    C --> D[Conservative seed graph]
-    D --> E[Budgeted pair verification]
-    E --> F[Rebuild with evidence and vetoes]
-    F --> G[Versioned catalog clusters]
-    G --> H[API and evidence explorer]
+    A[Shopify CSV] --> B[Sparse candidate search]
+    B --> C[Portable feature model]
+    C --> D[Adaptive review queue]
+    D --> E[Local RoBERTa refinement]
+    E --> D
+    D --> F[Human decisions]
+    F --> G[Constraint graph and groups]
+    G --> D
+    G --> H[Saved workspace and CSV export]
 ```
+
+This diagram describes the browser workflow. The 200,000-offer learned retriever and the earlier automatic graph builder are separate research experiments, available through the local Python service and evidence explorer.
 
 ## Results and interpretation
 
@@ -62,6 +70,8 @@ The three WDC Block matching seeds achieved mean official-test F1 of **63.86%**,
 - Built CatalogGraph, a product identity ML service over **200,000 offers**; trained a supervised bi-encoder and hybrid retrieval pipeline that improved **recall@20 from 85.43% to 92.60%** on a development-pair-disjoint WDC audit.
 - Fine-tuned and deployed a **125M-parameter RoBERTa** matcher locally in the browser; achieved **73.03 F1 versus 60.24** for the strongest tested feature baseline on 4,500 unseen-product pairs while skipping **59.8% of neural calls**; added Shopify CSV review, editable groups, undo, and export.
 
+- Designed a constraint-aware adaptive review policy that recovered **4.66× / 2.68× more same-product relationships** on camera / notebook catalogs at fixed review and neural-call budgets in offline perfect-feedback replay; shipped the same queue logic in the live app.
+
 Use the linked reports to explain the datasets and metric definitions. These claims describe this project and these public benchmarks.
 
 ## Design decisions worth examining
@@ -70,7 +80,7 @@ Use the linked reports to explain the datasets and metric definitions. These cla
 
 **Training negatives must be known negatives.** The retrieval loss compares a positive with the hardest explicitly judged negative for the same query. It never assumes that a different listing in the batch is a different product. The loss combines binary supervision on cosine scores with a differentiable ranking margin.
 
-**Pair decisions are not transitive.** One bad edge can join two large product groups under connected components. The graph builder examines crossing evidence and can veto a merge; a later rebuild can undo an earlier join. The verification queue is static and deterministic for this study, rather than dynamically adapting after each answer.
+**Pair decisions are not transitive.** One bad edge can join two large product groups under connected components. The graph builder examines crossing evidence and can veto a merge; a later rebuild can undo an earlier join. The earlier automatic-graph study uses a static verification queue. The browser review workflow now adapts its query and review priorities after every human decision, with separately reported bounded-budget comparisons.
 
 **A strong baseline can change the conclusion.** Reliable model codes work exceptionally well on monitors. Their strong cross-source result coexists with more within-source errors, so the report includes both cross-source and all-pair metrics. The proposed impact priority did not beat uncertainty alone; that finding limits the research claim without changing the measured retrieval and serving results.
 

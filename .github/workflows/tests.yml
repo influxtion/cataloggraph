@@ -21,6 +21,8 @@ jobs:
           python -m pip install -e . --no-deps
       - name: Exercise data, graph and serving invariants without model downloads
         run: python -m pytest -q
+      - name: Audit published metric arithmetic and replay budgets
+        run: python scripts/audit_evidence.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

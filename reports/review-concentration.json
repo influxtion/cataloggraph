@@ -1,0 +1,96 @@
+{
+  "camera": {
+    "excluded_entity": "ENTITY#41",
+    "policies": {
+      "cheap-score": {
+        "pair_coverage_excluding_same_entity": 1929,
+        "macro_entity_pair_recall": 0.042734749267014795,
+        "recovered_entities": 68,
+        "top_entity_pair_share": 0.09223300970873786
+      },
+      "cheap-coverage": {
+        "pair_coverage_excluding_same_entity": 2717,
+        "macro_entity_pair_recall": 0.03373496016412662,
+        "recovered_entities": 55,
+        "top_entity_pair_share": 0.09956853634251576
+      },
+      "full-score": {
+        "pair_coverage_excluding_same_entity": 4525,
+        "macro_entity_pair_recall": 0.030847808069116484,
+        "recovered_entities": 50,
+        "top_entity_pair_share": 0.3380806310254163
+      },
+      "full-coverage": {
+        "pair_coverage_excluding_same_entity": 14697,
+        "macro_entity_pair_recall": 0.06147266972497353,
+        "recovered_entities": 9,
+        "top_entity_pair_share": 0.3809704321455648
+      },
+      "progressive-score": {
+        "pair_coverage_excluding_same_entity": 1862,
+        "macro_entity_pair_recall": 0.04170990706312921,
+        "recovered_entities": 69,
+        "top_entity_pair_share": 0.09466865969108122
+      },
+      "progressive-coverage": {
+        "pair_coverage_excluding_same_entity": 2481,
+        "macro_entity_pair_recall": 0.03181871121401269,
+        "recovered_entities": 56,
+        "top_entity_pair_share": 0.10658984515664387
+      },
+      "targeted": {
+        "pair_coverage_excluding_same_entity": 4036,
+        "macro_entity_pair_recall": 0.0471688508397381,
+        "recovered_entities": 36,
+        "top_entity_pair_share": 0.6882675523287248
+      }
+    }
+  },
+  "notebook": {
+    "excluded_entity": "ENTITY#906",
+    "policies": {
+      "cheap-score": {
+        "pair_coverage_excluding_same_entity": 1079,
+        "macro_entity_pair_recall": 0.2412015789505934,
+        "recovered_entities": 100,
+        "top_entity_pair_share": 0.37521713954834973
+      },
+      "cheap-coverage": {
+        "pair_coverage_excluding_same_entity": 1306,
+        "macro_entity_pair_recall": 0.2298170894482265,
+        "recovered_entities": 90,
+        "top_entity_pair_share": 0.3547430830039526
+      },
+      "full-score": {
+        "pair_coverage_excluding_same_entity": 1159,
+        "macro_entity_pair_recall": 0.2695685029066737,
+        "recovered_entities": 114,
+        "top_entity_pair_share": 0.11400651465798045
+      },
+      "full-coverage": {
+        "pair_coverage_excluding_same_entity": 1927,
+        "macro_entity_pair_recall": 0.11447567289918147,
+        "recovered_entities": 31,
+        "top_entity_pair_share": 0.6600211714890614
+      },
+      "progressive-score": {
+        "pair_coverage_excluding_same_entity": 1228,
+        "macro_entity_pair_recall": 0.25779763475515394,
+        "recovered_entities": 101,
+        "top_entity_pair_share": 0.3587467362924282
+      },
+      "progressive-coverage": {
+        "pair_coverage_excluding_same_entity": 1299,
+        "macro_entity_pair_recall": 0.23028710370285704,
+        "recovered_entities": 93,
+        "top_entity_pair_share": 0.3569306930693069
+      },
+      "targeted": {
+        "pair_coverage_excluding_same_entity": 1665,
+        "macro_entity_pair_recall": 0.21810255811876428,
+        "recovered_entities": 87,
+        "top_entity_pair_share": 0.6920088790233074
+      }
+    }
+  }
+}

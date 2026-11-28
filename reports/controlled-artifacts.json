@@ -1,0 +1,32 @@
+{
+  "roberta-17": {
+    "url": "https://github.com/influxtion/cataloggraph/releases/download/controlled-checkpoints-v1/roberta-17.pt",
+    "sha256": "21ce39e010e190c39cf171bdd4387779ff85ab0e811059734b71b5591ef8b69a",
+    "bytes": 498658310
+  },
+  "roberta-41": {
+    "url": "https://github.com/influxtion/cataloggraph/releases/download/controlled-checkpoints-v1/roberta-41.pt",
+    "sha256": "e4e781a539ec36de10641b31417f1149153ccdb1384ceddd7b28a73399f6c678",
+    "bytes": 498658310
+  },
+  "roberta-73": {
+    "url": "https://github.com/influxtion/cataloggraph/releases/download/controlled-checkpoints-v1/roberta-73.pt",
+    "sha256": "e7cf080bd8a9fbed401e849812235376aed03563c6aa21cfa3a4c4ac359f74cc",
+    "bytes": 498658310
+  },
+  "ditto-17": {
+    "url": "https://github.com/influxtion/cataloggraph/releases/download/controlled-checkpoints-v1/ditto-17.pt",
+    "sha256": "1b36ed2055ae1b6208146dbf063869de18225a529c8581ba6016f9953b88d77a",
+    "bytes": 498658310
+  },
+  "ditto-41": {
+    "url": "https://github.com/influxtion/cataloggraph/releases/download/controlled-checkpoints-v1/ditto-41.pt",
+    "sha256": "e6d5c6a83f5edc3755eeb3afcd415c2e3bfd7b507a60aa1a10005f113eb13fa0",
+    "bytes": 498658310
+  },
+  "ditto-73": {
+    "url": "https://github.com/influxtion/cataloggraph/releases/download/controlled-checkpoints-v1/ditto-73.pt",
+    "sha256": "02a41a9a22404cfdfde70fee6af77a9f2f830bd840c380ceb0ecc4f7fb3aed70",
+    "bytes": 498658310
+  }
+}

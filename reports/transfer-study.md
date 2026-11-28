@@ -44,3 +44,7 @@ python scripts/plot_transfer_results.py
 ```
 
 The evaluation requires the published v2 browser model assembled as `artifacts/onnx/accurate-v2/model-int8-channel.onnx`, the original tokenizer, and the portable gate from the training workflow. Native inference uses two CPU threads and can resume cached scores. See [complete ranking results](transfer-review.json), [connectivity ceilings](transfer-connectivity.json), [camera provenance](transfer-camera-data.json), and [notebook provenance](transfer-notebook-data.json).
+
+## Subsequent adaptive workflow
+
+The original rankings above are retained. The later [adaptive review study](adaptive-review-study.md) propagates negative decisions, selects neural queries using confirmed group sizes, and compares policies under explicit neural-call caps. Its relationship-coverage metrics and perfect-feedback assumptions are reported separately.
