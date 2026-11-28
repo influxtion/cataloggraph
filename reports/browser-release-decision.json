@@ -1,0 +1,11 @@
+{
+  "released_model": "accurate-v2",
+  "release": "browser-v0.2",
+  "candidate": "accurate-v3, reduced-range per-channel INT8",
+  "candidate_status": "Evaluated, not promoted",
+  "selection_history": "The experimental candidate and its operating policy were selected on complete browser validation and frozen in commit 00597d6 before its full browser test. The release decision below follows the test, without changing either policy's thresholds.",
+  "released_policy": {"browser_test_f1": 0.7302823758519962, "browser_test_precision": 0.7115749525616698, "neural_calls": 1810},
+  "candidate_policy": {"browser_test_f1": 0.7124463519313304, "browser_test_precision": 0.6240601503759399, "neural_calls": 2114},
+  "reason": "Retain the working review policy: the candidate increases recall but lowers F1 and review precision while requiring more neural calls. Its tiny full-model AP increase does not justify this operating-policy regression.",
+  "limitation": "This is an engineering release comparison on a previously observed benchmark, not an untouched evaluation of a newly selected winner. Both candidates and policies remain reported. No test threshold optimization was performed."
+}

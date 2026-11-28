@@ -1,5 +1,6 @@
 import {importCSV,candidates,canonical,contentKey,edgeKey,codes,groups,decide,edit,exportCSV,validDecisions,unresolvedEdges} from './review-core.js';
 import {gateScore} from './gate.js';
+import {codeBridges} from './code-bridges.js';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag); if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 let state={records:[],decisions:[],revision:0,name:'',scores:{}}, edges=[], selected=null, busy=false, cancelled=false, model=null, editing=null;
@@ -18,11 +19,11 @@ function scored(edge){return state.scores[edge.content];}
 function priority(edge){const s=scored(edge);return s?(s.probability>=(model?.threshold??.5)?2:0):1;}
 function rankValue(edge){return scored(edge)?.probability??state.fastScores?.[edge.content]??-1;}
 function queue(){return unresolvedEdges(state.records,state.decisions,edges).sort((a,b)=>priority(b)-priority(a)||rankValue(b)-rankValue(a)||b.retrieval-a.retrieval);}
-function recompute(){recordMap=new Map(state.records.map(r=>[r.id,r]));edges=candidates(state.records).map(e=>({...e,content:contentKey(recordMap.get(e.a),recordMap.get(e.b))}));selected=null;render();}
+function recompute(){recordMap=new Map(state.records.map(r=>[r.id,r]));const initial=candidates(state.records);edges=(state.expanded?codeBridges(state.records,initial):initial).map(e=>({...e,content:contentKey(recordMap.get(e.a),recordMap.get(e.b))}));selected=null;render();}
 function render(){
   const g=groups(state.records,state.decisions).filter(g=>g.length>1);
   $('listing-count').textContent=state.records.length.toLocaleString();$('candidate-count').textContent=edges.length.toLocaleString();$('review-count').textContent=state.decisions.length;$('group-count').textContent=g.length;
-  $('quick').disabled=busy||!edges.length;$('rank').disabled=busy||!queue().some(e=>!scored(e));$('export').disabled=!state.records.length;$('undo').disabled=busy||!state.decisions.length;$('sample').disabled=busy;$('csv').disabled=busy;
+  $('expand').disabled=busy||!state.records.length;$('expand').textContent=state.expanded?'Use standard search':'Expand search';$('quick').disabled=busy||!edges.length;$('rank').disabled=busy||!queue().some(e=>!scored(e));$('export').disabled=!state.records.length;$('undo').disabled=busy||!state.decisions.length;$('sample').disabled=busy;$('csv').disabled=busy;
   $('pair-list').replaceChildren(); const q=queue();$('queue-count').textContent=q.length+' remaining';
   if(!q.some(e=>e.key===selected))selected=q[0]?.key||null;
   const rows=byId();
@@ -40,6 +41,7 @@ function renderPair(){
   for(const [i,r] of [a,b].entries()){const card=el('article',undefined,'product');card.append(el('div',i?'LISTING B':'LISTING A','label'),el('h3',r.title));const dl=el('dl');for(const [label,value] of [['Brand',r.brand],['SKU',r.sku],['Variant',r.variant],['Source',r.source]])if(value)dl.append(el('dt',label),el('dd',value));card.append(dl);if(r.description)card.append(el('p',r.description,'description'));const editButton=el('button','Edit listing');editButton.disabled=busy;editButton.onclick=()=>openEdit(r.id);card.append(editButton);cards.append(card);}target.append(cards);
   const evidence=el('div',undefined,'evidence'),ca=codes(a),cb=codes(b),common=ca.filter(c=>cb.includes(c));evidence.append(el('strong','Text evidence'));
   evidence.append(el('div',common.length?'Shared model-like tokens: '+common.join(', '):ca.length&&cb.length?'Different model-like tokens: '+ca.join(', ')+' vs '+cb.join(', '):'No shared model number detected. Inspect the listing details.'));
+  if(e.origin==='code-bridge')evidence.append(el('div','Found by expanded search through a shared model-like token. A shared token alone does not establish product identity.'));
   if(a.variant||b.variant)evidence.append(el('div','Variants: '+(a.variant||'unspecified')+' / '+(b.variant||'unspecified')+'. Confirm identity at the variant level.'));
   if(s&&!s.deferred)evidence.append(el('div','Neural score computed on this device. Text clues above are independent checks, not a model explanation.'));
   if(!s){if(fast!==undefined)evidence.append(el('div','Quick ranking compares text, brand, numbers and specification overlap. Neural refinement checks both listings together.'));const refine=el('button','Refine this pair');refine.disabled=busy;refine.onclick=()=>forceScore(e);evidence.append(refine);}
@@ -51,6 +53,7 @@ function openEdit(id){editing=id;const r=byId().get(id);for(const k of ['title',
 async function importText(text,name){if(state.decisions.length&&!confirm('Replace the current workspace? Export first to keep these reviewed groups.'))return;const {records,skipped}=importCSV(text);await persist({records,decisions:[],revision:state.revision+1,name,scores:{}});recompute();status(`Imported ${records.length} listings from ${name}. ${skipped?skipped+' image-only rows skipped. ':''}Rank candidates to run the model.`);}
 $('csv').onchange=async e=>{try{const file=e.target.files[0];if(file){if(file.size>20*1024*1024)throw new Error('Choose a CSV smaller than 20 MB.');await importText(await file.text(),file.name);}}catch(error){status(error.message,true);}finally{e.target.value='';}};
 $('sample').onclick=async()=>{try{const r=await fetch('./sample.csv');if(!r.ok)throw new Error('Sample catalog unavailable.');await importText(await r.text(),'ALASKA monitor sample');}catch(e){status(e.message,true);}};
+$('expand').onclick=async()=>{try{const before=edges.length;await persist({...state,expanded:!state.expanded});recompute();status(state.expanded?`Expanded search added ${(edges.length-before).toLocaleString()} candidate pairs through shared model-like tokens. This can recover missed matches and introduce more unrelated pairs. Quick-rank again to include them.`:'Standard search restored. Your confirmed reviews and groups are preserved.');}catch(error){status(error.message,true);}};
 $('quick').onclick=async()=>{
  busy=true;render();$('progress').hidden=false;$('progress').max=edges.length;$('progress').value=0;
  const triage=new Worker('./triage-worker.js',{type:'module'});

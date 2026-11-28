@@ -12,6 +12,8 @@ The live workspace's sparse candidate generation processed 5,000 real WDC listin
 
 With no target-label tuning, the frozen WDC pipeline found **508 correct camera matches in 512 reviews**, versus 489 for model-code ranking; on notebooks it found **402 versus 254**. The fast classifier was competitive at 504 and 391. These are offline simulations with perfect reviewer decisions, not merchant outcomes. [All methods, budgets and limitations](reports/transfer-study.md)
 
+The browser release remains on v2. A reduced-range v3 candidate improved validation but reached only 71.24 browser-test F1 with more neural calls; its frozen policy and unfavorable result are retained in the [release comparison](reports/browser-release-decision.json).
+
 The motivation comes from [Shopify's cross-store catalog engineering](https://shopify.engineering/catalog-clustering-part-ii): candidate retrieval, tiered pair scoring, and cluster decisions address different parts of the identity problem. This project implements those ideas at a laptop-sized scale using public benchmarks. Its exact-product labels differ from Shopify's product-and-variant grouping semantics. It is neither a Shopify integration nor a reproduction of their internal models.
 
 ## What is implemented

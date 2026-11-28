@@ -1,8 +1,17 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {codeBridges} from '../src/code-bridges.js';
 import {importCSV,candidates,decide,groups,edit,exportCSV,unresolvedEdges,edgeKey} from '../src/review-core.js';
 const records=[{id:'a',title:'Dell U2412M monitor',brand:'Dell'},{id:'b',title:'Dell U2412M 24 inch',brand:'Dell'},{id:'c',title:'Dell U2414H monitor',brand:'Dell'}];
 const state=()=>({records,decisions:[],revision:1});
+test('expanded search preserves original evidence and ignores gold labels and input order',()=>{
+ const rows=Array.from({length:8},(_,i)=>({id:String(i),title:'Acme P1234 camera '+i,source:'store'+i%3,entity_id:i%2}));
+ const original=[{key:edgeKey('0','7'),a:'0',b:'7',retrieval:9}];
+ const a=codeBridges(rows,original),b=codeBridges([...rows].reverse().map(r=>({...r,entity_id:'changed'})),original);
+ assert.deepEqual(a.map(e=>e.key).sort(),b.map(e=>e.key).sort());assert.equal(a.find(e=>e.key===original[0].key).retrieval,9);
+ assert.equal(new Set(a.map(e=>e.key)).size,a.length);assert(a.every(e=>e.a!==e.b));assert(a.length>original.length);assert(a.length<=rows.length*3+original.length);
+ assert.deepEqual(codeBridges(rows,original,{anchors:3,maxPosting:2}),original);
+});
 test('Shopify variants inherit product fields; image rows do not invent listings',()=>{
  const csv='Handle,Title,Vendor,Option1 Value,Variant SKU,Body (HTML),Image Src\r\nshirt,"Shirt, cotton",Acme,Red,RED,"<p>Soft\n cotton</p>",\r\nshirt,,,Blue,BLUE,,\r\nshirt,,,,,,https://example.com/shirt.jpg';
  const result=importCSV(csv); assert.equal(result.records.length,2); assert.equal(result.skipped,1);

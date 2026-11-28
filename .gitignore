@@ -32,6 +32,7 @@ node_modules/
 *.tar.gz
 web/dist/models/**/weights-*.bin
 web/dist/models/accurate/
+web/dist/models/accurate-v3/
 web/dist/runtime/
 web/dist/inference-worker.js
 web/dist/audit-local-data.json
