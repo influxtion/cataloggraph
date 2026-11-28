@@ -16,6 +16,7 @@ neural=np.array([r['probability'] for r in rows]);cheap=np.load('experiments/por
 threshold=selected['full']['threshold'];gate=selected['gate']['gate'];kept=cheap>=gate
 gated=np.where(kept,neural,0.)
 report={'runtime':'ONNX Runtime Web 1.31.1, WASM, one thread, actual browser worker',
+        'status':'Validation-selected experimental candidate; this report does not change the released model.',
         'policy':selected,'policy_sha256':sha256('reports/browser-deployment-selection.json'),
         'predictions_sha256':sha256(path),'full':classification(labels,neural,threshold),
         'gated':classification(labels,gated,threshold),'neural_calls':int(sum(kept)),
@@ -31,6 +32,6 @@ for _ in range(2000):
     idx=np.concatenate([groups[i] for i in rng.integers(0,len(groups),len(groups))]);deltas.append(f1(gated,idx)-f1(neural,idx))
 report['paired_gate_f1_delta_95_interval']=np.quantile(deltas,[.025,.975]).tolist()
 report['bootstrap']='2000 paired left-product-identity resamples; shared right identities can retain dependence.'
-write_json('reports/browser-deployed.json',report)
+write_json('reports/browser-selected-candidate.json',report)
 np.savez_compressed(f'experiments/browser-wasm-{version}/evaluated.npz',neural=neural,cheap=cheap,gated=gated,labels=labels)
 print(json.dumps(report),flush=True)

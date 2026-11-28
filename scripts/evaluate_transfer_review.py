@@ -3,7 +3,7 @@
 No target-category tuning or training. All four prespecified rankers reported.
 Oracle labels simulate perfect human decisions, not automatic model accuracy.
 """
-import json,time
+import argparse,json,time
 from pathlib import Path
 from collections import Counter
 from math import comb
@@ -20,24 +20,33 @@ from cataloggraph.data import write_json,sha256
 from cataloggraph.benchmark import publish_freeze
 
 root=Path('experiments/transfer-catalogs')
+parser=argparse.ArgumentParser();parser.add_argument('--bridges',action='store_true');args=parser.parse_args()
+suffix='-bridges' if args.bridges else ''
 manifest=json.loads(Path('web/dist/models/accurate-v2/manifest.json').read_text())
 gate_config=json.loads(Path('web/dist/gate.json').read_text())
-publish_freeze(root/'protocol.json',{'categories':['camera','notebook'],'rankers':['bm25','model_code','cheap','cascade'],
+protocol={'categories':['camera','notebook'],'rankers':['bm25','model_code','cheap','cascade'],
     'budgets':[64,128,256,512],'k':12,'model_sha256':manifest['sha256'],'gate_threshold':gate_config['threshold'],
     'selection':'All WDC-frozen settings; no target-label tuning','candidate_source':'Unmodified browser candidates() implementation',
-    'simulation':'Perfect reviewer labels; skip pairs already joined by confirmed matches. Rank by method score then BM25 then edge key.'})
+    'simulation':'Perfect reviewer labels; skip pairs already joined by confirmed matches. Rank by method score then BM25 then edge key.'}
+if args.bridges:
+    protocol.update(selection='Exploratory blocking follow-up after original target results; WDC model and gate unchanged.',candidate_source='Original k12 candidates plus three stable source-diverse code anchors; max posting 512.')
+publish_freeze(root/f'protocol{suffix}.json',protocol)
 tokenizer=AutoTokenizer.from_pretrained('models/unseen-roberta/cross')
 options=ort.SessionOptions();options.intra_op_num_threads=2;options.inter_op_num_threads=1
 session=ort.InferenceSession('artifacts/onnx/accurate-v2/model-int8-channel.onnx',sess_options=options,providers=['CPUExecutionProvider'])
 gate=joblib.load('experiments/portable-gate.joblib')
-report={'protocol':json.loads((root/'protocol.json').read_text()),'categories':{}}
+report={'protocol':protocol,'categories':{}}
 for category in ['camera','notebook']:
     rows=json.loads((root/f'{category}.json').read_text(encoding='utf8'));by_id={r['id']:r for r in rows}
-    candidate=json.loads((root/f'{category}-candidates.json').read_text());edges=candidate['edges']
+    candidate=json.loads((root/f'{category}{suffix}-candidates.json').read_text());edges=candidate['edges']
     code=model_codes(rows);labels=np.array([int(by_id[e['a']]['entity_id']==by_id[e['b']]['entity_id']) for e in edges])
     pairs=[(by_id[e['a']],by_id[e['b']]) for e in edges]
     with threadpool_limits(limits=2):cheap=gate.predict_proba(np.array([features(p) for p in pairs],dtype=np.float32))[:,1]
-    output=root/f'{category}-scores.npy';scores=np.load(output) if output.exists() else np.full(len(edges),np.nan)
+    output=root/f'{category}{suffix}-scores.npy';scores=np.load(output) if output.exists() else np.full(len(edges),np.nan)
+    if args.bridges and not output.exists():
+        original=json.loads((root/f'{category}-candidates.json').read_text())['edges']
+        assert [e['key'] for e in edges[:len(original)]]==[e['key'] for e in original]
+        scores[:len(original)]=np.load(root/f'{category}-scores.npy')
     started=time.perf_counter();calls=0
     for i,pair in enumerate(pairs):
         if not np.isnan(scores[i]):continue
@@ -71,4 +80,4 @@ for category in ['camera','notebook']:
             if reviewed==512:break
         result['rankers'][name]={'candidate_average_precision':float(average_precision_score(labels,values)),'review_curve':history}
     report['categories'][category]=result
-    write_json('reports/transfer-review.json',report);print(category,json.dumps(result['rankers']),flush=True)
+    write_json(f'reports/transfer-review{suffix}.json',report);print(category,json.dumps(result['rankers']),flush=True)

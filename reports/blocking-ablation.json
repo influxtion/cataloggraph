@@ -1,0 +1,302 @@
+{
+  "protocol": {
+    "status": "Exploratory follow-up on previously observed ALASKA categories; not an independent test.",
+    "variants": [
+      "bm25-k12",
+      "bm25-k24",
+      "bm25-k48",
+      "k12-code-bridges"
+    ],
+    "bridge": {
+      "anchors": 3,
+      "maxPosting": 512,
+      "minTokenLength": 3,
+      "anchorSelection": "First stable ID from up to three distinct sources; fill from stable IDs"
+    },
+    "ranker": "Frozen WDC fast classifier",
+    "budgets": [
+      64,
+      128,
+      256,
+      512
+    ]
+  },
+  "categories": {
+    "camera": {
+      "bm25-k12": {
+        "pairs": 32133,
+        "direct_positive_pairs": 19565,
+        "direct_recall": 0.12449334105385061,
+        "oracle_pair_recall": 0.8776382852815974,
+        "candidate_milliseconds": 4382.9158,
+        "ranking_milliseconds": 911.3849,
+        "curve": [
+          {
+            "reviews": 64,
+            "correct": 63,
+            "implied": 99,
+            "all_pair_recall": 0.0006299433051025408
+          },
+          {
+            "reviews": 128,
+            "correct": 125,
+            "implied": 256,
+            "all_pair_recall": 0.0016289443041035397
+          },
+          {
+            "reviews": 256,
+            "correct": 252,
+            "implied": 795,
+            "all_pair_recall": 0.00505863563188404
+          },
+          {
+            "reviews": 512,
+            "correct": 504,
+            "implied": 2060,
+            "all_pair_recall": 0.01310791119708317
+          }
+        ]
+      },
+      "bm25-k24": {
+        "pairs": 62814,
+        "direct_positive_pairs": 34222,
+        "direct_recall": 0.21775676552746617,
+        "oracle_pair_recall": 0.9598681573203867,
+        "candidate_milliseconds": 4690.712500000001,
+        "ranking_milliseconds": 1398.2119000000002,
+        "curve": [
+          {
+            "reviews": 64,
+            "correct": 64,
+            "implied": 113,
+            "all_pair_recall": 0.0007190261967332031
+          },
+          {
+            "reviews": 128,
+            "correct": 126,
+            "implied": 339,
+            "all_pair_recall": 0.0021570785901996094
+          },
+          {
+            "reviews": 256,
+            "correct": 251,
+            "implied": 824,
+            "all_pair_recall": 0.005243164478833269
+          },
+          {
+            "reviews": 512,
+            "correct": 506,
+            "implied": 2990,
+            "all_pair_recall": 0.01902556042683431
+          }
+        ]
+      },
+      "bm25-k48": {
+        "pairs": 121552,
+        "direct_positive_pairs": 55489,
+        "direct_recall": 0.35308004097813017,
+        "oracle_pair_recall": 0.9977156601360423,
+        "candidate_milliseconds": 4641.0046,
+        "ranking_milliseconds": 2380.7325999999994,
+        "curve": [
+          {
+            "reviews": 64,
+            "correct": 62,
+            "implied": 131,
+            "all_pair_recall": 0.0008335613431154832
+          },
+          {
+            "reviews": 128,
+            "correct": 126,
+            "implied": 439,
+            "all_pair_recall": 0.0027933849589900544
+          },
+          {
+            "reviews": 256,
+            "correct": 252,
+            "implied": 1219,
+            "all_pair_recall": 0.007756574635555527
+          },
+          {
+            "reviews": 512,
+            "correct": 503,
+            "implied": 3423,
+            "all_pair_recall": 0.02178076700369694
+          }
+        ]
+      },
+      "k12-code-bridges": {
+        "pairs": 43624,
+        "direct_positive_pairs": 26516,
+        "direct_recall": 0.16872299674847446,
+        "oracle_pair_recall": 0.9793327691416863,
+        "candidate_milliseconds": 29.28519999999844,
+        "ranking_milliseconds": 1050.3189999999995,
+        "curve": [
+          {
+            "reviews": 64,
+            "correct": 64,
+            "implied": 101,
+            "all_pair_recall": 0.0006426694324783497
+          },
+          {
+            "reviews": 128,
+            "correct": 126,
+            "implied": 214,
+            "all_pair_recall": 0.0013616956292115529
+          },
+          {
+            "reviews": 256,
+            "correct": 252,
+            "implied": 669,
+            "all_pair_recall": 0.004256889607208079
+          },
+          {
+            "reviews": 512,
+            "correct": 505,
+            "implied": 2280,
+            "all_pair_recall": 0.014507785208422152
+          }
+        ]
+      }
+    },
+    "notebook": {
+      "bm25-k12": {
+        "pairs": 9254,
+        "direct_positive_pairs": 3230,
+        "direct_recall": 0.3500596076731332,
+        "oracle_pair_recall": 0.9576243632816733,
+        "candidate_milliseconds": 499.82470000000103,
+        "ranking_milliseconds": 375.4558999999972,
+        "curve": [
+          {
+            "reviews": 64,
+            "correct": 55,
+            "implied": 137,
+            "all_pair_recall": 0.014847729489541562
+          },
+          {
+            "reviews": 128,
+            "correct": 110,
+            "implied": 284,
+            "all_pair_recall": 0.030779234854232146
+          },
+          {
+            "reviews": 256,
+            "correct": 217,
+            "implied": 973,
+            "all_pair_recall": 0.10545139265199957
+          },
+          {
+            "reviews": 512,
+            "correct": 391,
+            "implied": 1613,
+            "all_pair_recall": 0.1748130486615368
+          }
+        ]
+      },
+      "bm25-k24": {
+        "pairs": 18374,
+        "direct_positive_pairs": 4649,
+        "direct_recall": 0.503847404356779,
+        "oracle_pair_recall": 0.986669556735667,
+        "candidate_milliseconds": 647.5630999999994,
+        "ranking_milliseconds": 592.8898000000008,
+        "curve": [
+          {
+            "reviews": 64,
+            "correct": 55,
+            "implied": 167,
+            "all_pair_recall": 0.01809905711498862
+          },
+          {
+            "reviews": 128,
+            "correct": 112,
+            "implied": 328,
+            "all_pair_recall": 0.03554784870488783
+          },
+          {
+            "reviews": 256,
+            "correct": 203,
+            "implied": 1394,
+            "all_pair_recall": 0.15107835699577327
+          },
+          {
+            "reviews": 512,
+            "correct": 391,
+            "implied": 2289,
+            "all_pair_recall": 0.2480762978216105
+          }
+        ]
+      },
+      "bm25-k48": {
+        "pairs": 35684,
+        "direct_positive_pairs": 6155,
+        "direct_recall": 0.6670640511542213,
+        "oracle_pair_recall": 0.9927387016365016,
+        "candidate_milliseconds": 762.3302000000003,
+        "ranking_milliseconds": 1022.1322,
+        "curve": [
+          {
+            "reviews": 64,
+            "correct": 56,
+            "implied": 163,
+            "all_pair_recall": 0.017665546764929013
+          },
+          {
+            "reviews": 128,
+            "correct": 112,
+            "implied": 609,
+            "all_pair_recall": 0.06600195079657527
+          },
+          {
+            "reviews": 256,
+            "correct": 201,
+            "implied": 2451,
+            "all_pair_recall": 0.2656334669990246
+          },
+          {
+            "reviews": 512,
+            "correct": 359,
+            "implied": 3523,
+            "all_pair_recall": 0.3818142408149995
+          }
+        ]
+      },
+      "k12-code-bridges": {
+        "pairs": 14415,
+        "direct_positive_pairs": 3899,
+        "direct_recall": 0.4225642137206026,
+        "oracle_pair_recall": 0.9869946894982118,
+        "candidate_milliseconds": 10.033299999999144,
+        "ranking_milliseconds": 426.5948000000026,
+        "curve": [
+          {
+            "reviews": 64,
+            "correct": 55,
+            "implied": 172,
+            "all_pair_recall": 0.01864094505256313
+          },
+          {
+            "reviews": 128,
+            "correct": 103,
+            "implied": 445,
+            "all_pair_recall": 0.04822802644413136
+          },
+          {
+            "reviews": 256,
+            "correct": 166,
+            "implied": 1146,
+            "all_pair_recall": 0.1242007152920776
+          },
+          {
+            "reviews": 512,
+            "correct": 313,
+            "implied": 3047,
+            "all_pair_recall": 0.33022650915790613
+          }
+        ]
+      }
+    }
+  }
+}
