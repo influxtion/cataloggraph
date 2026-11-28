@@ -10,7 +10,7 @@ __pycache__/
 .coverage
 htmlcov/
 data/
-models/
+/models/
 artifacts/
 experiments/
 reports/predictions/
@@ -30,4 +30,9 @@ node_modules/
 .openai/local/
 *.zip
 *.tar.gz
+web/dist/models/**/weights-*.bin
+web/dist/models/accurate/
+web/dist/runtime/
+web/dist/inference-worker.js
+web/dist/audit-local-data.json
 

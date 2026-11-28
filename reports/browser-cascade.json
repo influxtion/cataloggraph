@@ -1,0 +1,68 @@
+{
+  "validation": {
+    "rule": "minimize neural calls subject to validation F1 loss <= .005 and recall loss <= .01",
+    "selected": {
+      "gate": 0.12490004106331867,
+      "neural_fraction": 0.5003186743148502,
+      "n": 1569,
+      "positives": 250,
+      "tp": 177,
+      "fp": 52,
+      "fn": 73,
+      "tn": 1267,
+      "precision": 0.7729257641921398,
+      "recall": 0.708,
+      "f1": 0.7390396659707723,
+      "average_precision": 0.8089091221892848,
+      "threshold": 0.9458882212638855
+    },
+    "full": {
+      "n": 1569,
+      "positives": 250,
+      "tp": 179,
+      "fp": 53,
+      "fn": 71,
+      "tn": 1266,
+      "precision": 0.771551724137931,
+      "recall": 0.716,
+      "f1": 0.7427385892116183,
+      "average_precision": 0.8318384573362602,
+      "threshold": 0.9458882212638855
+    },
+    "model_sha256": "7d8b261950da45271acbd4708850ca856d3740f96754cb31b25b1b322a18aace"
+  },
+  "full": {
+    "n": 4500,
+    "positives": 500,
+    "tp": 387,
+    "fp": 165,
+    "fn": 113,
+    "tn": 3835,
+    "precision": 0.7010869565217391,
+    "recall": 0.774,
+    "f1": 0.7357414448669201,
+    "average_precision": 0.7969495134627207,
+    "threshold": 0.9458882212638855
+  },
+  "gated": {
+    "n": 4500,
+    "positives": 500,
+    "tp": 376,
+    "fp": 149,
+    "fn": 124,
+    "tn": 3851,
+    "precision": 0.7161904761904762,
+    "recall": 0.752,
+    "f1": 0.7336585365853658,
+    "average_precision": 0.7815075489375978,
+    "threshold": 0.9458882212638855
+  },
+  "neural_calls": 1810,
+  "total": 4500,
+  "calls_saved_fraction": 0.5977777777777777,
+  "paired_f1_delta_95_interval": [
+    -0.011656806902119959,
+    0.00613362640413234
+  ],
+  "bootstrap_note": "2000 paired draws, left product identity groups; right-side dependence can remain."
+}

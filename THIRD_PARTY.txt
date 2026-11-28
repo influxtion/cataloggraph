@@ -1,0 +1,23 @@
+CatalogGraph's source code is MIT licensed. This does not relicense datasets,
+pretrained weights, or bundled third-party runtimes.
+
+Browser model: fine-tuned FacebookAI/roberta-base, MIT.
+https://huggingface.co/FacebookAI/roberta-base
+Published model artifacts identify the source checkpoint by SHA-256.
+
+ONNX Runtime / ONNX Runtime Web: Microsoft, MIT.
+https://github.com/microsoft/onnxruntime/blob/main/LICENSE
+
+Transformers.js: Hugging Face, Apache License 2.0.
+https://github.com/huggingface/transformers.js/blob/main/LICENSE
+
+ALASKA public catalog sample: merialdo/research.alaska, MIT repository.
+https://github.com/merialdo/research.alaska
+Only source listing fields are included in the interactive sample. The app
+does not receive gold entity IDs.
+
+WDC Products and WDC Block: Web Data Commons / University of Mannheim.
+https://webdatacommons.org/largescaleproductcorpus/wdc-products/
+https://webdatacommons.org/largescaleproductcorpus/wdc-block/
+Downloadable benchmark data retain their upstream terms. Small validation
+fixtures are included to verify cross-runtime tokenization and scoring.

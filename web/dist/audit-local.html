@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Local full browser audit</title><body><h1>Full WebAssembly inference audit</h1><p>Public benchmark inputs stay on localhost. Outputs are checkpointed every 25 pairs.</p><button id="run">Start or resume audit</button><p id="status">Ready</p><pre id="result"></pre><script type="module">
+const worker=new Worker('./inference-worker.js',{type:'module'}),pending=new Map();let id=0;
+worker.onmessage=({data})=>{if(data.progress){document.querySelector('#status').textContent=data.progress;return;}const p=pending.get(data.id);if(p){pending.delete(data.id);data.error?p.reject(Error(data.error)):p.resolve(data.result);}};
+const call=(type,data={})=>new Promise((resolve,reject)=>{const request=++id;pending.set(request,{resolve,reject});worker.postMessage({id:request,type,...data});});
+document.querySelector('#run').onclick=async()=>{const button=document.querySelector('#run');button.disabled=true;try{
+const data=await(await fetch('./audit-local-data.json')).json(),progress=await(await fetch('/audit-progress')).json();const model=await call('load');
+for(const split of ['validation','test']){const results=progress[split];for(let i=results.length;i<data[split].length;i++){
+const r=await call('score',{pairs:[data[split][i]]});results.push({probability:r.probabilities[0],milliseconds:r.milliseconds,model:r.model});
+document.querySelector('#status').textContent=`${split}: ${i+1} / ${data[split].length}`;
+if((i+1)%25===0||i+1===data[split].length){const response=await fetch('/audit-progress/'+split,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(results)});if(!response.ok)throw Error('Checkpoint save failed');}
+}document.querySelector('#result').textContent+=`${split}: ${results.length} scored with ${model.sha256}\n`;}
+document.querySelector('#status').textContent='COMPLETE: full browser validation and test predictions saved.';
+}catch(error){document.querySelector('#status').textContent=error.message;}finally{button.disabled=false;}};
+</script></body></html>

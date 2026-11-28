@@ -1,0 +1,74 @@
+import {importCSV,candidates,canonical,contentKey,edgeKey,codes,groups,decide,edit,exportCSV,validDecisions} from './review-core.js';
+import {gateScore} from './gate.js';
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const n=document.createElement(tag); if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+let state={records:[],decisions:[],revision:0,name:'',scores:{}}, edges=[], selected=null, busy=false, cancelled=false, model=null, editing=null;
+let worker=null, serial=0, recordMap=new Map(), gate=null; const pending=new Map();
+function status(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error);}
+const dbReady=new Promise((resolve,reject)=>{const r=indexedDB.open('cataloggraph-workspace',1);r.onupgradeneeded=()=>r.result.createObjectStore('workspace');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
+async function save(){const db=await dbReady;await new Promise((resolve,reject)=>{const tx=db.transaction('workspace','readwrite');tx.objectStore('workspace').put(state,'active');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});$('saved').textContent='Saved on this device';}
+async function restore(){const db=await dbReady;return new Promise((resolve,reject)=>{const r=db.transaction('workspace').objectStore('workspace').get('active');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+function call(type,data={}){
+  if(!worker){worker=new Worker(new URL('./inference-worker.js',import.meta.url),{type:'module'});worker.onmessage=({data})=>{if(data.progress){$('model-status').textContent=data.progress;return;}const p=pending.get(data.id);if(p){pending.delete(data.id);data.error?p.reject(new Error(data.error)):p.resolve(data.result);}};worker.onerror=e=>{for(const p of pending.values())p.reject(new Error(e.message||'Inference worker failed.'));pending.clear();worker.terminate();worker=null;};}
+  const id=++serial;return new Promise((resolve,reject)=>{pending.set(id,{resolve,reject});worker.postMessage({id,type,...data});});
+}
+function byId(){return recordMap;}
+function scored(edge){return state.scores[edge.content];}
+function queue(){const reviewed=new Set(validDecisions(state.records,state.decisions).map(d=>d.key));return edges.filter(e=>!reviewed.has(e.key)).sort((a,b)=>(scored(b)?.probability??-1)-(scored(a)?.probability??-1)||b.retrieval-a.retrieval);}
+function recompute(){recordMap=new Map(state.records.map(r=>[r.id,r]));edges=candidates(state.records).map(e=>({...e,content:contentKey(recordMap.get(e.a),recordMap.get(e.b))}));selected=null;render();}
+function render(){
+  const g=groups(state.records,state.decisions).filter(g=>g.length>1);
+  $('listing-count').textContent=state.records.length.toLocaleString();$('candidate-count').textContent=edges.length.toLocaleString();$('review-count').textContent=state.decisions.length;$('group-count').textContent=g.length;
+  $('rank').disabled=busy||!queue().some(e=>!scored(e));$('export').disabled=!state.records.length;$('undo').disabled=busy||!state.decisions.length;$('sample').disabled=busy;$('csv').disabled=busy;
+  $('pair-list').replaceChildren(); const q=queue();$('queue-count').textContent=q.length+' remaining';
+  if(!q.some(e=>e.key===selected))selected=q[0]?.key||null;
+  const rows=byId();
+  for(const e of q.slice(0,60)){const b=el('button',undefined,'pair-row'+(selected===e.key?' active':''));b.append(el('strong',rows.get(e.a).title),el('span',rows.get(e.b).title));const s=scored(e);b.append(el('em',s?(s.deferred?'Low priority · cheap filter':'Model score '+s.probability.toFixed(3)):'Ready to score'));b.onclick=()=>{selected=e.key;render();};$('pair-list').append(b);}
+  if(!q.length)$('pair-list').append(el('p',state.records.length?'All candidate pairs reviewed. Import another catalog or undo a review.':'Your review queue will appear here.','empty'));
+  $('groups').replaceChildren();for(const ids of g){const box=el('div',undefined,'group');box.append(el('strong',ids.length+' confirmed listings'));ids.forEach(id=>box.append(el('div',rows.get(id).title)));$('groups').append(box);}if(!g.length)$('groups').append(el('p','Confirmed matches will appear here.','empty'));
+  $('history').replaceChildren();state.decisions.slice(-20).reverse().forEach(d=>{const n=el('div',undefined,'history-row');n.append(el('strong',d.action==='match'?'Same product':'Different products'),el('div',rows.get(d.a).title+' / '+rows.get(d.b).title),el('span',new Date(d.at).toLocaleString()));$('history').append(n);});if(!state.decisions.length)$('history').append(el('p','No decisions yet.','empty'));
+  renderPair();renderCatalog();
+}
+function renderPair(){
+  const e=edges.find(e=>e.key===selected), target=$('pair-detail');target.replaceChildren();$('decision-controls').hidden=!e;$('score').textContent='';
+  if(!e){$('pair-heading').textContent='Choose a pair to inspect';target.append(el('p','See listing details and model-number evidence before making a decision.','empty'));return;}
+  $('pair-heading').textContent='Do these describe the same product?';const rows=byId(), a=rows.get(e.a),b=rows.get(e.b),s=scored(e);
+  $('score').textContent=s?(s.deferred?'Low priority':'Score '+s.probability.toFixed(3)):'Not scored';const cards=el('div',undefined,'cards');
+  for(const [i,r] of [a,b].entries()){const card=el('article',undefined,'product');card.append(el('div',i?'LISTING B':'LISTING A','label'),el('h3',r.title));const dl=el('dl');for(const [label,value] of [['Brand',r.brand],['SKU',r.sku],['Variant',r.variant],['Source',r.source]])if(value)dl.append(el('dt',label),el('dd',value));card.append(dl);if(r.description)card.append(el('p',r.description,'description'));const editButton=el('button','Edit listing');editButton.disabled=busy;editButton.onclick=()=>openEdit(r.id);card.append(editButton);cards.append(card);}target.append(cards);
+  const evidence=el('div',undefined,'evidence'),ca=codes(a),cb=codes(b),common=ca.filter(c=>cb.includes(c));evidence.append(el('strong','Text evidence'));
+  evidence.append(el('div',common.length?'Shared model-like tokens: '+common.join(', '):ca.length&&cb.length?'Different model-like tokens: '+ca.join(', ')+' vs '+cb.join(', '):'No shared model number detected. Inspect the listing details.'));
+  if(a.variant||b.variant)evidence.append(el('div','Variants: '+(a.variant||'unspecified')+' / '+(b.variant||'unspecified')+'. Confirm identity at the variant level.'));
+  if(s&&!s.deferred)evidence.append(el('div','Neural score computed on this device. Text clues above are independent checks, not a model explanation.'));
+  if(s?.deferred){evidence.append(el('div','The inexpensive filter deferred this pair. You can review it manually or request the full neural model.'));const force=el('button','Run full model on this pair');force.disabled=busy;force.onclick=()=>forceScore(e);evidence.append(force);}
+  target.append(evidence);$('accept').disabled=busy;$('reject').disabled=busy;
+}
+function renderCatalog(){const query=$('filter').value.toLowerCase();const target=$('catalog-list');target.replaceChildren();const filtered=state.records.filter(r=>(r.title+' '+r.sku).toLowerCase().includes(query));for(const r of filtered.slice(0,80)){const row=el('div',undefined,'catalog-row'),text=el('div',r.title);text.append(el('small',r.id));const button=el('button','Edit');button.disabled=busy;button.onclick=()=>openEdit(r.id);row.append(text,button);target.append(row);}if(filtered.length>80)target.append(el('p','Showing 80 of '+filtered.length+' listings. Narrow your search.','small'));}
+function openEdit(id){editing=id;const r=byId().get(id);for(const k of ['title','brand','description'])$('edit-form').elements[k].value=r[k]||'';$('edit-dialog').showModal();}
+async function importText(text,name){if(state.decisions.length&&!confirm('Replace the current workspace? Export first to keep these reviewed groups.'))return;const {records,skipped}=importCSV(text);state={records,decisions:[],revision:state.revision+1,name,scores:{}};await save();recompute();status(`Imported ${records.length} listings from ${name}. ${skipped?skipped+' image-only rows skipped. ':''}Rank candidates to run the model.`);}
+$('csv').onchange=async e=>{try{const file=e.target.files[0];if(file){if(file.size>20*1024*1024)throw new Error('Choose a CSV smaller than 20 MB.');await importText(await file.text(),file.name);}}catch(error){status(error.message,true);}finally{e.target.value='';}};
+$('sample').onclick=async()=>{try{const r=await fetch('./sample.csv');if(!r.ok)throw new Error('Sample catalog unavailable.');await importText(await r.text(),'ALASKA monitor sample');}catch(e){status(e.message,true);}};
+$('rank').onclick=async()=>{
+  busy=true;cancelled=false;$('cancel').hidden=false;render();const revision=state.revision;
+  try{gate=gate||await (await fetch('./gate.json')).json();model=await call('load');$('model-status').textContent='Model ready · quantized RoBERTa · runs locally';
+    state.scores=Object.fromEntries(Object.entries(state.scores).filter(([k,v])=>v.model===model.sha256));
+    const next=queue().filter(e=>!scored(e)).slice(0,25),rows=byId();$('progress').hidden=false;$('progress').max=next.length;$('progress').value=0;let elapsed=0;
+    let neuralCalls=0,deferred=0;
+    for(let i=0;i<next.length&&!cancelled;i++){const e=next[i],pair=[rows.get(e.a),rows.get(e.b)];
+      if(gate.neural_sha256===model.sha256&&gateScore(gate,pair)<gate.threshold){state.scores[e.content]={probability:0,model:model.sha256,deferred:true};deferred++;}
+      else{const result=await call('score',{pairs:[pair]});if(state.revision!==revision)throw new Error('Catalog changed during scoring. Retry on the current catalog.');elapsed+=result.milliseconds;state.scores[e.content]={probability:result.probabilities[0],model:result.model};neuralCalls++;}
+      $('progress').value=i+1;status(`Ranked ${i+1} of ${next.length} pairs · ${neuralCalls} neural calls · ${deferred} deferred · ${(elapsed/1000).toFixed(1)} seconds of inference`);render();}
+    await save();if(cancelled)status('Scoring stopped. Completed scores are saved.');else status('Ranking complete. Review the suggestions and confirm product identity.');
+  }catch(e){status(e.message,true);}finally{busy=false;$('cancel').hidden=true;$('progress').hidden=true;render();}
+};
+async function forceScore(e){busy=true;render();try{model=await call('load');const rows=byId();const r=await call('score',{pairs:[[rows.get(e.a),rows.get(e.b)]]});state.scores[e.content]={probability:r.probabilities[0],model:r.model};await save();status('Full neural score computed for the selected pair.');}catch(error){status(error.message,true);}finally{busy=false;render();}}
+$('cancel').onclick=()=>{cancelled=true;status('Stopping after the current inference batch…');};
+async function review(action){try{const e=edges.find(e=>e.key===selected);if(!e)return;state=decide(state,e.a,e.b,action);await save();selected=null;render();status(action==='match'?'Match confirmed. Reviewed groups updated.':'Marked as different products. This pair also blocks conflicting transitive merges.');}catch(e){status(e.message,true);}}
+$('accept').onclick=()=>review('match');$('reject').onclick=()=>review('different');$('skip').onclick=()=>{const q=queue(),i=q.findIndex(e=>e.key===selected);selected=q[(i+1)%q.length]?.key;render();};
+$('undo').onclick=async()=>{state.decisions.pop();state.revision++;await save();render();status('Last review undone. Groups rebuilt from the remaining decisions.');};
+$('edit-form').onsubmit=async e=>{e.preventDefault();try{const form=new FormData(e.target),before=state.decisions.length;state=edit(state,editing,Object.fromEntries(form.entries()));await save();$('edit-dialog').close();recompute();status(`Listing updated. ${before-state.decisions.length} affected reviews invalidated; unrelated reviews preserved.`);}catch(error){status(error.message,true);}};
+$('close-edit').onclick=()=>$('edit-dialog').close();$('filter').oninput=renderCatalog;
+$('export').onclick=()=>{const url=URL.createObjectURL(new Blob([exportCSV(state)],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='cataloggraph-reviewed-groups.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('Exported reviewed groups. Your source store has not been modified.');};
+$('clear').onclick=async()=>{if(busy)return status('Stop scoring before clearing the workspace.',true);if(!confirm('Clear imported listings and reviews from this device?'))return;state={records:[],decisions:[],scores:{},revision:state.revision+1,name:''};await save();recompute();status('Workspace cleared.');};
+$('clear-cache').onclick=async()=>{if(busy)return status('Stop scoring before clearing the model cache.',true);await call('clear-cache');status('Downloaded model cache cleared. The current tab can keep using its loaded model.');};
+try{const saved=await restore();if(saved){state=saved;state.decisions=validDecisions(state.records,state.decisions);const m=await (await fetch('./models/accurate-v2/manifest.json')).json();state.scores=Object.fromEntries(Object.entries(state.scores).filter(([k,v])=>v.model===m.sha256));recompute();$('saved').textContent='Restored from this device';status('Restored '+state.records.length+' listings and '+state.decisions.length+' reviews.');}}catch(e){status('Could not restore the workspace: '+e.message,true);}
+render();

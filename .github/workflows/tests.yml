@@ -21,3 +21,14 @@ jobs:
           python -m pip install -e . --no-deps
       - name: Exercise data, graph and serving invariants without model downloads
         run: python -m pytest -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Verify browser workflow, gate parity and tokenizer parity
+        working-directory: web
+        run: |
+          npm ci
+          npm test
+          npm run build

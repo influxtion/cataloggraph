@@ -1,0 +1,82 @@
+{
+  "data": "First 5000 WDC Block tableB reference listings in archive order",
+  "runtime": "v24.15.0",
+  "platform": "win32",
+  "includes": [
+    "sparse BM25 candidate generation",
+    "pair content cache keys"
+  ],
+  "excludes": [
+    "CSV parsing",
+    "DOM rendering",
+    "model scoring"
+  ],
+  "results": [
+    {
+      "listings": 1000,
+      "possible_pairs": 499500,
+      "runs": [
+        {
+          "milliseconds": 97.4631,
+          "candidates": 7556,
+          "heap_delta_bytes": 15193800
+        },
+        {
+          "milliseconds": 96.83430000000001,
+          "candidates": 7556,
+          "heap_delta_bytes": 29738984
+        },
+        {
+          "milliseconds": 85.86070000000001,
+          "candidates": 7556,
+          "heap_delta_bytes": 24852456
+        }
+      ],
+      "median_milliseconds": 96.83430000000001
+    },
+    {
+      "listings": 2500,
+      "possible_pairs": 3123750,
+      "runs": [
+        {
+          "milliseconds": 443.24139999999994,
+          "candidates": 19517,
+          "heap_delta_bytes": 49594168
+        },
+        {
+          "milliseconds": 427.04550000000006,
+          "candidates": 19517,
+          "heap_delta_bytes": 50891752
+        },
+        {
+          "milliseconds": 439.9502,
+          "candidates": 19517,
+          "heap_delta_bytes": 49786184
+        }
+      ],
+      "median_milliseconds": 439.9502
+    },
+    {
+      "listings": 5000,
+      "possible_pairs": 12497500,
+      "runs": [
+        {
+          "milliseconds": 1461.8012999999999,
+          "candidates": 40368,
+          "heap_delta_bytes": 78046208
+        },
+        {
+          "milliseconds": 1546.0431000000003,
+          "candidates": 40368,
+          "heap_delta_bytes": 78122400
+        },
+        {
+          "milliseconds": 1547.4625999999998,
+          "candidates": 40368,
+          "heap_delta_bytes": 77616272
+        }
+      ],
+      "median_milliseconds": 1546.0431000000003
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "validation": {
+    "n": 1569,
+    "positives": 250,
+    "tp": 179,
+    "fp": 53,
+    "fn": 71,
+    "tn": 1266,
+    "precision": 0.771551724137931,
+    "recall": 0.716,
+    "f1": 0.7427385892116183,
+    "average_precision": 0.8318384573362602,
+    "threshold": 0.9458882212638855
+  },
+  "test": {
+    "n": 4500,
+    "positives": 500,
+    "tp": 387,
+    "fp": 165,
+    "fn": 113,
+    "tn": 3835,
+    "precision": 0.7010869565217391,
+    "recall": 0.774,
+    "f1": 0.7357414448669201,
+    "average_precision": 0.7969495134627207,
+    "threshold": 0.9458882212638855
+  },
+  "fp32_probability_max_error_on_first64": 0.8076887633651495,
+  "bytes": 125901122,
+  "source": "models/unseen-roberta/cross",
+  "max_length": 160,
+  "batch_size": 1,
+  "quantization": "dynamic int8, per-channel; one pair per call makes score caching independent of batch companions"
+}

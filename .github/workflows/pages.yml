@@ -1,0 +1,46 @@
+name: Deploy live catalog workspace
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['web/**', '.github/workflows/pages.yml']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Build and test application
+        working-directory: web
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - name: Download versioned trained model
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download browser-v0.2 --repo "$GITHUB_REPOSITORY" --pattern browser-models-v0.2.zip --dir /tmp/cataloggraph-model
+          unzip -o /tmp/cataloggraph-model/browser-models-v0.2.zip -d web/dist
+          rm -f web/dist/audit-local.html web/dist/audit-local-data.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4

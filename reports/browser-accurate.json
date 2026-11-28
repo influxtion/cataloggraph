@@ -1,0 +1,32 @@
+{
+  "validation": {
+    "n": 1569,
+    "positives": 250,
+    "tp": 191,
+    "fp": 69,
+    "fn": 59,
+    "tn": 1250,
+    "precision": 0.7346153846153847,
+    "recall": 0.764,
+    "f1": 0.7490196078431374,
+    "average_precision": 0.8299266940312569,
+    "threshold": 0.8416796922683716
+  },
+  "test": {
+    "n": 4500,
+    "positives": 500,
+    "tp": 405,
+    "fp": 206,
+    "fn": 95,
+    "tn": 3794,
+    "precision": 0.662847790507365,
+    "recall": 0.81,
+    "f1": 0.729072907290729,
+    "average_precision": 0.8060361044035306,
+    "threshold": 0.8416796922683716
+  },
+  "fp32_probability_max_error_on_first64": 0.9393221493810415,
+  "bytes": 125482188,
+  "source": "models/unseen-roberta/cross",
+  "max_length": 160
+}
