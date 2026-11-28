@@ -31,7 +31,7 @@ for(const category of ['camera','notebook']){
    state=decide(state,e.a,e.b,byId.get(e.a).entity_id===byId.get(e.b).entity_id?'match':'different');
    if(protocol.budgets.includes(reviewed)){const g=groups(records,state.decisions),implied=g.reduce((s,x)=>s+x.length*(x.length-1)/2,0);curve.push({reviews:reviewed,correct_reviews:state.decisions.filter(d=>d.action==='match').length,implied_positive_pairs:implied,all_pair_recall:implied/total,neural_calls:calls,nontrivial_groups:g.filter(x=>x.length>1).length,largest_group:Math.max(...g.map(x=>x.length))});}
   }
-  result[variant]={curve,coverage_audit:groupMetrics(records,groups(records,state.decisions)),simulation_seconds:(performance.now()-started)/1000};console.log(category,variant,JSON.stringify(curve.at(-1)),flush=>flush);
+  result[variant]={curve,coverage_audit:groupMetrics(records,groups(records,state.decisions)),simulation_seconds:(performance.now()-started)/1000};console.log(category,variant,JSON.stringify(curve.at(-1)));
  }
  output.categories[category]=result;
 }
