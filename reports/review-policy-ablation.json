@@ -1,0 +1,523 @@
+{
+  "protocol": {
+    "status": "Exploratory follow-up on observed categories; all policies below fixed before this run.",
+    "candidates": "Original browser BM25 k12 pool, unchanged.",
+    "models": [
+      "cheap",
+      "cascade"
+    ],
+    "policies": [
+      "score",
+      "score_with_constraints",
+      "coverage_with_constraints"
+    ],
+    "coverage": "Rank by floor(min(score,.999999)*20), then component-size product, then score, BM25, stable edge key. Width .05 is fixed, not tuned.",
+    "constraints": "Confirmed different-product decisions block all questions between the corresponding confirmed components.",
+    "budgets": [
+      64,
+      128,
+      256,
+      512
+    ],
+    "reviewer": "Perfect oracle; confirmed merges only. No automatic model merges.",
+    "primary_outcome": "Fraction of all gold same-product pairs connected after 512 reviews; also report correct-review count."
+  },
+  "categories": {
+    "camera": {
+      "cheap__score": {
+        "curve": [
+          {
+            "reviews": 64,
+            "correct_reviews": 63,
+            "precision": 0.984375,
+            "implied_positive_pairs": 99,
+            "all_pair_recall": 0.0006299433051025408,
+            "nontrivial_groups": 40,
+            "largest_group": 6
+          },
+          {
+            "reviews": 128,
+            "correct_reviews": 125,
+            "precision": 0.9765625,
+            "implied_positive_pairs": 256,
+            "all_pair_recall": 0.0016289443041035397,
+            "nontrivial_groups": 61,
+            "largest_group": 9
+          },
+          {
+            "reviews": 256,
+            "correct_reviews": 252,
+            "precision": 0.984375,
+            "implied_positive_pairs": 795,
+            "all_pair_recall": 0.00505863563188404,
+            "nontrivial_groups": 96,
+            "largest_group": 17
+          },
+          {
+            "reviews": 512,
+            "correct_reviews": 504,
+            "precision": 0.984375,
+            "implied_positive_pairs": 2060,
+            "all_pair_recall": 0.01310791119708317,
+            "nontrivial_groups": 150,
+            "largest_group": 20
+          }
+        ],
+        "simulation_seconds": 0.020882400014670566
+      },
+      "cheap__score_with_constraints": {
+        "curve": [
+          {
+            "reviews": 64,
+            "correct_reviews": 63,
+            "precision": 0.984375,
+            "implied_positive_pairs": 99,
+            "all_pair_recall": 0.0006299433051025408,
+            "nontrivial_groups": 40,
+            "largest_group": 6
+          },
+          {
+            "reviews": 128,
+            "correct_reviews": 125,
+            "precision": 0.9765625,
+            "implied_positive_pairs": 256,
+            "all_pair_recall": 0.0016289443041035397,
+            "nontrivial_groups": 61,
+            "largest_group": 9
+          },
+          {
+            "reviews": 256,
+            "correct_reviews": 252,
+            "precision": 0.984375,
+            "implied_positive_pairs": 795,
+            "all_pair_recall": 0.00505863563188404,
+            "nontrivial_groups": 96,
+            "largest_group": 17
+          },
+          {
+            "reviews": 512,
+            "correct_reviews": 504,
+            "precision": 0.984375,
+            "implied_positive_pairs": 2060,
+            "all_pair_recall": 0.01310791119708317,
+            "nontrivial_groups": 150,
+            "largest_group": 20
+          }
+        ],
+        "simulation_seconds": 0.032213900005444884
+      },
+      "cheap__coverage_with_constraints": {
+        "curve": [
+          {
+            "reviews": 64,
+            "correct_reviews": 62,
+            "precision": 0.96875,
+            "implied_positive_pairs": 458,
+            "all_pair_recall": 0.002914283169060239,
+            "nontrivial_groups": 9,
+            "largest_group": 25
+          },
+          {
+            "reviews": 128,
+            "correct_reviews": 126,
+            "precision": 0.984375,
+            "implied_positive_pairs": 957,
+            "all_pair_recall": 0.006089451949324561,
+            "nontrivial_groups": 14,
+            "largest_group": 25
+          },
+          {
+            "reviews": 256,
+            "correct_reviews": 253,
+            "precision": 0.98828125,
+            "implied_positive_pairs": 1836,
+            "all_pair_recall": 0.011682584930992574,
+            "nontrivial_groups": 29,
+            "largest_group": 25
+          },
+          {
+            "reviews": 512,
+            "correct_reviews": 506,
+            "precision": 0.98828125,
+            "implied_positive_pairs": 3013,
+            "all_pair_recall": 0.019171910891656114,
+            "nontrivial_groups": 88,
+            "largest_group": 25
+          }
+        ],
+        "simulation_seconds": 0.6506943000131287
+      },
+      "cascade__score": {
+        "curve": [
+          {
+            "reviews": 64,
+            "correct_reviews": 63,
+            "precision": 0.984375,
+            "implied_positive_pairs": 180,
+            "all_pair_recall": 0.0011453514638228013,
+            "nontrivial_groups": 23,
+            "largest_group": 12
+          },
+          {
+            "reviews": 128,
+            "correct_reviews": 127,
+            "precision": 0.9921875,
+            "implied_positive_pairs": 343,
+            "all_pair_recall": 0.0021825308449512273,
+            "nontrivial_groups": 54,
+            "largest_group": 13
+          },
+          {
+            "reviews": 256,
+            "correct_reviews": 253,
+            "precision": 0.98828125,
+            "implied_positive_pairs": 897,
+            "all_pair_recall": 0.005707668128050293,
+            "nontrivial_groups": 89,
+            "largest_group": 18
+          },
+          {
+            "reviews": 512,
+            "correct_reviews": 508,
+            "precision": 0.9921875,
+            "implied_positive_pairs": 4564,
+            "all_pair_recall": 0.02904102267159592,
+            "nontrivial_groups": 124,
+            "largest_group": 56
+          }
+        ],
+        "simulation_seconds": 0.08166550000896677
+      },
+      "cascade__score_with_constraints": {
+        "curve": [
+          {
+            "reviews": 64,
+            "correct_reviews": 63,
+            "precision": 0.984375,
+            "implied_positive_pairs": 180,
+            "all_pair_recall": 0.0011453514638228013,
+            "nontrivial_groups": 23,
+            "largest_group": 12
+          },
+          {
+            "reviews": 128,
+            "correct_reviews": 127,
+            "precision": 0.9921875,
+            "implied_positive_pairs": 343,
+            "all_pair_recall": 0.0021825308449512273,
+            "nontrivial_groups": 54,
+            "largest_group": 13
+          },
+          {
+            "reviews": 256,
+            "correct_reviews": 253,
+            "precision": 0.98828125,
+            "implied_positive_pairs": 897,
+            "all_pair_recall": 0.005707668128050293,
+            "nontrivial_groups": 89,
+            "largest_group": 18
+          },
+          {
+            "reviews": 512,
+            "correct_reviews": 508,
+            "precision": 0.9921875,
+            "implied_positive_pairs": 4564,
+            "all_pair_recall": 0.02904102267159592,
+            "nontrivial_groups": 124,
+            "largest_group": 56
+          }
+        ],
+        "simulation_seconds": 0.08312150000710972
+      },
+      "cascade__coverage_with_constraints": {
+        "curve": [
+          {
+            "reviews": 64,
+            "correct_reviews": 64,
+            "precision": 1.0,
+            "implied_positive_pairs": 705,
+            "all_pair_recall": 0.004485959899972639,
+            "nontrivial_groups": 4,
+            "largest_group": 31
+          },
+          {
+            "reviews": 128,
+            "correct_reviews": 124,
+            "precision": 0.96875,
+            "implied_positive_pairs": 2706,
+            "all_pair_recall": 0.01721845033946945,
+            "nontrivial_groups": 5,
+            "largest_group": 64
+          },
+          {
+            "reviews": 256,
+            "correct_reviews": 251,
+            "precision": 0.98046875,
+            "implied_positive_pairs": 10126,
+            "all_pair_recall": 0.06443238290372048,
+            "nontrivial_groups": 6,
+            "largest_group": 122
+          },
+          {
+            "reviews": 512,
+            "correct_reviews": 503,
+            "precision": 0.982421875,
+            "implied_positive_pairs": 23742,
+            "all_pair_recall": 0.1510718580782275,
+            "nontrivial_groups": 10,
+            "largest_group": 135
+          }
+        ],
+        "simulation_seconds": 18.073494299984304
+      }
+    },
+    "notebook": {
+      "cheap__score": {
+        "curve": [
+          {
+            "reviews": 64,
+            "correct_reviews": 55,
+            "precision": 0.859375,
+            "implied_positive_pairs": 137,
+            "all_pair_recall": 0.014847729489541562,
+            "nontrivial_groups": 24,
+            "largest_group": 9
+          },
+          {
+            "reviews": 128,
+            "correct_reviews": 110,
+            "precision": 0.859375,
+            "implied_positive_pairs": 284,
+            "all_pair_recall": 0.030779234854232146,
+            "nontrivial_groups": 47,
+            "largest_group": 11
+          },
+          {
+            "reviews": 256,
+            "correct_reviews": 217,
+            "precision": 0.84765625,
+            "implied_positive_pairs": 973,
+            "all_pair_recall": 0.10545139265199957,
+            "nontrivial_groups": 91,
+            "largest_group": 34
+          },
+          {
+            "reviews": 512,
+            "correct_reviews": 391,
+            "precision": 0.763671875,
+            "implied_positive_pairs": 1613,
+            "all_pair_recall": 0.1748130486615368,
+            "nontrivial_groups": 150,
+            "largest_group": 36
+          }
+        ],
+        "simulation_seconds": 0.05374820000724867
+      },
+      "cheap__score_with_constraints": {
+        "curve": [
+          {
+            "reviews": 64,
+            "correct_reviews": 55,
+            "precision": 0.859375,
+            "implied_positive_pairs": 137,
+            "all_pair_recall": 0.014847729489541562,
+            "nontrivial_groups": 24,
+            "largest_group": 9
+          },
+          {
+            "reviews": 128,
+            "correct_reviews": 110,
+            "precision": 0.859375,
+            "implied_positive_pairs": 284,
+            "all_pair_recall": 0.030779234854232146,
+            "nontrivial_groups": 47,
+            "largest_group": 11
+          },
+          {
+            "reviews": 256,
+            "correct_reviews": 220,
+            "precision": 0.859375,
+            "implied_positive_pairs": 978,
+            "all_pair_recall": 0.10599328058957408,
+            "nontrivial_groups": 92,
+            "largest_group": 34
+          },
+          {
+            "reviews": 512,
+            "correct_reviews": 415,
+            "precision": 0.810546875,
+            "implied_positive_pairs": 1727,
+            "all_pair_recall": 0.1871680936382356,
+            "nontrivial_groups": 149,
+            "largest_group": 36
+          }
+        ],
+        "simulation_seconds": 0.07383449998451397
+      },
+      "cheap__coverage_with_constraints": {
+        "curve": [
+          {
+            "reviews": 64,
+            "correct_reviews": 54,
+            "precision": 0.84375,
+            "implied_positive_pairs": 158,
+            "all_pair_recall": 0.017123658827354504,
+            "nontrivial_groups": 18,
+            "largest_group": 10
+          },
+          {
+            "reviews": 128,
+            "correct_reviews": 114,
+            "precision": 0.890625,
+            "implied_positive_pairs": 442,
+            "all_pair_recall": 0.04790289368158665,
+            "nontrivial_groups": 32,
+            "largest_group": 19
+          },
+          {
+            "reviews": 256,
+            "correct_reviews": 217,
+            "precision": 0.84765625,
+            "implied_positive_pairs": 1073,
+            "all_pair_recall": 0.11628915140348976,
+            "nontrivial_groups": 77,
+            "largest_group": 36
+          },
+          {
+            "reviews": 512,
+            "correct_reviews": 404,
+            "precision": 0.7890625,
+            "implied_positive_pairs": 2024,
+            "all_pair_recall": 0.21935623713016147,
+            "nontrivial_groups": 119,
+            "largest_group": 38
+          }
+        ],
+        "simulation_seconds": 0.2099160999932792
+      },
+      "cascade__score": {
+        "curve": [
+          {
+            "reviews": 64,
+            "correct_reviews": 52,
+            "precision": 0.8125,
+            "implied_positive_pairs": 121,
+            "all_pair_recall": 0.013113688089303133,
+            "nontrivial_groups": 28,
+            "largest_group": 10
+          },
+          {
+            "reviews": 128,
+            "correct_reviews": 114,
+            "precision": 0.890625,
+            "implied_positive_pairs": 268,
+            "all_pair_recall": 0.029045193453993715,
+            "nontrivial_groups": 54,
+            "largest_group": 10
+          },
+          {
+            "reviews": 256,
+            "correct_reviews": 223,
+            "precision": 0.87109375,
+            "implied_positive_pairs": 593,
+            "all_pair_recall": 0.06426790939633684,
+            "nontrivial_groups": 98,
+            "largest_group": 12
+          },
+          {
+            "reviews": 512,
+            "correct_reviews": 402,
+            "precision": 0.78515625,
+            "implied_positive_pairs": 1034,
+            "all_pair_recall": 0.11206242549040858,
+            "nontrivial_groups": 177,
+            "largest_group": 13
+          }
+        ],
+        "simulation_seconds": 0.07660670002223924
+      },
+      "cascade__score_with_constraints": {
+        "curve": [
+          {
+            "reviews": 64,
+            "correct_reviews": 52,
+            "precision": 0.8125,
+            "implied_positive_pairs": 121,
+            "all_pair_recall": 0.013113688089303133,
+            "nontrivial_groups": 28,
+            "largest_group": 10
+          },
+          {
+            "reviews": 128,
+            "correct_reviews": 114,
+            "precision": 0.890625,
+            "implied_positive_pairs": 268,
+            "all_pair_recall": 0.029045193453993715,
+            "nontrivial_groups": 54,
+            "largest_group": 10
+          },
+          {
+            "reviews": 256,
+            "correct_reviews": 228,
+            "precision": 0.890625,
+            "implied_positive_pairs": 598,
+            "all_pair_recall": 0.06480979733391135,
+            "nontrivial_groups": 103,
+            "largest_group": 12
+          },
+          {
+            "reviews": 512,
+            "correct_reviews": 446,
+            "precision": 0.87109375,
+            "implied_positive_pairs": 1228,
+            "all_pair_recall": 0.13308767746829955,
+            "nontrivial_groups": 191,
+            "largest_group": 15
+          }
+        ],
+        "simulation_seconds": 0.125088600005256
+      },
+      "cascade__coverage_with_constraints": {
+        "curve": [
+          {
+            "reviews": 64,
+            "correct_reviews": 40,
+            "precision": 0.625,
+            "implied_positive_pairs": 273,
+            "all_pair_recall": 0.029587081391568223,
+            "nontrivial_groups": 4,
+            "largest_group": 19
+          },
+          {
+            "reviews": 128,
+            "correct_reviews": 68,
+            "precision": 0.53125,
+            "implied_positive_pairs": 835,
+            "all_pair_recall": 0.0904952855749431,
+            "nontrivial_groups": 7,
+            "largest_group": 38
+          },
+          {
+            "reviews": 256,
+            "correct_reviews": 166,
+            "precision": 0.6484375,
+            "implied_positive_pairs": 3195,
+            "all_pair_recall": 0.3462663921101116,
+            "nontrivial_groups": 14,
+            "largest_group": 67
+          },
+          {
+            "reviews": 512,
+            "correct_reviews": 312,
+            "precision": 0.609375,
+            "implied_positive_pairs": 5668,
+            "all_pair_recall": 0.6142841660344641,
+            "nontrivial_groups": 32,
+            "largest_group": 87
+          }
+        ],
+        "simulation_seconds": 2.203448699990986
+      }
+    }
+  }
+}
