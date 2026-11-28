@@ -11,12 +11,14 @@ from cataloggraph.portable import features
 from cataloggraph.unseen import read
 from cataloggraph.data import write_json,sha256
 
-parser=argparse.ArgumentParser();parser.add_argument('--wait-for-controlled',action='store_true');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--wait-for-controlled',action='store_true');parser.add_argument('--verify-only',action='store_true');args=parser.parse_args()
 if args.wait_for_controlled:
     print('Waiting for all controlled GPU experiments to finish.',flush=True)
     while not Path('reports/controlled-neural.json').exists():time.sleep(20)
 torch.set_num_threads(2)
-items,y=read('test');indices=np.random.default_rng(2026).choice(len(items),512,replace=False);pairs=[items[i] for i in indices]
+items,y=read('test');indices=np.random.default_rng(2026).choice(len(items),512,replace=False)
+if args.verify_only:indices=indices[:8]
+pairs=[items[i] for i in indices]
 model=CrossScorer.load('models/unseen-roberta/cross',device='cpu')
 gate=joblib.load('experiments/portable-gate.joblib')
 config=json.loads(Path('reports/browser-cascade.json').read_text());threshold=config['validation']['selected']['gate']
@@ -45,6 +47,7 @@ for name,fn in methods.items():
     p=fn();error=float(abs(p-expected[name]).max())
     if error>1e-3:raise ValueError(f'{name} does not reproduce evaluated scores: {error}')
     print('Warm-up verified: '+name,flush=True)
+if args.verify_only:raise SystemExit(0)
 runs=[]
 for repeat in range(3):
     order=list(methods);order=order if repeat%2==0 else order[::-1];run={'order':order}

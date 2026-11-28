@@ -3,7 +3,7 @@
 Only this experiment's completed model files are removed, after the remote
 asset's SHA-256 and size match. Evaluation restores one model at a time.
 """
-import hashlib,json,os,subprocess,time
+import hashlib,json,os,shutil,subprocess,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 REPO='influxtion/cataloggraph';TAG='controlled-checkpoints-v1'
@@ -28,7 +28,10 @@ while True:
         if asset.get('digest')!='sha256:'+expected or asset['size']!=source.stat().st_size:
             raise RuntimeError('Remote checkpoint integrity not established; retaining local model')
         (folder/'remote.json').write_text(json.dumps({'url':asset['browser_download_url'],'sha256':expected,'bytes':asset['size']},indent=2)+'\n')
-        alias.unlink();source.unlink()
+        alias.unlink()
+        # Keep a working copy when space allows, avoiding another download for
+        # the imminent paired evaluation. The evaluator releases it afterward.
+        if shutil.disk_usage(ROOT).free < 6*1024**3:source.unlink()
         print('Verified and archived '+folder.name,flush=True)
         published={p.name:json.loads((p/'remote.json').read_text()) for p in trials if (p/'remote.json').exists()}
         (ROOT/'reports'/'controlled-artifacts.json').write_text(json.dumps(published,indent=2)+'\n')
