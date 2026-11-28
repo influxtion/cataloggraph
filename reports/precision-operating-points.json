@@ -1,0 +1,126 @@
+{
+  "selection": "Maximum validation recall at each fixed precision target, minimum validation recall 5%; all targets reported",
+  "runtime": "Native ONNX int8, single-pair execution",
+  "points": [
+    {
+      "target_precision": 0.85,
+      "threshold": 0.9946603178977966,
+      "validation": {
+        "n": 1569,
+        "positives": 250,
+        "tp": 148,
+        "fp": 26,
+        "fn": 102,
+        "tn": 1293,
+        "precision": 0.8505747126436781,
+        "recall": 0.592,
+        "f1": 0.6981132075471698,
+        "average_precision": 0.8318384573362602,
+        "threshold": 0.9946603178977966
+      },
+      "test": {
+        "n": 4500,
+        "positives": 500,
+        "tp": 291,
+        "fp": 77,
+        "fn": 209,
+        "tn": 3923,
+        "precision": 0.7907608695652174,
+        "recall": 0.582,
+        "f1": 0.6705069124423964,
+        "average_precision": 0.7969495134627207,
+        "threshold": 0.9946603178977966
+      }
+    },
+    {
+      "target_precision": 0.9,
+      "threshold": 0.9984773993492126,
+      "validation": {
+        "n": 1569,
+        "positives": 250,
+        "tp": 120,
+        "fp": 13,
+        "fn": 130,
+        "tn": 1306,
+        "precision": 0.9022556390977443,
+        "recall": 0.48,
+        "f1": 0.6266318537859007,
+        "average_precision": 0.8318384573362602,
+        "threshold": 0.9984773993492126
+      },
+      "test": {
+        "n": 4500,
+        "positives": 500,
+        "tp": 233,
+        "fp": 40,
+        "fn": 267,
+        "tn": 3960,
+        "precision": 0.8534798534798534,
+        "recall": 0.466,
+        "f1": 0.6028460543337646,
+        "average_precision": 0.7969495134627207,
+        "threshold": 0.9984773993492126
+      }
+    },
+    {
+      "target_precision": 0.95,
+      "threshold": 0.9990806579589844,
+      "validation": {
+        "n": 1569,
+        "positives": 250,
+        "tp": 104,
+        "fp": 5,
+        "fn": 146,
+        "tn": 1314,
+        "precision": 0.9541284403669725,
+        "recall": 0.416,
+        "f1": 0.5793871866295265,
+        "average_precision": 0.8318384573362602,
+        "threshold": 0.9990806579589844
+      },
+      "test": {
+        "n": 4500,
+        "positives": 500,
+        "tp": 191,
+        "fp": 18,
+        "fn": 309,
+        "tn": 3982,
+        "precision": 0.9138755980861244,
+        "recall": 0.382,
+        "f1": 0.538787023977433,
+        "average_precision": 0.7969495134627207,
+        "threshold": 0.9990806579589844
+      }
+    },
+    {
+      "target_precision": 0.98,
+      "threshold": 0.9992536902427673,
+      "validation": {
+        "n": 1569,
+        "positives": 250,
+        "tp": 84,
+        "fp": 1,
+        "fn": 166,
+        "tn": 1318,
+        "precision": 0.9882352941176471,
+        "recall": 0.336,
+        "f1": 0.5014925373134329,
+        "average_precision": 0.8318384573362602,
+        "threshold": 0.9992536902427673
+      },
+      "test": {
+        "n": 4500,
+        "positives": 500,
+        "tp": 158,
+        "fp": 12,
+        "fn": 342,
+        "tn": 3988,
+        "precision": 0.9294117647058824,
+        "recall": 0.316,
+        "f1": 0.4716417910447761,
+        "average_precision": 0.7969495134627207,
+        "threshold": 0.9992536902427673
+      }
+    }
+  ]
+}

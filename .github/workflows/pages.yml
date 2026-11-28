@@ -6,6 +6,7 @@ on:
     paths: ['web/**', '.github/workflows/pages.yml']
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -41,6 +42,17 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist
+      - name: Wait for artifact metadata to become visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 15); do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name == "github-pages")] | length')
+            if [ "$count" -gt 0 ]; then exit 0; fi
+            sleep 2
+          done
+          echo "Pages artifact metadata is still unavailable"
+          exit 1
       - name: Publish
         id: deployment
         uses: actions/deploy-pages@v4
