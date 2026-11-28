@@ -1,5 +1,5 @@
 {
-  "passed": 27,
+  "passed": 29,
   "raw_scores_checked": true,
   "checks": [
     "browser-wasm-v2/full",
@@ -18,6 +18,7 @@
     "camera/progressive-score replay totals",
     "camera/progressive-coverage replay totals",
     "camera/targeted replay totals",
+    "camera/balanced replay totals",
     "notebook/cheap-score replay totals",
     "notebook/cheap-coverage replay totals",
     "notebook/full-score replay totals",
@@ -25,6 +26,7 @@
     "notebook/progressive-score replay totals",
     "notebook/progressive-coverage replay totals",
     "notebook/targeted replay totals",
+    "notebook/balanced replay totals",
     "browser full raw-score recomputation",
     "browser gated raw-score recomputation",
     "portable classifier raw-score recomputation",
@@ -37,6 +39,7 @@
     "reports/progressive-review.json": "9452d94a51f59e34e9e3e4604a1290563dfc5c1fcd60d101d8f64203712935b5",
     "reports/impact-refinement.json": "93eb13715baa89998e0b74096c38d91f065928a5265fa51e58bfa7216374f8a1",
     "reports/quick-ranking-optimization.json": "d319595611226b12f30af9d51ae62c811d481ff1a0a78e14cb32a80a8b31fdd0",
+    "reports/balanced-review.json": "2e5e4ba2ba126ade03f8c3c04a2419299f6f24da551dae29a7d5bd73d600f28f",
     "experiments/browser-wasm-v2/test.json": "59c8b988aca6e4c010ea39f3011d5c28d1d523ddeae64c980926d7c91412e656"
   }
 }

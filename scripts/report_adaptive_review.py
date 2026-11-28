@@ -44,6 +44,15 @@ lines+=['','The targeted policy trades review breadth for larger connected group
 'Download the numerical evidence release and source datasets, prepare the frozen transfer scores, then run from `web/`:','',
 '```sh','node bench/progressive-review.mjs','node bench/impact-refinement.mjs','cd ..','python scripts/report_adaptive_review.py','```','',
 'See [all progressive policies](progressive-review.json), [targeted refinement](impact-refinement.json), [concentration audit](review-concentration.json), and the earlier [full-score policy comparison](review-policy-ablation.json). The earlier monitor experiment and its unfavorable comparison with model-code matching remain in [the graph study](graph-study.md).','']
+if Path('reports/balanced-review.json').exists():
+    balanced=read('balanced-review')
+    lines+=['## Fixed exploration follow-up','',
+    'After the concentration audit, one additional policy reserved five of each 25 neural queries and every fifth review for pairs between singleton components. The formula and promotion rule were committed in `5142dd1` before execution. Promotion required, on both catalogs: macro entity recall at least the progressive-coverage baseline, at least 90% of targeted pair coverage, and at least 95% of targeted correct reviews. No parameter sweep was run.','',
+    '| Catalog | Correct reviews | Relationships | Neural calls | Groups | Macro entity recall |','|---|---:|---:|---:|---:|---:|']
+    for category,result in balanced['categories'].items():
+        p=result['curve'][-1];a=result['coverage_audit'];lines.append(f"| {category.title()} | {p['correct_reviews']} | {p['implied_positive_pairs']:,} | {p['neural_calls']} | {p['nontrivial_groups']} | {a['macro_entity_pair_recall']:.2%} |")
+    lines+=['',('The fixed promotion rule passed.' if balanced['promote'] else 'The fixed promotion rule failed: camera relationship retention was below 90%, and notebook macro recall remained below the progressive-coverage baseline. The application retains the targeted policy. The exploration variant improved breadth and individual review yield, but did not meet the declared combined objective.'),
+    'All outputs and promotion checks are retained in [the balanced-policy report](balanced-review.json). Reproduce with `node bench/balanced-review.mjs` from `web/`.','']
 Path('reports/review-concentration.json').write_text(json.dumps(audit,indent=2)+'\n')
 Path('reports/adaptive-review-study.md').write_text('\n'.join(lines),encoding='utf-8')
 fig.suptitle('Adaptive queries recover more relationships — with a breadth tradeoff',x=.06,ha='left',fontweight='bold',fontsize=14)

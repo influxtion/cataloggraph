@@ -52,3 +52,15 @@ python scripts/report_adaptive_review.py
 ```
 
 See [all progressive policies](progressive-review.json), [targeted refinement](impact-refinement.json), [concentration audit](review-concentration.json), and the earlier [full-score policy comparison](review-policy-ablation.json). The earlier monitor experiment and its unfavorable comparison with model-code matching remain in [the graph study](graph-study.md).
+
+## Fixed exploration follow-up
+
+After the concentration audit, one additional policy reserved five of each 25 neural queries and every fifth review for pairs between singleton components. The formula and promotion rule were committed in `5142dd1` before execution. Promotion required, on both catalogs: macro entity recall at least the progressive-coverage baseline, at least 90% of targeted pair coverage, and at least 95% of targeted correct reviews. No parameter sweep was run.
+
+| Catalog | Correct reviews | Relationships | Neural calls | Groups | Macro entity recall |
+|---|---:|---:|---:|---:|---:|
+| Camera | 496 | 11,486 | 503 | 127 | 3.82% |
+| Notebook | 415 | 5,149 | 470 | 128 | 20.86% |
+
+The fixed promotion rule failed: camera relationship retention was below 90%, and notebook macro recall remained below the progressive-coverage baseline. The application retains the targeted policy. The exploration variant improved breadth and individual review yield, but did not meet the declared combined objective.
+All outputs and promotion checks are retained in [the balanced-policy report](balanced-review.json). Reproduce with `node bench/balanced-review.mjs` from `web/`.
