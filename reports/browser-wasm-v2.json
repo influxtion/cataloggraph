@@ -1,0 +1,40 @@
+{
+  "runtime": "ONNX Runtime Web 1.31.1 WASM, one thread",
+  "model_sha256": "7d8b261950da45271acbd4708850ca856d3740f96754cb31b25b1b322a18aace",
+  "policy": "Released v0.2 policy, native-validation selected; unchanged for browser test.",
+  "threshold": 0.9458882212638855,
+  "gate_threshold": 0.12490004106331867,
+  "full": {
+    "n": 4500,
+    "positives": 500,
+    "tp": 386,
+    "fp": 167,
+    "fn": 114,
+    "tn": 3833,
+    "precision": 0.6980108499095841,
+    "recall": 0.772,
+    "f1": 0.7331433998100665,
+    "average_precision": 0.7989098953435382,
+    "threshold": 0.9458882212638855
+  },
+  "gated": {
+    "n": 4500,
+    "positives": 500,
+    "tp": 375,
+    "fp": 152,
+    "fn": 125,
+    "tn": 3848,
+    "precision": 0.7115749525616698,
+    "recall": 0.75,
+    "f1": 0.7302823758519962,
+    "average_precision": 0.782131479320482,
+    "threshold": 0.9458882212638855
+  },
+  "neural_calls": 1810,
+  "calls_saved_fraction": 0.5977777777777777,
+  "inputs_sha256": "bcb4c46a879e042d625eb0d2f5477ee473788a09cc2d33c0b2785d3b64887d9e",
+  "predictions_sha256": "59c8b988aca6e4c010ea39f3011d5c28d1d523ddeae64c980926d7c91412e656",
+  "native_wasm_max_probability_difference": 0.8721975958823482,
+  "median_pair_milliseconds": 626.1499999910593,
+  "timing_note": "Concurrent research workloads; tokenization and WASM inference only. Do not compare this wall time to the native CPU benchmark."
+}

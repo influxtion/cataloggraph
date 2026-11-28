@@ -1,0 +1,51 @@
+{
+  "sample_pairs": 512,
+  "test_pairs": 4500,
+  "sampling": "512 distinct test pairs selected with numpy RNG seed 2026",
+  "sample_positive": 54,
+  "threads": 2,
+  "repetitions": 3,
+  "runs": [
+    {
+      "fp32_seconds": 98.7829211000062,
+      "fp32_max_probability_error": 3.30805778503418e-05,
+      "cascade_seconds": 11.618863399984548,
+      "cascade_max_probability_error": 0.0
+    },
+    {
+      "cascade_seconds": 11.204945700010285,
+      "cascade_max_probability_error": 0.0,
+      "fp32_seconds": 93.61904560000403,
+      "fp32_max_probability_error": 3.30805778503418e-05
+    },
+    {
+      "fp32_seconds": 96.30826789999264,
+      "fp32_max_probability_error": 3.30805778503418e-05,
+      "cascade_seconds": 11.767547399998875,
+      "cascade_max_probability_error": 0.0
+    }
+  ],
+  "median_fp32_seconds": 96.30826789999264,
+  "median_cascade_seconds": 11.618863399984548,
+  "speedup": 8.288957756411934,
+  "fp32_pairs_per_second": 5.316262156554049,
+  "cascade_pairs_per_second": 44.066272437687914,
+  "includes": [
+    "fresh feature construction",
+    "cheap gate",
+    "tokenization",
+    "neural scoring"
+  ],
+  "excludes": [
+    "model loading",
+    "catalog retrieval",
+    "browser download",
+    "HTTP"
+  ],
+  "baseline_batch_size": 16,
+  "cascade_neural_batch_size": 1,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "torch": "2.6.0+cu124",
+  "onnxruntime": "1.32.0",
+  "neural_model_sha256": "7d8b261950da45271acbd4708850ca856d3740f96754cb31b25b1b322a18aace"
+}

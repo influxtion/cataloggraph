@@ -1,0 +1,65 @@
+{
+  "runtime": "v24.15.0",
+  "selection": "Same rows and candidate pairs as original scale benchmark",
+  "includes": [
+    "record preparation on every pass",
+    "pair features",
+    "220-tree scoring"
+  ],
+  "excludes": [
+    "retrieval",
+    "rendering",
+    "neural inference"
+  ],
+  "comparison": "Three alternating repetitions; exact score equality required",
+  "results": [
+    {
+      "listings": 1000,
+      "pairs": 7556,
+      "runs": [
+        {
+          "baseline_milliseconds": 696.3014000000001,
+          "cached_milliseconds": 158.2491,
+          "max_score_error": 0
+        },
+        {
+          "cached_milliseconds": 155.83859999999993,
+          "baseline_milliseconds": 711.5292999999999,
+          "max_score_error": 0
+        },
+        {
+          "baseline_milliseconds": 713.6388999999999,
+          "cached_milliseconds": 153.59439999999995,
+          "max_score_error": 0
+        }
+      ],
+      "baseline_median_milliseconds": 711.5292999999999,
+      "cached_median_milliseconds": 155.83859999999993,
+      "speedup": 4.565809112761539
+    },
+    {
+      "listings": 5000,
+      "pairs": 40368,
+      "runs": [
+        {
+          "baseline_milliseconds": 4086.0893000000005,
+          "cached_milliseconds": 878.938799999999,
+          "max_score_error": 0
+        },
+        {
+          "cached_milliseconds": 866.2497000000003,
+          "baseline_milliseconds": 3942.0687,
+          "max_score_error": 0
+        },
+        {
+          "baseline_milliseconds": 3821.9044999999987,
+          "cached_milliseconds": 855.4808000000012,
+          "max_score_error": 0
+        }
+      ],
+      "baseline_median_milliseconds": 3942.0687,
+      "cached_median_milliseconds": 866.2497000000003,
+      "speedup": 4.5507302340191265
+    }
+  ]
+}

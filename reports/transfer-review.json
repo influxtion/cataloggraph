@@ -1,0 +1,350 @@
+{
+  "protocol": {
+    "categories": [
+      "camera",
+      "notebook"
+    ],
+    "rankers": [
+      "bm25",
+      "model_code",
+      "cheap",
+      "cascade"
+    ],
+    "budgets": [
+      64,
+      128,
+      256,
+      512
+    ],
+    "k": 12,
+    "model_sha256": "7d8b261950da45271acbd4708850ca856d3740f96754cb31b25b1b322a18aace",
+    "gate_threshold": 0.12490004106331867,
+    "selection": "All WDC-frozen settings; no target-label tuning",
+    "candidate_source": "Unmodified browser candidates() implementation",
+    "simulation": "Perfect reviewer labels; skip pairs already joined by confirmed matches. Rank by method score then BM25 then edge key."
+  },
+  "categories": {
+    "camera": {
+      "records": 3865,
+      "entities": 103,
+      "candidate_pairs": 32133,
+      "positive_candidate_pairs": 19565,
+      "all_positive_pairs": 157157,
+      "direct_candidate_recall": 0.12449334105385061,
+      "candidate_milliseconds": 4564.9971000000005,
+      "native_scoring_seconds_this_run": 1970.1804669000267,
+      "neural_calls_total": 19866,
+      "rankers": {
+        "bm25": {
+          "candidate_average_precision": 0.5305759165872499,
+          "review_curve": [
+            {
+              "reviews": 64,
+              "useful_merges": 18,
+              "positive_review_fraction": 0.28125,
+              "implied_correct_pairs": 23,
+              "all_pair_recall": 0.0001463504648218024,
+              "redundant_questions_skipped": 3
+            },
+            {
+              "reviews": 128,
+              "useful_merges": 18,
+              "positive_review_fraction": 0.140625,
+              "implied_correct_pairs": 23,
+              "all_pair_recall": 0.0001463504648218024,
+              "redundant_questions_skipped": 5
+            },
+            {
+              "reviews": 256,
+              "useful_merges": 21,
+              "positive_review_fraction": 0.08203125,
+              "implied_correct_pairs": 27,
+              "all_pair_recall": 0.00017180271957342022,
+              "redundant_questions_skipped": 6
+            },
+            {
+              "reviews": 512,
+              "useful_merges": 87,
+              "positive_review_fraction": 0.169921875,
+              "implied_correct_pairs": 115,
+              "all_pair_recall": 0.000731752324109012,
+              "redundant_questions_skipped": 25
+            }
+          ]
+        },
+        "model_code": {
+          "candidate_average_precision": 0.807871729057097,
+          "review_curve": [
+            {
+              "reviews": 64,
+              "useful_merges": 62,
+              "positive_review_fraction": 0.96875,
+              "implied_correct_pairs": 86,
+              "all_pair_recall": 0.0005472234771597829,
+              "redundant_questions_skipped": 21
+            },
+            {
+              "reviews": 128,
+              "useful_merges": 125,
+              "positive_review_fraction": 0.9765625,
+              "implied_correct_pairs": 234,
+              "all_pair_recall": 0.0014889569029696418,
+              "redundant_questions_skipped": 73
+            },
+            {
+              "reviews": 256,
+              "useful_merges": 245,
+              "positive_review_fraction": 0.95703125,
+              "implied_correct_pairs": 489,
+              "all_pair_recall": 0.0031115381433852772,
+              "redundant_questions_skipped": 197
+            },
+            {
+              "reviews": 512,
+              "useful_merges": 489,
+              "positive_review_fraction": 0.955078125,
+              "implied_correct_pairs": 1498,
+              "all_pair_recall": 0.009531869404480869,
+              "redundant_questions_skipped": 656
+            }
+          ]
+        },
+        "cheap": {
+          "candidate_average_precision": 0.9551235171068067,
+          "review_curve": [
+            {
+              "reviews": 64,
+              "useful_merges": 63,
+              "positive_review_fraction": 0.984375,
+              "implied_correct_pairs": 99,
+              "all_pair_recall": 0.0006299433051025408,
+              "redundant_questions_skipped": 0
+            },
+            {
+              "reviews": 128,
+              "useful_merges": 125,
+              "positive_review_fraction": 0.9765625,
+              "implied_correct_pairs": 256,
+              "all_pair_recall": 0.0016289443041035397,
+              "redundant_questions_skipped": 0
+            },
+            {
+              "reviews": 256,
+              "useful_merges": 252,
+              "positive_review_fraction": 0.984375,
+              "implied_correct_pairs": 795,
+              "all_pair_recall": 0.00505863563188404,
+              "redundant_questions_skipped": 10
+            },
+            {
+              "reviews": 512,
+              "useful_merges": 504,
+              "positive_review_fraction": 0.984375,
+              "implied_correct_pairs": 2060,
+              "all_pair_recall": 0.01310791119708317,
+              "redundant_questions_skipped": 43
+            }
+          ]
+        },
+        "cascade": {
+          "candidate_average_precision": 0.9562358557377458,
+          "review_curve": [
+            {
+              "reviews": 64,
+              "useful_merges": 63,
+              "positive_review_fraction": 0.984375,
+              "implied_correct_pairs": 180,
+              "all_pair_recall": 0.0011453514638228013,
+              "redundant_questions_skipped": 10
+            },
+            {
+              "reviews": 128,
+              "useful_merges": 127,
+              "positive_review_fraction": 0.9921875,
+              "implied_correct_pairs": 343,
+              "all_pair_recall": 0.0021825308449512273,
+              "redundant_questions_skipped": 27
+            },
+            {
+              "reviews": 256,
+              "useful_merges": 253,
+              "positive_review_fraction": 0.98828125,
+              "implied_correct_pairs": 897,
+              "all_pair_recall": 0.005707668128050293,
+              "redundant_questions_skipped": 73
+            },
+            {
+              "reviews": 512,
+              "useful_merges": 508,
+              "positive_review_fraction": 0.9921875,
+              "implied_correct_pairs": 4564,
+              "all_pair_recall": 0.02904102267159592,
+              "redundant_questions_skipped": 324
+            }
+          ]
+        }
+      }
+    },
+    "notebook": {
+      "records": 1143,
+      "entities": 208,
+      "candidate_pairs": 9254,
+      "positive_candidate_pairs": 3230,
+      "all_positive_pairs": 9227,
+      "direct_candidate_recall": 0.3500596076731332,
+      "candidate_milliseconds": 548.5593999999992,
+      "native_scoring_seconds_this_run": 618.2931340000068,
+      "neural_calls_total": 5385,
+      "rankers": {
+        "bm25": {
+          "candidate_average_precision": 0.4121973432580602,
+          "review_curve": [
+            {
+              "reviews": 64,
+              "useful_merges": 51,
+              "positive_review_fraction": 0.796875,
+              "implied_correct_pairs": 78,
+              "all_pair_recall": 0.00845345182616235,
+              "redundant_questions_skipped": 24
+            },
+            {
+              "reviews": 128,
+              "useful_merges": 81,
+              "positive_review_fraction": 0.6328125,
+              "implied_correct_pairs": 118,
+              "all_pair_recall": 0.012788555326758426,
+              "redundant_questions_skipped": 31
+            },
+            {
+              "reviews": 256,
+              "useful_merges": 122,
+              "positive_review_fraction": 0.4765625,
+              "implied_correct_pairs": 183,
+              "all_pair_recall": 0.019833098515227052,
+              "redundant_questions_skipped": 44
+            },
+            {
+              "reviews": 512,
+              "useful_merges": 189,
+              "positive_review_fraction": 0.369140625,
+              "implied_correct_pairs": 368,
+              "all_pair_recall": 0.03988295220548391,
+              "redundant_questions_skipped": 107
+            }
+          ]
+        },
+        "model_code": {
+          "candidate_average_precision": 0.48894570835490603,
+          "review_curve": [
+            {
+              "reviews": 64,
+              "useful_merges": 54,
+              "positive_review_fraction": 0.84375,
+              "implied_correct_pairs": 77,
+              "all_pair_recall": 0.008345074238647448,
+              "redundant_questions_skipped": 21
+            },
+            {
+              "reviews": 128,
+              "useful_merges": 99,
+              "positive_review_fraction": 0.7734375,
+              "implied_correct_pairs": 148,
+              "all_pair_recall": 0.016039882952205483,
+              "redundant_questions_skipped": 34
+            },
+            {
+              "reviews": 256,
+              "useful_merges": 174,
+              "positive_review_fraction": 0.6796875,
+              "implied_correct_pairs": 361,
+              "all_pair_recall": 0.039124309092879596,
+              "redundant_questions_skipped": 113
+            },
+            {
+              "reviews": 512,
+              "useful_merges": 254,
+              "positive_review_fraction": 0.49609375,
+              "implied_correct_pairs": 548,
+              "all_pair_recall": 0.05939091795816625,
+              "redundant_questions_skipped": 206
+            }
+          ]
+        },
+        "cheap": {
+          "candidate_average_precision": 0.7355869551419834,
+          "review_curve": [
+            {
+              "reviews": 64,
+              "useful_merges": 55,
+              "positive_review_fraction": 0.859375,
+              "implied_correct_pairs": 137,
+              "all_pair_recall": 0.014847729489541562,
+              "redundant_questions_skipped": 18
+            },
+            {
+              "reviews": 128,
+              "useful_merges": 110,
+              "positive_review_fraction": 0.859375,
+              "implied_correct_pairs": 284,
+              "all_pair_recall": 0.030779234854232146,
+              "redundant_questions_skipped": 30
+            },
+            {
+              "reviews": 256,
+              "useful_merges": 217,
+              "positive_review_fraction": 0.84765625,
+              "implied_correct_pairs": 973,
+              "all_pair_recall": 0.10545139265199957,
+              "redundant_questions_skipped": 66
+            },
+            {
+              "reviews": 512,
+              "useful_merges": 391,
+              "positive_review_fraction": 0.763671875,
+              "implied_correct_pairs": 1613,
+              "all_pair_recall": 0.1748130486615368,
+              "redundant_questions_skipped": 237
+            }
+          ]
+        },
+        "cascade": {
+          "candidate_average_precision": 0.7335907445094405,
+          "review_curve": [
+            {
+              "reviews": 64,
+              "useful_merges": 52,
+              "positive_review_fraction": 0.8125,
+              "implied_correct_pairs": 121,
+              "all_pair_recall": 0.013113688089303133,
+              "redundant_questions_skipped": 41
+            },
+            {
+              "reviews": 128,
+              "useful_merges": 114,
+              "positive_review_fraction": 0.890625,
+              "implied_correct_pairs": 268,
+              "all_pair_recall": 0.029045193453993715,
+              "redundant_questions_skipped": 92
+            },
+            {
+              "reviews": 256,
+              "useful_merges": 223,
+              "positive_review_fraction": 0.87109375,
+              "implied_correct_pairs": 593,
+              "all_pair_recall": 0.06426790939633684,
+              "redundant_questions_skipped": 196
+            },
+            {
+              "reviews": 512,
+              "useful_merges": 402,
+              "positive_review_fraction": 0.78515625,
+              "implied_correct_pairs": 1034,
+              "all_pair_recall": 0.11206242549040858,
+              "redundant_questions_skipped": 373
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "runtime": "v24.15.0",
+  "data": "WDC reference listings, same rows as browser-catalog-scale.json",
+  "includes": [
+    "record preparation on every pass",
+    "pair feature construction",
+    "220-tree model scoring"
+  ],
+  "excludes": [
+    "retrieval",
+    "DOM rendering",
+    "neural inference"
+  ],
+  "results": [
+    {
+      "listings": 1000,
+      "pairs": 7556,
+      "milliseconds": [
+        158.2491,
+        155.83859999999993,
+        153.59439999999995
+      ],
+      "median_milliseconds": 155.83859999999993
+    },
+    {
+      "listings": 5000,
+      "pairs": 40368,
+      "milliseconds": [
+        878.938799999999,
+        866.2497000000003,
+        855.4808000000012
+      ],
+      "median_milliseconds": 866.2497000000003
+    }
+  ]
+}

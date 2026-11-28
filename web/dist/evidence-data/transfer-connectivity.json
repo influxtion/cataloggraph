@@ -1,0 +1,29 @@
+{
+  "definition": "Oracle ceiling: retain only gold-positive candidate edges, then compute connected components. Labels are used for evaluation only, never candidate generation or scoring.",
+  "categories": {
+    "camera": {
+      "records": 3865,
+      "candidate_pairs": 32133,
+      "possible_pairs": 7467180,
+      "candidate_fraction": 0.004303230938587258,
+      "oracle_reachable_positive_pairs": 137927,
+      "all_positive_pairs": 157157,
+      "oracle_pair_recall": 0.8776382852815974,
+      "fully_connected_entities": 25,
+      "entities": 103,
+      "minimum_positive_reviews_for_oracle": 3558
+    },
+    "notebook": {
+      "records": 1143,
+      "candidate_pairs": 9254,
+      "possible_pairs": 652653,
+      "candidate_fraction": 0.014179050735996004,
+      "oracle_reachable_positive_pairs": 8836,
+      "all_positive_pairs": 9227,
+      "oracle_pair_recall": 0.9576243632816733,
+      "fully_connected_entities": 184,
+      "entities": 208,
+      "minimum_positive_reviews_for_oracle": 908
+    }
+  }
+}
