@@ -5,4 +5,6 @@ await mkdir('dist/runtime',{recursive:true});
 for(const file of ['ort-wasm-simd-threaded.wasm','ort-wasm-simd-threaded.mjs']) await copyFile('node_modules/onnxruntime-web/dist/'+file,'dist/runtime/'+file);
 await copyFile('src/review-core.js','dist/review-core.js');
 await copyFile('src/gate.js','dist/gate.js');
+await copyFile('src/triage.js','dist/triage.js');
+await copyFile('src/triage-worker.js','dist/triage-worker.js');
 console.log('Built browser inference worker, runtime and review core.');
