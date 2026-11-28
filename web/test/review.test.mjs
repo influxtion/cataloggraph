@@ -1,9 +1,27 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {codeBridges} from '../src/code-bridges.js';
-import {importCSV,candidates,decide,groups,edit,exportCSV,unresolvedEdges,edgeKey} from '../src/review-core.js';
+import {rankReviewQueue} from '../src/review-policy.js';
+import {importCSV,candidates,decide,groups,edit,exportCSV,unresolvedEdges,edgeKey,contentKey} from '../src/review-core.js';
 const records=[{id:'a',title:'Dell U2412M monitor',brand:'Dell'},{id:'b',title:'Dell U2412M 24 inch',brand:'Dell'},{id:'c',title:'Dell U2414H monitor',brand:'Dell'}];
 const state=()=>({records,decisions:[],revision:1});
+test('coverage order uses confirmed component gain within a confidence tier',()=>{
+ const rows=['a','b','c','d','e'].map(id=>({id,title:'Listing '+id}));
+ const s=decide({records:rows,decisions:[],revision:0},'a','b','match');
+ const edges=[[0,2],[3,4]].map(([a,b])=>({a:rows[a].id,b:rows[b].id,key:edgeKey(rows[a].id,rows[b].id),content:contentKey(rows[a],rows[b]),retrieval:1}));
+ const scores={[edges[0].content]:{probability:.97},[edges[1].content]:{probability:.99}};
+ assert.equal(rankReviewQueue(rows,s.decisions,edges,scores,{},.945,'score')[0].key,edges[1].key);
+ assert.equal(rankReviewQueue(rows,s.decisions,edges,scores,{},.945,'coverage')[0].key,edges[0].key);
+ scores[edges[0].content].probability=.8;
+ assert.equal(rankReviewQueue(rows,s.decisions,edges,scores,{},.945,'coverage')[0].key,edges[1].key);
+});
+test('a negative review removes implied negatives across confirmed groups and an edit restores them',()=>{
+ let s=decide(state(),'a','b','match');s=decide(s,'a','c','different');
+ const edges=[{a:'b',b:'c',key:edgeKey('b','c')}];
+ assert.equal(unresolvedEdges(s.records,s.decisions,edges).length,0);
+ s=edit(s,'a',{title:'A different listing'});
+ assert.equal(unresolvedEdges(s.records,s.decisions,edges).length,1);
+});
 test('expanded search preserves original evidence and ignores gold labels and input order',()=>{
  const rows=Array.from({length:8},(_,i)=>({id:String(i),title:'Acme P1234 camera '+i,source:'store'+i%3,entity_id:i%2}));
  const original=[{key:edgeKey('0','7'),a:'0',b:'7',retrieval:9}];

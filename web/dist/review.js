@@ -1,6 +1,7 @@
 import {importCSV,candidates,canonical,contentKey,edgeKey,codes,groups,decide,edit,exportCSV,validDecisions,unresolvedEdges} from './review-core.js';
 import {gateScore} from './gate.js';
 import {codeBridges} from './code-bridges.js';
+import {rankReviewQueue} from './review-policy.js';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag); if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 let state={records:[],decisions:[],revision:0,name:'',scores:{}}, edges=[], selected=null, busy=false, cancelled=false, model=null, editing=null;
@@ -16,14 +17,13 @@ function call(type,data={}){
 }
 function byId(){return recordMap;}
 function scored(edge){return state.scores[edge.content];}
-function priority(edge){const s=scored(edge);return s?(s.probability>=(model?.threshold??.5)?2:0):1;}
-function rankValue(edge){return scored(edge)?.probability??state.fastScores?.[edge.content]??-1;}
-function queue(){return unresolvedEdges(state.records,state.decisions,edges).sort((a,b)=>priority(b)-priority(a)||rankValue(b)-rankValue(a)||b.retrieval-a.retrieval);}
+function queue(){return rankReviewQueue(state.records,state.decisions,edges,state.scores,state.fastScores,model?.threshold??.5,state.reviewMode||'score');}
 function recompute(){recordMap=new Map(state.records.map(r=>[r.id,r]));const initial=candidates(state.records);edges=(state.expanded?codeBridges(state.records,initial):initial).map(e=>({...e,content:contentKey(recordMap.get(e.a),recordMap.get(e.b))}));selected=null;render();}
 function render(){
   const g=groups(state.records,state.decisions).filter(g=>g.length>1);
   $('listing-count').textContent=state.records.length.toLocaleString();$('candidate-count').textContent=edges.length.toLocaleString();$('review-count').textContent=state.decisions.length;$('group-count').textContent=g.length;
   $('expand').disabled=busy||!state.records.length;$('expand').textContent=state.expanded?'Use standard search':'Expand search';$('quick').disabled=busy||!edges.length;$('rank').disabled=busy||!queue().some(e=>!scored(e));$('export').disabled=!state.records.length;$('undo').disabled=busy||!state.decisions.length;$('sample').disabled=busy;$('csv').disabled=busy;
+  $('review-mode').value=state.reviewMode||'score';$('review-mode').disabled=busy||!Object.keys(state.fastScores||{}).length;
   $('pair-list').replaceChildren(); const q=queue();$('queue-count').textContent=q.length+' remaining';
   if(!q.some(e=>e.key===selected))selected=q[0]?.key||null;
   const rows=byId();
@@ -42,6 +42,8 @@ function renderPair(){
   const evidence=el('div',undefined,'evidence'),ca=codes(a),cb=codes(b),common=ca.filter(c=>cb.includes(c));evidence.append(el('strong','Text evidence'));
   evidence.append(el('div',common.length?'Shared model-like tokens: '+common.join(', '):ca.length&&cb.length?'Different model-like tokens: '+ca.join(', ')+' vs '+cb.join(', '):'No shared model number detected. Inspect the listing details.'));
   if(e.origin==='code-bridge')evidence.append(el('div','Found by expanded search through a shared model-like token. A shared token alone does not establish product identity.'));
+  const confirmed=groups(state.records,state.decisions),left=confirmed.find(g=>g.includes(a.id))?.length||1,right=confirmed.find(g=>g.includes(b.id))?.length||1;
+  if(left>1||right>1)evidence.append(el('div',`This review would connect groups of ${left} and ${right} listings, implying ${(left*right).toLocaleString()} additional same-product relationships. Inspect the group members below before confirming.`));
   if(a.variant||b.variant)evidence.append(el('div','Variants: '+(a.variant||'unspecified')+' / '+(b.variant||'unspecified')+'. Confirm identity at the variant level.'));
   if(s&&!s.deferred)evidence.append(el('div','Neural score computed on this device. Text clues above are independent checks, not a model explanation.'));
   if(!s){if(fast!==undefined)evidence.append(el('div','Quick ranking compares text, brand, numbers and specification overlap. Neural refinement checks both listings together.'));const refine=el('button','Refine this pair');refine.disabled=busy;refine.onclick=()=>forceScore(e);evidence.append(refine);}
@@ -54,6 +56,7 @@ async function importText(text,name){if(state.decisions.length&&!confirm('Replac
 $('csv').onchange=async e=>{try{const file=e.target.files[0];if(file){if(file.size>20*1024*1024)throw new Error('Choose a CSV smaller than 20 MB.');await importText(await file.text(),file.name);}}catch(error){status(error.message,true);}finally{e.target.value='';}};
 $('sample').onclick=async()=>{try{const r=await fetch('./sample.csv');if(!r.ok)throw new Error('Sample catalog unavailable.');await importText(await r.text(),'ALASKA monitor sample');}catch(e){status(e.message,true);}};
 $('expand').onclick=async()=>{try{const before=edges.length;await persist({...state,expanded:!state.expanded});recompute();status(state.expanded?`Expanded search added ${(edges.length-before).toLocaleString()} candidate pairs through shared model-like tokens. This can recover missed matches and introduce more unrelated pairs. Quick-rank again to include them.`:'Standard search restored. Your confirmed reviews and groups are preserved.');}catch(error){status(error.message,true);}};
+$('review-mode').onchange=async e=>{try{await persist({...state,reviewMode:e.target.value});selected=null;render();status(state.reviewMode==='coverage'?'Coverage order connects larger confirmed groups among similarly scored pairs. Every merge still requires your review.':'Review queue sorted by match score.');}catch(error){status(error.message,true);}};
 $('quick').onclick=async()=>{
  busy=true;render();$('progress').hidden=false;$('progress').max=edges.length;$('progress').value=0;
  const triage=new Worker('./triage-worker.js',{type:'module'});
@@ -74,11 +77,11 @@ $('rank').onclick=async()=>{
     state.scores=Object.fromEntries(Object.entries(state.scores).filter(([k,v])=>v.model===model.sha256));
     const next=queue().filter(e=>!scored(e)).slice(0,25),rows=byId();$('progress').hidden=false;$('progress').max=next.length;$('progress').value=0;let elapsed=0;
     let neuralCalls=0,deferred=0;
-    for(let i=0;i<next.length&&!cancelled;i++){const e=next[i],pair=[rows.get(e.a),rows.get(e.b)];
+    for(let i=0;i<next.length&&!cancelled;i++){const e=next[i];if(scored(e)){$('progress').value=i+1;continue;}const pair=[rows.get(e.a),rows.get(e.b)];
       if(gate.neural_sha256===model.sha256&&gateScore(gate,pair)<gate.threshold){state.scores[e.content]={probability:0,model:model.sha256,deferred:true};deferred++;}
       else{const result=await call('score',{pairs:[pair]});if(state.revision!==revision)throw new Error('Catalog changed during scoring. Retry on the current catalog.');elapsed+=result.milliseconds;state.scores[e.content]={probability:result.probabilities[0],model:result.model};neuralCalls++;}
       $('progress').value=i+1;status(`Ranked ${i+1} of ${next.length} pairs · ${neuralCalls} neural calls · ${deferred} deferred · ${(elapsed/1000).toFixed(1)} seconds of inference`);render();}
-    await save();if(cancelled)status('Scoring stopped. Completed scores are saved.');else status('Ranking complete. Review the suggestions and confirm product identity.');
+    await save();selected=null;if(cancelled)status('Scoring stopped. Completed scores are saved.');else status('Ranking complete. Review the suggestions and confirm product identity.');
   }catch(e){status(e.message,true);}finally{busy=false;$('cancel').hidden=true;$('progress').hidden=true;render();}
 };
 async function forceScore(e){busy=true;render();try{model=await call('load');const rows=byId();const r=await call('score',{pairs:[[rows.get(e.a),rows.get(e.b)]]});state.scores[e.content]={probability:r.probabilities[0],model:r.model};await save();status('Full neural score computed for the selected pair.');}catch(error){status(error.message,true);}finally{busy=false;render();}}

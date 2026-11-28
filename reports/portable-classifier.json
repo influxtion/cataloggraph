@@ -1,0 +1,33 @@
+{
+  "threshold": 0.6321065260241288,
+  "selection": "Maximum F1 on the same identity-disjoint validation; no test threshold tuning",
+  "timing": "Added as a stronger standalone baseline after the other pipelines had been evaluated on this benchmark.",
+  "gate_json_sha256": "213528575ad968c30250b707a3d7e189ad037915e7427d791f1f0fd18af2f5dc",
+  "validation": {
+    "n": 1569,
+    "positives": 250,
+    "tp": 156,
+    "fp": 134,
+    "fn": 94,
+    "tn": 1185,
+    "precision": 0.5379310344827586,
+    "recall": 0.624,
+    "f1": 0.5777777777777778,
+    "average_precision": 0.5503748210851972,
+    "threshold": 0.6321065260241288
+  },
+  "test": {
+    "n": 4500,
+    "positives": 500,
+    "tp": 328,
+    "fp": 261,
+    "fn": 172,
+    "tn": 3739,
+    "precision": 0.5568760611205433,
+    "recall": 0.656,
+    "f1": 0.6023875114784206,
+    "average_precision": 0.6203841642450956,
+    "threshold": 0.6321065260241288
+  },
+  "model": "Portable 220-tree classifier, no neural model"
+}

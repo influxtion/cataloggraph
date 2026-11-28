@@ -36,5 +36,29 @@
   "predictions_sha256": "59c8b988aca6e4c010ea39f3011d5c28d1d523ddeae64c980926d7c91412e656",
   "native_wasm_max_probability_difference": 0.8721975958823482,
   "median_pair_milliseconds": 626.1499999910593,
-  "timing_note": "Concurrent research workloads; tokenization and WASM inference only. Do not compare this wall time to the native CPU benchmark."
+  "timing_note": "Concurrent research workloads; tokenization and WASM inference only. Do not compare this wall time to the native CPU benchmark.",
+  "paired_browser_vs_feature_f1": {
+    "baseline": "Original GBDT",
+    "delta": 0.1515830356069443,
+    "interval_95": [
+      0.11333583377530755,
+      0.18757871327937256
+    ]
+  },
+  "paired_browser_vs_portable_f1": {
+    "baseline": "Stronger portable 220-tree classifier",
+    "delta": 0.12789486437357556,
+    "interval_95": [
+      0.09379283304956797,
+      0.1631673554469555
+    ]
+  },
+  "paired_gate_vs_full_f1": {
+    "delta": -0.002861023958070308,
+    "interval_95": [
+      -0.012485642069067044,
+      0.00530403897168115
+    ]
+  },
+  "bootstrap": "2000 paired left-product-identity resamples, seed 2026. Shared right identities can retain dependence."
 }

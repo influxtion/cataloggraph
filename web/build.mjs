@@ -5,11 +5,12 @@ await mkdir('dist/runtime',{recursive:true});
 for(const file of ['ort-wasm-simd-threaded.wasm','ort-wasm-simd-threaded.mjs']) await copyFile('node_modules/onnxruntime-web/dist/'+file,'dist/runtime/'+file);
 await copyFile('src/review-core.js','dist/review-core.js');
 await copyFile('src/code-bridges.js','dist/code-bridges.js');
+await copyFile('src/review-policy.js','dist/review-policy.js');
 await copyFile('src/gate.js','dist/gate.js');
 await copyFile('src/triage.js','dist/triage.js');
 await copyFile('src/triage-worker.js','dist/triage-worker.js');
 await mkdir('dist/evidence-data',{recursive:true});
-for(const name of ['unseen-test','browser-wasm-v2','transfer-review','browser-runtime','quick-ranking-scale','transfer-connectivity'])await copyFile('../reports/'+name+'.json','dist/evidence-data/'+name+'.json');
+for(const name of ['unseen-test','portable-classifier','browser-wasm-v2','transfer-review','browser-runtime','quick-ranking-scale','transfer-connectivity'])await copyFile('../reports/'+name+'.json','dist/evidence-data/'+name+'.json');
 let controlledAvailable=false;
 try{await access('../reports/controlled-neural.json');await copyFile('../reports/controlled-neural.json','dist/evidence-data/controlled-neural.json');controlledAvailable=true;}catch{}
 await writeFile('dist/evidence-data/manifest.json',JSON.stringify({controlledAvailable}));

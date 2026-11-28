@@ -126,7 +126,9 @@ export function decide(state, a, b, action) {
 export function unresolvedEdges(records,decisions,edges) {
   const valid=validDecisions(records,decisions),reviewed=new Set(valid.map(d=>d.key));
   const component=new Map();groups(records,valid).forEach((g,i)=>g.forEach(id=>component.set(id,i)));
-  return edges.filter(e=>!reviewed.has(e.key)&&component.get(e.a)!==component.get(e.b));
+  const componentKey=(a,b)=>edgeKey(String(component.get(a)),String(component.get(b)));
+  const blocked=new Set(valid.filter(d=>d.action==='different').map(d=>componentKey(d.a,d.b)));
+  return edges.filter(e=>!reviewed.has(e.key)&&component.get(e.a)!==component.get(e.b)&&!blocked.has(componentKey(e.a,e.b)));
 }
 
 export function edit(state,id,patch) {

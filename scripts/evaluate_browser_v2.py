@@ -25,16 +25,20 @@ result={'runtime':'ONNX Runtime Web 1.31.1 WASM, one thread','model_sha256':mani
     'timing_note':'Concurrent research workloads; tokenization and WASM inference only. Do not compare this wall time to the native CPU benchmark.'}
 original=json.loads(Path('reports/unseen-test.json').read_text())['pair']['methods']['gbdt']
 feature=np.load('data/cache/predictions/unseen.npz')['gbdt']>=original['threshold']
+portable=json.loads(Path('reports/portable-classifier.json').read_text())['test']
+portable_pred=cheap>=portable['threshold']
 groups={}
 for i,(a,b) in enumerate(items):groups.setdefault(a['entity_id'],[]).append(i)
-groups=list(groups.values());rng=np.random.default_rng(2026);gain=[];gate_change=[]
+groups=list(groups.values());rng=np.random.default_rng(2026);gain=[];portable_gain=[];gate_change=[]
 def f1(pred,index):
     truth=y[index]==1;pred=pred[index];tp=int(sum(pred&truth));return 2*tp/max(1,2*tp+int(sum(pred&~truth))+int(sum(~pred&truth)))
 for _ in range(2000):
     index=np.concatenate([groups[i] for i in rng.integers(0,len(groups),len(groups))])
     gain.append(f1(gated>=threshold,index)-f1(feature,index))
+    portable_gain.append(f1(gated>=threshold,index)-f1(portable_pred,index))
     gate_change.append(f1(gated>=threshold,index)-f1(p>=threshold,index))
-result['paired_browser_vs_feature_f1']={'delta':result['gated']['f1']-original['f1'],'interval_95':np.quantile(gain,[.025,.975]).tolist()}
+result['paired_browser_vs_feature_f1']={'baseline':'Original GBDT','delta':result['gated']['f1']-original['f1'],'interval_95':np.quantile(gain,[.025,.975]).tolist()}
+result['paired_browser_vs_portable_f1']={'baseline':'Stronger portable 220-tree classifier','delta':result['gated']['f1']-portable['f1'],'interval_95':np.quantile(portable_gain,[.025,.975]).tolist()}
 result['paired_gate_vs_full_f1']={'delta':result['gated']['f1']-result['full']['f1'],'interval_95':np.quantile(gate_change,[.025,.975]).tolist()}
 result['bootstrap']='2000 paired left-product-identity resamples, seed 2026. Shared right identities can retain dependence.'
 write_json('reports/browser-wasm-v2.json',result)

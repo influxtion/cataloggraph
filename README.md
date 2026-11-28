@@ -43,11 +43,11 @@ Models and thresholds were selected on validation only. Both WDC protocols were 
 |---|---:|---|
 | Full-corpus hybrid retrieval | **92.60% recall@20** | **85.43%** for BM25: **+7.17 points**, 413 versus 381 of 446 positive pairs absent from both development files, searched against 200,000 offers |
 | Top-five candidate reranking | **69.51% recall@5** | **56.05%** for BM25 on the same duplicate-free positive pairs |
-| Unseen-product matching | **73.45% F1** | **57.87%** for the strongest feature model: **+15.58 percentage points**, 4,500 official test pairs, 500 test identities absent from training and validation |
+| Unseen-product matching | **73.45% F1** | **57.87%** for the original GBDT baseline: **+15.58 percentage points**, 4,500 official test pairs, 500 test identities absent from training and validation |
 
 The full official WDC Block test contains 133 development-pair repeats, including 54 positives. Its unfiltered hybrid recall@20 is 92.8% versus 84.4% for BM25. The frozen-model audit removes those pairs and retains 4,367 labeled pairs, including 446 positives; it does not claim that all remaining product entities are unseen. Its paired 95% interval for the recall@20 gain is **+4.04 to +10.31 points**. [Reproducible overlap audit](reports/wdc-overlap-audit.json)
 
-The unseen-product result uses a fine-tuned 125M-parameter RoBERTa cross-encoder. Its average precision was **80.53% versus 58.55%** for the GBDT baseline. A paired bootstrap over left-side product identities gave a 95% interval of **+12.11 to +19.40 F1 points**; shared right-side dependencies can remain. [Unseen test report](reports/unseen-test.json)
+The unseen-product result uses a fine-tuned 125M-parameter RoBERTa cross-encoder. Its average precision was **80.53% versus 58.55%** for the original GBDT baseline. A paired bootstrap over left-side product identities gave a 95% interval of **+12.11 to +19.40 F1 points**; shared right-side dependencies can remain. The later portable fast classifier is stronger at **60.24 F1 / 62.04 AP**. The released browser cascade still exceeds it by **12.79 F1 points**. [Original unseen test report](reports/unseen-test.json) · [Stronger portable baseline](reports/portable-classifier.json) · [Direct browser comparison](reports/browser-wasm-v2.json)
 
 See [the ML study](reports/ml-study.md), [the graph study](reports/graph-study.md), and [the experimental protocol](PROTOCOL.md) for the complete comparisons.
 
@@ -60,7 +60,7 @@ The three WDC Block matching seeds achieved mean official-test F1 of **63.86%**,
 ## Resume wording
 
 - Built CatalogGraph, a product identity ML service over **200,000 offers**; trained a supervised bi-encoder and hybrid retrieval pipeline that improved **recall@20 from 85.43% to 92.60%** on a development-pair-disjoint WDC audit.
-- Fine-tuned and deployed a **125M-parameter RoBERTa** matcher locally in the browser; achieved **73.03 F1 versus 57.87** for the feature baseline on 4,500 unseen-product pairs while skipping **59.8% of neural calls**; added Shopify CSV review, editable groups, undo, and export.
+- Fine-tuned and deployed a **125M-parameter RoBERTa** matcher locally in the browser; achieved **73.03 F1 versus 60.24** for the strongest tested feature baseline on 4,500 unseen-product pairs while skipping **59.8% of neural calls**; added Shopify CSV review, editable groups, undo, and export.
 
 Use the linked reports to explain the datasets and metric definitions. These claims describe this project and these public benchmarks.
 

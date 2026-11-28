@@ -38,10 +38,19 @@
   "median_pair_milliseconds": 626.1499999910593,
   "timing_note": "Concurrent research workloads; tokenization and WASM inference only. Do not compare this wall time to the native CPU benchmark.",
   "paired_browser_vs_feature_f1": {
+    "baseline": "Original GBDT",
     "delta": 0.1515830356069443,
     "interval_95": [
       0.11333583377530755,
       0.18757871327937256
+    ]
+  },
+  "paired_browser_vs_portable_f1": {
+    "baseline": "Stronger portable 220-tree classifier",
+    "delta": 0.12789486437357556,
+    "interval_95": [
+      0.09379283304956797,
+      0.1631673554469555
     ]
   },
   "paired_gate_vs_full_f1": {
