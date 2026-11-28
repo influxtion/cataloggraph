@@ -35,7 +35,9 @@ Run from the repository root with the project's Python environment and browser d
 
 ```powershell
 python scripts/prepare_transfer_catalogs.py
-node web/bench/transfer-candidates.mjs
+cd web
+node bench/transfer-candidates.mjs
+cd ..
 python scripts/evaluate_transfer_review.py
 python scripts/audit_transfer_connectivity.py
 python scripts/plot_transfer_results.py
