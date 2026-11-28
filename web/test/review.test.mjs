@@ -62,6 +62,8 @@ test('retrieval is label blind, bounded, deterministic and finds identifier matc
 test('CSV export preserves variants, escapes spreadsheet formulas and quotes',()=>{
  const s=state(); s.records=[{id:'a',title:'=HYPERLINK("bad")'}];
  assert.ok(exportCSV(s).includes("'=HYPERLINK"));
+ s.records=[{id:'a',title:' \n=WEBSERVICE("bad")'}];
+ assert.ok(exportCSV(s).includes("' \n=WEBSERVICE"));
 });
 
 test('confirmed transitive matches leave the queue, then reappear after an edit',()=>{

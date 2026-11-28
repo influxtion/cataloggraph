@@ -28,5 +28,15 @@
     "url": "https://github.com/influxtion/cataloggraph/releases/download/controlled-checkpoints-v1/ditto-73.pt",
     "sha256": "02a41a9a22404cfdfde70fee6af77a9f2f830bd840c380ceb0ecc4f7fb3aed70",
     "bytes": 498658310
+  },
+  "identifier-17": {
+    "url": "https://github.com/influxtion/cataloggraph/releases/download/controlled-checkpoints-v1/identifier-17.pt",
+    "sha256": "703d73a1ee432827597d8819014339a4c2c196dd6bef0f2754cdb6ca24d08c58",
+    "bytes": 498658310
+  },
+  "identifier-41": {
+    "url": "https://github.com/influxtion/cataloggraph/releases/download/controlled-checkpoints-v1/identifier-41.pt",
+    "sha256": "14af884fefa344a2231db21e440280426ebec4999c5f4750268e9fe2d657fd3e",
+    "bytes": 498658310
   }
 }

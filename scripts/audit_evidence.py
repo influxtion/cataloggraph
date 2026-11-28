@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import math
+import statistics
 from pathlib import Path
 
 parser=argparse.ArgumentParser();parser.add_argument('--raw',action='store_true');args=parser.parse_args()
@@ -27,6 +28,7 @@ def walk(value,path):
         for i,v in enumerate(value):walk(v,path+f'/{i}')
 names=['browser-wasm-v2','portable-classifier','unseen-test','progressive-review','impact-refinement','quick-ranking-optimization']
 if (root/'reports/controlled-neural.json').exists():names.append('controlled-neural')
+if (root/'reports/runtime-ablation.json').exists():names.append('runtime-ablation')
 reports={name:read('reports/'+name+'.json') for name in names}
 if (root/'reports/balanced-review.json').exists():reports['balanced-review']=read('reports/balanced-review.json')
 for name,value in reports.items():walk(value,name)
@@ -46,14 +48,32 @@ for category,variants in reports['progressive-review']['categories'].items():
 for result in reports['quick-ranking-optimization']['results']:
     assert all(r['max_score_error']==0 for r in result['runs'])
     close(result['speedup'],result['baseline_median_milliseconds']/result['cached_median_milliseconds'],'quick ranking speedup')
+if 'controlled-neural' in reports:
+    c=reports['controlled-neural']
+    assert c['selection']==max(c['trials'],key=lambda k:c['trials'][k]['validation']['average_precision'])
+    assert c['ensemble_selection']==max(c['ensembles'],key=lambda k:c['ensembles'][k]['validation']['average_precision'])
+    for arm,m in c['methods'].items():
+        values=[c['trials'][f'{arm}-{seed}']['f1'] for seed in m['seeds']]
+        close(m['mean_f1'],statistics.mean(values),arm+' mean');close(m['sd_f1'],statistics.stdev(values),arm+' sample SD')
+    checks.append('Validation selection and three-seed aggregates')
+if 'runtime-ablation' in reports:
+    r=reports['runtime-ablation'];m=r['median_seconds']
+    for name,value in m.items():close(value,statistics.median(x[name]['seconds'] for x in r['runs']),name+' median')
+    for key,a,b in [('combined_speedup','pytorch_fp32','onnx_int8_gate'),('quantization_speedup_same_backend','onnx_fp32','onnx_int8'),('gate_speedup_same_model','onnx_int8','onnx_int8_gate')]:close(r[key],m[a]/m[b],key)
+    checks.append('Four-arm runtime medians and separate speedup factors')
 if args.raw:
     import numpy as np
-    from cataloggraph.unseen import read as pairs
     from cataloggraph.metrics import classification
-    _,labels=pairs('test')
+    def array(name,key=None):
+        p=root/name;inputs[name]=hashlib.file_digest(p.open('rb'),'sha256').hexdigest()
+        loaded=np.load(p)
+        if key is None:return loaded
+        with loaded:return loaded[key].copy()
+    labels=array('data/cache/predictions/unseen.npz','labels')
     raw=read('experiments/browser-wasm-v2/test.json');p=np.array([r['probability'] for r in raw])
     assert {r['model'] for r in raw}=={browser['model_sha256']}
-    cheap=np.load(root/'experiments/portable-cascade-v1/predictions.npz')['cheap']
+    cheap=array('experiments/portable-cascade-v1/predictions.npz','cheap')
+    assert np.array_equal(labels,array('experiments/portable-cascade-v1/predictions.npz','labels'))
     kept=cheap>=browser['gate_threshold'];assert int(sum(kept))==browser['neural_calls']
     def verify(expected,probabilities,name):
         actual=classification(labels,probabilities,expected['threshold'])
@@ -63,8 +83,8 @@ if args.raw:
     verify(reports['portable-classifier']['test'],cheap,'portable classifier')
     if 'controlled-neural' in reports:
         controlled=reports['controlled-neural'];selection=read('experiments/controlled-evaluation/selection.json')
-        for name,metrics in controlled['trials'].items():verify(metrics,np.load(root/f'experiments/controlled-evaluation/{name}.npy'),name)
-        for name,keys in selection['ensemble_definitions'].items():verify(controlled['ensembles'][name],np.mean([np.load(root/f'experiments/controlled-evaluation/{k}.npy') for k in keys],axis=0),name+' ensemble')
+        for name,metrics in controlled['trials'].items():verify(metrics,array(f'experiments/controlled-evaluation/{name}.npy'),name)
+        for name,keys in selection['ensemble_definitions'].items():verify(controlled['ensembles'][name],np.mean([array(f'experiments/controlled-evaluation/{k}.npy') for k in keys],axis=0),name+' ensemble')
     checks.append('Raw predictions match published headline metrics')
 output={'passed':len(checks),'raw_scores_checked':args.raw,'checks':checks,'input_sha256':inputs}
 if args.raw:(root/'reports/evidence-audit.json').write_text(json.dumps(output,indent=2)+'\n')

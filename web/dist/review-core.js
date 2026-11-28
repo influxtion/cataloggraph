@@ -139,6 +139,6 @@ export function edit(state,id,patch) {
 
 export function exportCSV(state) {
   const clusters=new Map(); groups(state.records,state.decisions).forEach((g,i)=>g.forEach(id=>clusters.set(id,'group-'+(i+1))));
-  const safe=v=>{ const s=String(v??''); return '"'+(/^[=+@\-\t\r]/.test(s)?"'"+s:s).replaceAll('"','""')+'"'; };
+  const safe=v=>{ const s=String(v??''); return '"'+(/^(?:\s*[=+@\-]|[\t\r\n])/.test(s)?"'"+s:s).replaceAll('"','""')+'"'; };
   return [['id','title','brand','sku','handle','variant','reviewed_group'],...state.records.map(r=>[r.id,r.title,r.brand,r.sku,r.handle,r.variant,clusters.get(r.id)])].map(r=>r.map(safe).join(',')).join('\r\n');
 }

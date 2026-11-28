@@ -40,6 +40,8 @@
     "reports/impact-refinement.json": "93eb13715baa89998e0b74096c38d91f065928a5265fa51e58bfa7216374f8a1",
     "reports/quick-ranking-optimization.json": "d319595611226b12f30af9d51ae62c811d481ff1a0a78e14cb32a80a8b31fdd0",
     "reports/balanced-review.json": "2e5e4ba2ba126ade03f8c3c04a2419299f6f24da551dae29a7d5bd73d600f28f",
-    "experiments/browser-wasm-v2/test.json": "59c8b988aca6e4c010ea39f3011d5c28d1d523ddeae64c980926d7c91412e656"
+    "data/cache/predictions/unseen.npz": "8baf77dcb5af9f9e3ad1e10cb2fb7e391c57d68aa756f8f53c1e7447b2e477da",
+    "experiments/browser-wasm-v2/test.json": "59c8b988aca6e4c010ea39f3011d5c28d1d523ddeae64c980926d7c91412e656",
+    "experiments/portable-cascade-v1/predictions.npz": "1dc361c6e92880691f23ae69a8dee4896387f4fff16989f0b76e8aef7634b936"
   }
 }
