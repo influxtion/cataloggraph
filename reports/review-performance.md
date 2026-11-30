@@ -52,3 +52,7 @@ This reduces the connectivity/constraint pass from repeated scans to near-linear
 | synthetic-5000 | 9,850 | 17215.456 ms | 7.582 ms | 2270.51x |
 
 Real-snapshot improvements range from 1.82x to 4.47x. The very large synthetic ratios expose a worst case in the old implementation and must not be quoted as typical application speedups. The 5,000-listing stress case has 9,850 decisions and deliberately unfavorable merge order; its rebuild falls from 17.2 seconds to 7.6 milliseconds. No inference, queue ranking, DOM rendering or I/O is included. [All repetitions](group-optimization.json)
+
+## Completed deep-chain stress test
+
+The optimized audit completes the original 5,000-node / 50,000-candidate chain in **4.20 seconds** (median of three runs after warm-up), with **300.1 MiB peak process RSS**, including fixture construction and independent verification. Every cut size and 32 independently enumerated supports/witness sets are checked each run. The incomplete reference cannot supply a speedup ratio. The worker keeps this computation off the main browser thread; this timing was measured in Node, not a browser. [Raw repetitions and memory scope](audit-deep-stress.json)

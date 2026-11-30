@@ -1,0 +1,13 @@
+{
+  "protocol": "Optimized-only deep-chain stress test, one warm-up and three repetitions. 5,000 synthetic nodes and 50,000 candidates. All cut counts and 32 independently enumerated cut supports/witnesses checked each run. No completed reference timing, hence no speedup claim.",
+  "node": "v24.15.0",
+  "records": 5000,
+  "candidates": 50000,
+  "milliseconds": [
+    4133.3971,
+    4208.423199999999,
+    4200.832800000002
+  ],
+  "median_ms": 4200.832800000002,
+  "process_peak_rss_kib": 307348
+}

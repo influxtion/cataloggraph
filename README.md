@@ -94,7 +94,7 @@ Queue computation is **1.78–4.52x faster** across 18 fixed snapshot/mode compa
 ## Resume wording
 
 - Built CatalogGraph, a product identity ML service over **200,000 offers**; trained a supervised bi-encoder and hybrid retrieval pipeline that improved **recall@20 from 85.43% to 92.60%** on a development-pair-disjoint WDC audit.
-- Fine-tuned and deployed a **125M-parameter RoBERTa** matcher locally in the browser; achieved **73.03 F1 versus 60.24** for the strongest tested feature baseline on 4,500 unseen-product pairs while skipping **59.8% of neural calls**; added Shopify CSV review, editable groups, undo, and export.
+- Fine-tuned and deployed a **125M-parameter RoBERTa** matcher locally in the browser; achieved **73.03 F1 versus 60.24** for the portable feature baseline on 4,500 unseen-product pairs while skipping **59.8% of neural calls**; added Shopify CSV review, editable groups, undo, and export.
 
 - Designed a constraint-aware adaptive review policy that recovered **4.66× / 2.68× more same-product relationships** on camera / notebook catalogs within the standard candidate pool at fixed review and neural-call budgets in offline perfect-feedback replay; shipped the same queue logic in the live app.
 
