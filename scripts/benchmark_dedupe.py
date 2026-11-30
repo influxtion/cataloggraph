@@ -43,7 +43,7 @@ def fit():
   info[name]={'validation':classification(v,p,threshold),'fit_and_validation_seconds':time.perf_counter()-start,'settings_sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
   print(name,json.dumps(info[name]),flush=True)
  selected=max(info,key=lambda name:info[name]['validation']['average_precision'])
- save(folder/'selection.json',{'selected':selected,'configurations':info,'training_pairs':len(train),'validation_pairs':len(valid),'protocol':'reports/dedupe-protocol.json','source_commit':os.environ.get('GITHUB_SHA'),'versions':{k:version(k) for k in ['dedupe','numpy','scipy','scikit-learn']},'platform':platform.platform()})
+ save(folder/'selection.json',{'selected':selected,'configurations':info,'training_pairs':len(train),'validation_pairs':len(valid),'protocol':'reports/dedupe-protocol.json','source_commit':os.environ.get('GITHUB_SHA'),'versions':{k:version(k) for k in ['dedupe','BTrees','numpy','scipy','scikit-learn']},'platform':platform.platform()})
 def test():
  selection=json.loads((folder/'selection.json').read_text());pairs,y=unseen.read('test');assert len(pairs)==4500
  results={}
