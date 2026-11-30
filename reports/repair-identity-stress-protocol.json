@@ -1,0 +1,66 @@
+{
+  "version": 4,
+  "status": "Additional negative-control protocol frozen before stress outcomes. Primary evaluation is unchanged.",
+  "initial": "512 judgments, at most 512 revealed native INT8 scores, same standard candidates and targeted coverage queue as repair-v2. All audit methods share each initial state.",
+  "budget": 96,
+  "rate": 0.03,
+  "noise": {
+    "entity-shared": "2% of unordered gold-identity pairs have a persistent misconception across all reviewers, aliases and sources; residual independent error is (0.03-0.02)/0.98. Identity labels are used only by the simulator, never the selector. This tests whether changing listings can overcome an error that follows the underlying product identities."
+  },
+  "development": {
+    "categories": [
+      "camera",
+      "notebook"
+    ],
+    "seeds": [
+      601,
+      607,
+      613,
+      617,
+      619
+    ]
+  },
+  "evaluation": {
+    "categories": [
+      "camera",
+      "notebook",
+      "monitor"
+    ],
+    "seeds": [
+      2003,
+      2011,
+      2017,
+      2027,
+      2029
+    ]
+  },
+  "rankings": [
+    "identifier-impact"
+  ],
+  "strategies": [
+    "confirmed",
+    "diverse"
+  ],
+  "triple": "Existing three-vote majority on the original bridge, 32 bridge audits at budget 96.",
+  "sequential": "One original-pair vote; stop if same. If different, request two further original-pair votes, split only if at least two of all three say different. Never overspend.",
+  "diverse": "Same confirmed rule with the three disjoint-path alternative questions from v3; fourth question is the original bridge. Fallback includes original first if three alternatives are unavailable. All questions counted, no external expert.",
+  "selection": "Use the already frozen primary baseline and candidate; no new selection.",
+  "promotion": "Descriptive negative control only: five seeds per category, not a powered superiority claim. Report all outcomes.",
+  "metrics": [
+    "false pairs",
+    "true pairs",
+    "true-pair retention",
+    "contaminated groups",
+    "judgments",
+    "audited bridges",
+    "distinct pair contents",
+    "distinct source pairs"
+  ],
+  "limits": "Synthetic error mechanisms are stress models, not measured human behavior. Source-wide misconceptions may be impossible to resolve without external evidence. Monitor has appeared in earlier graph studies but is not used to select this repair policy. No claims of novel crowd-resolution theory or superiority over PERC without an implementation comparison.",
+  "unanimous": "Budget-efficient direct baseline: up to three original-pair votes, stop at first same, split only on three different votes.",
+  "balanced-impact": "Cut impact / (1 + number of already checked bridges whose endpoints are in the current component)^2.",
+  "relative-impact": "Cut impact / component pair count.",
+  "relative-risk": "Relative impact times disagreement of the existing pair score.",
+  "confirmed": "Direct baseline: stop after first same vote; otherwise collect three votes, split on three different; if exactly two different, request a fourth vote and split only if it is different. Reserve four judgments before starting.",
+  "identifier-impact": "Pairs with nonempty disjoint sets of letter-leading alphanumeric title codes rank first, then cut impact. Unit-leading numeric tokens are excluded. No automatic code-based cuts."
+}
