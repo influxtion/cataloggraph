@@ -25,6 +25,7 @@ jobs:
         run: |
           python scripts/audit_evidence.py
           python scripts/audit_repair.py
+          python scripts/audit_dedupe.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

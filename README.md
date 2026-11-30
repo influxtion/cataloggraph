@@ -81,6 +81,12 @@ Nine runs compare plain RoBERTa, a Ditto deletion-MixDA adaptation, and an ident
 
 Validation selected `roberta-41` at **73.56 test F1**. The predeclared validation-selected nine-model ensemble reached **74.20 F1 / 83.29 AP**, at nine forward passes. The identifier-prefix hypothesis did not improve F1. These results do not justify replacing the extensively audited single-model browser release. All seeds, thresholds, uncertainty intervals and unfavorable results are retained in [the controlled study](reports/controlled-study.md). The test was previously observed; this is a paired replication, not a blind discovery set.
 
+## Comparison with an established tool
+
+Dedupe 3.0.3 was trained on the same 19,835 pairs, with three title representations and thresholds selected on the same 1,569 strict unseen validation pairs. A separate job then evaluated the frozen settings on the same 4,500 test pairs. Validation selected the text configuration at **33.02 test F1** (string: 31.98; combined: 34.22). The released browser cascade reaches **73.03**, with a paired left-product-identity interval of **+36.34 to +43.64 F1 points** over the selected Dedupe model.
+
+The portable feature baseline remains stronger than Dedupe here at **60.24 F1**, so the more demanding comparison for the browser model is still **+12.79 points**. This is fixed-pair scoring on difficult product text, not a benchmark of Dedupe's learned blocking, active learning, complete clustering workflow, or commercial service. The test had previously been observed, and three configurations are not exhaustive tuning. [All configurations, predictions and trained settings](reports/dedupe-study.md)
+
 ## Repairing noisy reviews
 
 The largest uncovered weakness was error amplification: a mistaken human merge can connect many unrelated listings. The live app now audits confirmed merge bridges, previews the exact split, shows all affected members and candidate counterevidence, and repairs one decision while preserving unrelated reviews. Repairs persist across reload and can be undone. Audit computation runs in a worker.
@@ -89,7 +95,7 @@ A development-selected support heuristic, frozen before 20 evaluation noise seed
 
 [Complete repair study and uncertainty](reports/repair-study.md) · [Raw-trace audit](scripts/audit_repair.py) · [Comparison with established tools and research](reports/tool-comparison.md)
 
-Queue computation is **1.78–4.52x faster** across 18 fixed snapshot/mode comparisons with identical complete orders. Exact graph-audit aggregation is **10.20x faster on a synthetic 1,000-node chain** and 1.62x on a synthetic 5,000-node balanced tree; shallow real cases have small setup overhead instead of a speedup. These are Node computation timings, not neural or page-load speedups. [Every case and the rejected optimization](reports/review-performance.md)
+Queue computation is **1.78–4.52x faster** across 18 fixed snapshot/mode comparisons with identical complete orders. Exact graph-audit aggregation is **10.20x faster on a synthetic 1,000-node chain** and 1.62x on a synthetic 5,000-node balanced tree; shallow real cases have small setup overhead instead of a speedup. These are Node computation timings, not neural or page-load speedups. The full 5,000-node / 50,000-candidate synthetic chain also completed in the actual browser worker in **3.24 seconds roundtrip**, with the interface responding during computation. [Every case and the rejected optimization](reports/review-performance.md)
 
 ## Resume wording
 

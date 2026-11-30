@@ -11,6 +11,10 @@ CatalogGraph is an independently implemented product-identity application with t
 | [Fault-Tolerant Entity Resolution with the Crowd](https://arxiv.org/abs/1512.00537) and [PERC](https://www.vldb.org/pvldb/vol11/p1922-ke.pdf) | Reason about noisy human evidence and select subsequent questions using graph uncertainty or reliability. | Noisy-feedback auditing is established research. Our bridge-support ranking is a heuristic adaptation with explicit ablations, not a PERC reproduction or a new theoretical guarantee. |
 | [Shopify cross-store clustering](https://shopify.engineering/catalog-clustering-part-ii) | ANN retrieval, tiered pair scoring, graph partitioning, learned cluster merges, graph-aware inference queues and feature/model-keyed caching. | The architecture is directly relevant, but substantially smaller. Shopify's UPID groups related variants; our benchmarks primarily label exact product identities. |
 
+## Direct matched-data result
+
+The public Dedupe 3.0.3 API was trained and scored on the same examples as the released matcher. The validation-selected text configuration reaches **33.02 test F1**, versus **73.03** for the browser cascade. The portable feature classifier is a stronger baseline at **60.24**. All three Dedupe configurations and their frozen thresholds are retained. This demonstrates a task-specific advantage, not superiority over Dedupe's full workflow or other data types. [Matched-data study](dedupe-study.md)
+
 ## Defensible differentiation
 
 - Actual 125M-parameter inference inside a browser worker, with a fully executed 4,500-pair WebAssembly audit and local catalog data.

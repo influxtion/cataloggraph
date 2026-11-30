@@ -1,0 +1,37 @@
+{
+  "runtime": "Chromium in-app browser on the development Windows laptop",
+  "date": "2026-11-29",
+  "records": 5000,
+  "candidates": 50000,
+  "bridges": 4999,
+  "worker_milliseconds": [
+    3126.2000000029802,
+    3143.5999999940395,
+    3219.4000000059605
+  ],
+  "roundtrip_milliseconds": [
+    3205,
+    3237.4000000059605,
+    3288.4000000059605
+  ],
+  "median_worker_ms": 3143.5999999940395,
+  "median_roundtrip_ms": 3237.4000000059605,
+  "interface_checks_during_audit": 1,
+  "all_cut_sizes_correct": true,
+  "exact_repeated_results": true,
+  "console_errors": 0,
+  "scope": "Synthetic chain; one warm-up, three runs. Worker time excludes fixture generation and message transfer. Roundtrip includes worker startup, transfer and returned results. No reference speedup or real-catalog accuracy claim. Interface button was clicked successfully while the worker was running.",
+  "source_sha256": {
+    "web/dist/audit-check.html": "142fd38df4a52ba5a918e74689d5ad2f82c29df272f8957cf8221aecd28e434d",
+    "web/src/audit-worker.js": "ee7d78dbbb4d7df3c3179c1a9e805d72aa33e421db9faa3f65ddf23957e1c04f",
+    "web/src/audit-paths.js": "14ed27aaa5ef32f0a3a19e7e0e1ef862c19869fb243c3ef20c8ad12ea05ca6f5",
+    "web/src/group-audit.js": "3c689aac24193e3c10b37b030aac6f644c0f8135d4773f92872225162bade08d",
+    "web/src/review-core.js": "27bd2a9d2ad31a8ff9b0fd5bb21caf09321c08a393e563f11b26e63661ede40f"
+  },
+  "hardware": {
+    "cpu": "Intel Core i9-13900H",
+    "physical_cores": 14,
+    "logical_processors": 20,
+    "physical_memory_bytes": 16788533248
+  }
+}

@@ -15,7 +15,7 @@ for name in ['reports/dedupe-comparison.json','reports/group-optimization.json',
     if not (root/name).exists():raise RuntimeError('Incomplete evidence: '+name)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
-manifest={'source_commit':commit,'purpose':'Follow-up repair, computation and matched-data Dedupe evidence. Pair IDs and benchmark identity labels are included; source catalog text is downloaded separately. Dedupe settings contain learned vocabulary. Upstream data/model terms apply. Restore v1 first for original model predictions.',
+manifest={'source_commit':commit,'purpose':'Follow-up repair, computation and matched-data Dedupe evidence. Pair IDs, benchmark identity labels, and normalized public listing text in review cache keys are included. Complete source catalogs are downloaded separately. Dedupe settings contain learned vocabulary. Upstream data/model terms apply. Restore v1 first for original model predictions.',
           'files':{p.relative_to(root).as_posix():{'sha256':sha(p),'bytes':p.stat().st_size} for p in sorted(files)}}
 target=root/'artifacts/cataloggraph-evidence-v2.zip'
 if target.exists():raise RuntimeError('Refusing to overwrite existing follow-up archive')

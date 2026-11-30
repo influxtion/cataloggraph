@@ -42,7 +42,7 @@ python scripts/audit_repair.py --raw
 python scripts/audit_dedupe.py --raw
 ```
 
-The repair audit independently rebuilds groups from every primary and sensitivity trace, checks negative constraints, reconstructs all secondary-reviewer votes from their frozen hashes, and verifies exact true/false relationship totals. It uses benchmark IDs and identity labels, without source listing text. The ordinary `audit_repair.py` checks committed aggregates and budgets in CI.
+The repair audit independently rebuilds groups from every primary and sensitivity trace, checks negative constraints, reconstructs all secondary-reviewer votes from their frozen hashes, and verifies exact true/false relationship totals. Its calculations use benchmark IDs and identity labels. Archived review states also contain normalized public listing text in their content cache keys; complete source catalogs are downloaded separately. The ordinary `audit_repair.py` checks committed aggregates and budgets in CI.
 
 For algorithm replay, prepare the ALASKA camera/notebook records using the existing transfer protocol, restore the native score caches and initial states, and run `node bench/repair-review.mjs camera evaluation` (and `notebook`) from `web/`. Sensitivity uses `sensitivity` as the second argument. The selected policy is fixed in commit `006a895`; do not reselect it using evaluation scores.
 
