@@ -1,0 +1,109 @@
+{
+  "version": 5,
+  "status": "New hypothesis after diagnosing v4 camera evaluation; v4 outcomes remain frozen. Only development states select the anchor policy. Any new superiority claim uses the fresh evaluation seeds below.",
+  "initial": "512 judgments, at most 512 revealed native INT8 scores, same standard candidates and targeted coverage queue as repair-v2. All audit methods share each initial state.",
+  "budget": 96,
+  "rate": 0.03,
+  "noise": {
+    "independent": "Each reviewer has independent 3% error, persistent per reviewer and pair.",
+    "pair-shared": "2% of pair contents have a shared persistent misconception across ALL reviewers including the initial reviewer. Otherwise independent error probability (0.03-0.02)/(1-0.02).",
+    "source-shared": "2% of unordered source pairs have a shared persistent misconception across ALL reviewers and listings including the initial reviewer. Otherwise independent error probability (0.03-0.02)/(1-0.02)."
+  },
+  "development": {
+    "categories": [
+      "camera",
+      "notebook"
+    ],
+    "seeds": [
+      601,
+      607,
+      613,
+      617,
+      619
+    ]
+  },
+  "evaluation": {
+    "categories": [
+      "camera",
+      "notebook",
+      "monitor"
+    ],
+    "seeds": [
+      4001,
+      4003,
+      4007,
+      4013,
+      4019,
+      4021,
+      4027,
+      4049,
+      4051,
+      4057,
+      4073,
+      4079,
+      4091,
+      4093,
+      4099,
+      4111,
+      4127,
+      4129,
+      4133,
+      4139
+    ]
+  },
+  "rankings": [
+    "impact",
+    "risk",
+    "score",
+    "witness-risk",
+    "support-risk",
+    "witness-support",
+    "balanced-impact",
+    "relative-impact",
+    "relative-risk",
+    "identifier-impact"
+  ],
+  "strategies": [
+    "triple",
+    "sequential",
+    "unanimous",
+    "confirmed",
+    "diverse"
+  ],
+  "triple": "Existing three-vote majority on the original bridge, 32 bridge audits at budget 96.",
+  "sequential": "One original-pair vote; stop if same. If different, request two further original-pair votes, split only if at least two of all three say different. Never overspend.",
+  "diverse": "Same confirmed rule with the three disjoint-path alternative questions from v3; fourth question is the original bridge. Fallback includes original first if three alternatives are unavailable. All questions counted, no external expert.",
+  "selection": "Require >=99% initial true-pair retention in every development category/noise cell. Select the best baseline and best anchor candidate by equal-cell mean remaining false-pair fraction, then pooled false pairs, then greater true pairs, then name. Run fresh evaluation only if the anchor candidate improves this score over the best baseline. No selection on v4 or v5 evaluation outcomes.",
+  "promotion": "Fresh evaluation: positive lower paired 95% interval for fewer false pairs versus the selected strongest baseline in both correlated noise modes, Holm correction across those two tests; >=99% initial true-pair retention in every category/noise cell. Report independent controls, every baseline, and per-cell regressions without hiding them. No universal robustness claim.",
+  "metrics": [
+    "false pairs",
+    "true pairs",
+    "true-pair retention",
+    "contaminated groups",
+    "judgments",
+    "audited bridges",
+    "distinct pair contents",
+    "distinct source pairs"
+  ],
+  "limits": "Synthetic error mechanisms are stress models, not measured human behavior. Source-wide misconceptions may be impossible to resolve without external evidence. Monitor has appeared in earlier graph studies but is not used to select this repair policy. No claims of novel crowd-resolution theory or superiority over PERC without an implementation comparison.",
+  "unanimous": "Budget-efficient direct baseline: up to three original-pair votes, stop at first same, split only on three different votes.",
+  "balanced-impact": "Cut impact / (1 + number of already checked bridges whose endpoints are in the current component)^2.",
+  "relative-impact": "Cut impact / component pair count.",
+  "relative-risk": "Relative impact times disagreement of the existing pair score.",
+  "confirmed": "Direct baseline: stop after first same vote; otherwise collect three votes, split on three different; if exactly two different, request a fourth vote and split only if it is different. Reserve four judgments before starting.",
+  "identifier-impact": "Pairs with nonempty disjoint sets of letter-leading alphanumeric title codes rank first, then cut impact. Unit-leading numeric tokens are excluded. No automatic code-based cuts.",
+  "methods": [
+    "direct",
+    "support",
+    "impact",
+    "internal",
+    "hybrid2-0.5",
+    "hybrid3-0.5",
+    "hybrid2-0.9",
+    "hybrid3-0.9",
+    "anchor3-0.5"
+  ],
+  "anchor_rule": "Select up to five comparison listings from the top 32 available candidate neighbors by max fast score, above the method threshold; prefer new sources and unique listing content. Ask whether each bridge endpoint matches the same comparison listing. Exactly one same answer is a contradiction; two different answers are uninformative; two same answers stop and keep the bridge. Split only after the method-required two or three distinct anchor contradictions. Each pair of answers costs two judgments; stop at budget 96. No new neural inference.",
+  "hybrid": "Use the frozen v4 internal diverse policy when three disjoint alternative paths exist. Otherwise use anchor comparisons; if insufficient anchors exist, fall back to the frozen direct-confirmation policy. The anchor-only candidate uses anchors whenever available.",
+  "baselines": "direct: frozen identifier-impact/confirmed; internal: frozen identifier-impact/diverse; support: support-risk/sequential; impact: impact/sequential. Thus the new method must compete with the improved v4 method, not just the earlier direct baseline."
+}
