@@ -1,0 +1,78 @@
+{
+  "selected": "support-risk",
+  "development": {
+    "risk": {
+      "categories": {
+        "camera": {
+          "false_pairs": 369,
+          "true_pairs": 61278,
+          "initial_true_pairs": 61278
+        },
+        "notebook": {
+          "false_pairs": 873,
+          "true_pairs": 24076,
+          "initial_true_pairs": 24076
+        }
+      },
+      "eligible": true,
+      "false_pairs": 1242,
+      "true_pairs": 85354
+    },
+    "witness-risk": {
+      "categories": {
+        "camera": {
+          "false_pairs": 369,
+          "true_pairs": 61278,
+          "initial_true_pairs": 61278
+        },
+        "notebook": {
+          "false_pairs": 220,
+          "true_pairs": 24076,
+          "initial_true_pairs": 24076
+        }
+      },
+      "eligible": true,
+      "false_pairs": 589,
+      "true_pairs": 85354
+    },
+    "support-risk": {
+      "categories": {
+        "camera": {
+          "false_pairs": 369,
+          "true_pairs": 61278,
+          "initial_true_pairs": 61278
+        },
+        "notebook": {
+          "false_pairs": 220,
+          "true_pairs": 24076,
+          "initial_true_pairs": 24076
+        }
+      },
+      "eligible": true,
+      "false_pairs": 589,
+      "true_pairs": 85354
+    },
+    "witness-support": {
+      "categories": {
+        "camera": {
+          "false_pairs": 369,
+          "true_pairs": 61020,
+          "initial_true_pairs": 61278
+        },
+        "notebook": {
+          "false_pairs": 220,
+          "true_pairs": 24076,
+          "initial_true_pairs": 24076
+        }
+      },
+      "eligible": true,
+      "false_pairs": 589,
+      "true_pairs": 85096
+    }
+  },
+  "input_sha256": {
+    "reports\\repair-v2-development-camera.json": "ee15334549e935a2d64af8830bbc3ac2d82a07fc5759e9b6f3f7c12b8957b4f5",
+    "reports\\repair-v2-development-notebook.json": "31898d4c0b4cb6fdb998919808edf17875128a02e538752e9816ac3fc932ac48"
+  },
+  "selection_rule": "reports/repair-protocol-v2.json; no evaluation seeds observed"
+}
