@@ -1,0 +1,8 @@
+{
+  "source": "data\\alaska\\test.jsonl",
+  "source_sha256": "77f351485882ae070286f3b351e0684406b5401df217acbe7f0f4e6b098b78ac",
+  "prepared_sha256": "c89b9fd177ab2d76aeaaa8ade149e8db5adc654924369b2d8c879588617f9b20",
+  "records": 1724,
+  "entities": 174,
+  "scope": "Existing entity-disjoint ALASKA monitor test partition; not used for repair selection. Earlier graph studies used this dataset, so this is transfer across repair domains, not an untouched dataset."
+}

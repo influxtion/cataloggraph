@@ -1,0 +1,83 @@
+{
+  "version": 2,
+  "status": "Development revision: alternative questions must have edge-disjoint side paths; naive overlapping witnesses caused incorrect splits. No evaluation outcomes observed.",
+  "initial": "512 judgments, at most 512 revealed native INT8 scores, same standard candidates and targeted coverage queue as repair-v2. All audit methods share each initial state.",
+  "budget": 96,
+  "rate": 0.03,
+  "noise": {
+    "independent": "Each reviewer has independent 3% error, persistent per reviewer and pair.",
+    "pair-shared": "2% of pair contents have a shared persistent misconception across ALL reviewers including the initial reviewer. Otherwise independent error probability (0.03-0.02)/(1-0.02).",
+    "source-shared": "2% of unordered source pairs have a shared persistent misconception across ALL reviewers and listings including the initial reviewer. Otherwise independent error probability (0.03-0.02)/(1-0.02)."
+  },
+  "development": {
+    "categories": [
+      "camera",
+      "notebook"
+    ],
+    "seeds": [
+      601,
+      607,
+      613,
+      617,
+      619
+    ]
+  },
+  "evaluation": {
+    "categories": [
+      "camera",
+      "notebook",
+      "monitor"
+    ],
+    "seeds": [
+      1009,
+      1013,
+      1019,
+      1021,
+      1031,
+      1033,
+      1039,
+      1049,
+      1051,
+      1061,
+      1063,
+      1069,
+      1087,
+      1091,
+      1093,
+      1097,
+      1103,
+      1109,
+      1117,
+      1123
+    ]
+  },
+  "rankings": [
+    "impact",
+    "risk",
+    "score",
+    "witness-risk",
+    "support-risk",
+    "witness-support"
+  ],
+  "strategies": [
+    "triple",
+    "sequential",
+    "diverse"
+  ],
+  "triple": "Existing three-vote majority on the original bridge, 32 bridge audits at budget 96.",
+  "sequential": "One original-pair vote; stop if same. If different, request two further original-pair votes, split only if at least two of all three say different. Never overspend.",
+  "diverse": "Sequential confirmation with two distinct-content alternative questions whose forest paths intersect only at the target bridge, followed by the original pair. Prefer distinct source pairs. If two independent alternatives do not exist, use the original pair first and available alternatives for confirmation. No label access.",
+  "selection": "Freeze one baseline from all triple/sequential x rankings, and one diverse policy using development only. Require >=95% initial true-pair retention in every category/noise cell. Minimize equal-cell mean remaining false-pair fraction (zero-initial cells contribute zero), then pooled remaining false pairs, then name. Preserve all development candidates. If none eligible, record failure and revise only development protocol before evaluation.",
+  "promotion": "For each noise mode, pooled evaluation false pairs must improve over the frozen strongest baseline with positive lower paired 95% bootstrap bound across category-seed trials; >=95% true-pair retention in each category/noise cell. Report per-category intervals and comparisons with every baseline, including per-cell post-hoc strongest baseline. No cross-domain claim if any category worsens in pooled false pairs. Holm correction for three primary noise-mode superiority tests. No retuning on evaluation.",
+  "metrics": [
+    "false pairs",
+    "true pairs",
+    "true-pair retention",
+    "contaminated groups",
+    "judgments",
+    "audited bridges",
+    "distinct pair contents",
+    "distinct source pairs"
+  ],
+  "limits": "Synthetic error mechanisms are stress models, not measured human behavior. Source-wide misconceptions may be impossible to resolve without external evidence. Monitor has appeared in earlier graph studies but is not used to select this repair policy. No claims of novel crowd-resolution theory or superiority over PERC without an implementation comparison."
+}
