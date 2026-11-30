@@ -1,0 +1,4725 @@
+{
+  "protocol_sha256": "4d819b162a7a90b124e8801c68d066083c32c1c1fddc05a66d632942b7fc06a9",
+  "baseline": "identifier-impact/diverse",
+  "candidate": "identifier-impact/strict3",
+  "strongest_unconstrained_baseline": "identifier-impact/diverse",
+  "proceed_to_evaluation": true,
+  "input_sha256": {
+    "reports/repair-veto-development-camera.json": "4c19ee746bb6c505982d0aca68641ec222b82519a397ca5442b715053d06ea32",
+    "reports/repair-veto-development-notebook.json": "067eae094b25e209f871155ae7566f077a7c0eefe01cfa9f720621f750306826"
+  },
+  "development": {
+    "balanced-impact/confirmed": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 468
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 363,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.5299270072992701,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/independent": {
+          "true_pairs": 25331,
+          "false_pairs": 384,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 0.9998815820636299,
+          "false_fraction": 0.11541929666366095,
+          "worst_seed_retention": 0.9994377811094453,
+          "judgments": 465
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1945,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.897140221402214,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 372,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.589540412044374,
+          "worst_seed_retention": 1.0,
+          "judgments": 467
+        }
+      },
+      "pooled": {
+        "true_pairs": 259690,
+        "false_pairs": 3162,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.999988447898095,
+        "false_fraction": 0.457663916630482,
+        "worst_seed_retention": 0.9994377811094453,
+        "judgments": 2795
+      },
+      "eligible": true,
+      "selection_score": 0.6886711562349199
+    },
+    "balanced-impact/diverse": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 466
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 3,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.004379562043795621,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 797,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.2395551547941088,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 241,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.11116236162361623,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24631,
+          "false_pairs": 325,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 0.9998376293890806,
+          "false_fraction": 0.5150554675118859,
+          "worst_seed_retention": 0.9990927647992742,
+          "judgments": 465
+        }
+      },
+      "pooled": {
+        "true_pairs": 259689,
+        "false_pairs": 1464,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.99998459719746,
+        "false_fraction": 0.21189752496743378,
+        "worst_seed_retention": 0.9990927647992742,
+        "judgments": 2791
+      },
+      "eligible": true,
+      "selection_score": 0.4783587576622344
+    },
+    "balanced-impact/sequential": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61640,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 0.9998540122305309,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 0.9992731971250909,
+          "judgments": 473
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 363,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.5299270072992701,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25331,
+          "false_pairs": 384,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 0.9998815820636299,
+          "false_fraction": 0.11541929666366095,
+          "worst_seed_retention": 0.9994377811094453,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24379,
+          "false_pairs": 1927,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 0.9997539470986262,
+          "false_fraction": 0.8888376383763837,
+          "worst_seed_retention": 0.9987105093488072,
+          "judgments": 472
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 372,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.589540412044374,
+          "worst_seed_retention": 1.0,
+          "judgments": 471
+        }
+      },
+      "pooled": {
+        "true_pairs": 259675,
+        "false_pairs": 3144,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.9999306873885704,
+        "false_fraction": 0.4550586191923578,
+        "worst_seed_retention": 0.9987105093488072,
+        "judgments": 2826
+      },
+      "eligible": true,
+      "selection_score": 0.6872873923972814
+    },
+    "balanced-impact/strict2": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61601,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 0.9992213985628315,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 0.9961237180004845,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 59842,
+          "false_pairs": 3,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 0.9787700359829898,
+          "false_fraction": 0.004379562043795621,
+          "worst_seed_retention": 0.8915984633372307,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62526,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 0.9996163069544365,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 0.9980617024713293,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25284,
+          "false_pairs": 642,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 0.998026367727165,
+          "false_fraction": 0.19296663660955815,
+          "worst_seed_retention": 0.9908777620109467,
+          "judgments": 471
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24382,
+          "false_pairs": 238,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 0.9998769735493132,
+          "false_fraction": 0.10977859778597786,
+          "worst_seed_retention": 0.9993552546744036,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24613,
+          "false_pairs": 310,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 0.9991069616399432,
+          "false_fraction": 0.49128367670364503,
+          "worst_seed_retention": 0.9950102063960081,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 258248,
+        "false_pairs": 1291,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.9944357375824531,
+        "false_fraction": 0.18685772181212912,
+        "worst_seed_retention": 0.8915984633372307,
+        "judgments": 2821
+      },
+      "eligible": false,
+      "selection_score": 0.4664014121904961
+    },
+    "balanced-impact/strict3": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 3,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.004379562043795621,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 795,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.23895401262398558,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 241,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.11116236162361623,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24631,
+          "false_pairs": 325,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 0.9998376293890806,
+          "false_fraction": 0.5150554675118859,
+          "worst_seed_retention": 0.9990927647992742,
+          "judgments": 471
+        }
+      },
+      "pooled": {
+        "true_pairs": 259689,
+        "false_pairs": 1462,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.99998459719746,
+        "false_fraction": 0.21160804747430886,
+        "worst_seed_retention": 0.9990927647992742,
+        "judgments": 2821
+      },
+      "eligible": true,
+      "selection_score": 0.4782585673005472
+    },
+    "balanced-impact/strict4": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 363,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.5299270072992701,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 795,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.23895401262398558,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1927,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8888376383763837,
+          "worst_seed_retention": 1.0,
+          "judgments": 466
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 372,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.589540412044374,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 3555,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.5145462440295268,
+        "worst_seed_retention": 1.0,
+        "judgments": 2791
+      },
+      "eligible": true,
+      "selection_score": 0.7078765117240023
+    },
+    "balanced-impact/triple": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/independent": {
+          "true_pairs": 25331,
+          "false_pairs": 1583,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 0.9998815820636299,
+          "false_fraction": 0.4758040276525398,
+          "worst_seed_retention": 0.9994377811094453,
+          "judgments": 480
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1947,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8980627306273062,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 631,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        }
+      },
+      "pooled": {
+        "true_pairs": 259690,
+        "false_pairs": 4944,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.999988447898095,
+        "false_fraction": 0.7155883630047764,
+        "worst_seed_retention": 0.9994377811094453,
+        "judgments": 2880
+      },
+      "eligible": true,
+      "selection_score": 0.8956444597133078
+    },
+    "balanced-impact/unanimous": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 363,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.5299270072992701,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25331,
+          "false_pairs": 672,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 0.9998815820636299,
+          "false_fraction": 0.20198376916140667,
+          "worst_seed_retention": 0.9994377811094453,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1927,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8888376383763837,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 372,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.589540412044374,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259690,
+        "false_pairs": 3432,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.999988447898095,
+        "false_fraction": 0.49674337820234477,
+        "worst_seed_retention": 0.9994377811094453,
+        "judgments": 2820
+      },
+      "eligible": true,
+      "selection_score": 0.7017148044802392
+    },
+    "balanced-impact/veto3": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 3,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.004379562043795621,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 795,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.23895401262398558,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 259,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.1194649446494465,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24631,
+          "false_pairs": 325,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 0.9998376293890806,
+          "false_fraction": 0.5150554675118859,
+          "worst_seed_retention": 0.9990927647992742,
+          "judgments": 471
+        }
+      },
+      "pooled": {
+        "true_pairs": 259689,
+        "false_pairs": 1480,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.99998459719746,
+        "false_fraction": 0.21421334491243305,
+        "worst_seed_retention": 0.9990927647992742,
+        "judgments": 2821
+      },
+      "eligible": true,
+      "selection_score": 0.4796423311381856
+    },
+    "identifier-impact/confirmed": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 46,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 0.5822784810126582,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 363,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.5299270072992701,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 145,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.04358280733393448,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1947,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8980627306273062,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 286,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.4532488114104596,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 2806,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.4061369228542481,
+        "worst_seed_retention": 1.0,
+        "judgments": 2790
+      },
+      "eligible": true,
+      "selection_score": 0.5845166396139381
+    },
+    "identifier-impact/diverse": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 46,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 0.5822784810126582,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 3,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.004379562043795621,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 626,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.18815749924857228,
+          "worst_seed_retention": 1.0,
+          "judgments": 467
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 117,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.05396678966789668,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 286,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.4532488114104596,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 1097,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.15877840497901288,
+        "worst_seed_retention": 1.0,
+        "judgments": 2792
+      },
+      "eligible": true,
+      "selection_score": 0.3803385238972304
+    },
+    "identifier-impact/sequential": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 46,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 0.5822784810126582,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 363,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.5299270072992701,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62157,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 0.9937170263788969,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 0.9687971417229059,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25250,
+          "false_pairs": 145,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 0.9966842977816374,
+          "false_fraction": 0.04358280733393448,
+          "worst_seed_retention": 0.9834221432800474,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1947,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8980627306273062,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 286,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.4532488114104596,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259216,
+        "false_pairs": 2806,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.9981632157971143,
+        "false_fraction": 0.4061369228542481,
+        "worst_seed_retention": 0.9687971417229059,
+        "judgments": 2820
+      },
+      "eligible": false,
+      "selection_score": 0.5845166396139381
+    },
+    "identifier-impact/strict2": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61019,
+          "false_pairs": 46,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 0.9897808561371636,
+          "false_fraction": 0.5822784810126582,
+          "worst_seed_retention": 0.9477395271671506,
+          "judgments": 471
+        },
+        "camera/pair-shared": {
+          "true_pairs": 59842,
+          "false_pairs": 3,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 0.9787700359829898,
+          "false_fraction": 0.004379562043795621,
+          "worst_seed_retention": 0.8915984633372307,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 541,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.16260895701833483,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 117,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.05396678966789668,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 286,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.4532488114104596,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 257765,
+        "false_pairs": 1012,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.9925758491757575,
+        "false_fraction": 0.14647561152120422,
+        "worst_seed_retention": 0.8915984633372307,
+        "judgments": 2821
+      },
+      "eligible": false,
+      "selection_score": 0.37608043352552417
+    },
+    "identifier-impact/strict3": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 46,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 0.5822784810126582,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 3,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.004379562043795621,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 541,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.16260895701833483,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 117,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.05396678966789668,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 286,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.4532488114104596,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 1012,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.14647561152120422,
+        "worst_seed_retention": 1.0,
+        "judgments": 2820
+      },
+      "eligible": true,
+      "selection_score": 0.37608043352552417
+    },
+    "identifier-impact/strict4": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 46,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 0.5822784810126582,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 363,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.5299270072992701,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 541,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.16260895701833483,
+          "worst_seed_retention": 1.0,
+          "judgments": 466
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1947,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8980627306273062,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 286,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.4532488114104596,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 3202,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.4634534664929802,
+        "worst_seed_retention": 1.0,
+        "judgments": 2791
+      },
+      "eligible": true,
+      "selection_score": 0.6043543312280047
+    },
+    "identifier-impact/triple": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 46,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 0.5822784810126582,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 577,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.17342951608055304,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 2168,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 545,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.8637083993660856,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 4040,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.5847445361123172,
+        "worst_seed_retention": 1.0,
+        "judgments": 2880
+      },
+      "eligible": true,
+      "selection_score": 0.7699027327432161
+    },
+    "identifier-impact/unanimous": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 46,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 0.5822784810126582,
+          "worst_seed_retention": 1.0,
+          "judgments": 471
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 363,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.5299270072992701,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 377,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.11331529906822964,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1947,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8980627306273062,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 286,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.4532488114104596,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 3038,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.4397163120567376,
+        "worst_seed_retention": 1.0,
+        "judgments": 2821
+      },
+      "eligible": true,
+      "selection_score": 0.596138721569654
+    },
+    "identifier-impact/veto3": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 46,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 0.5822784810126582,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 3,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.004379562043795621,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 541,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.16260895701833483,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 117,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.05396678966789668,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 286,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.4532488114104596,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 1012,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.14647561152120422,
+        "worst_seed_retention": 1.0,
+        "judgments": 2820
+      },
+      "eligible": true,
+      "selection_score": 0.37608043352552417
+    },
+    "impact/confirmed": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 363,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.5299270072992701,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 145,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.04358280733393448,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1947,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8980627306273062,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 286,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.4532488114104596,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 2839,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.41091330149080907,
+        "worst_seed_retention": 1.0,
+        "judgments": 2790
+      },
+      "eligible": true,
+      "selection_score": 0.6541368927784951
+    },
+    "impact/diverse": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 3,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.004379562043795621,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 541,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.16260895701833483,
+          "worst_seed_retention": 1.0,
+          "judgments": 466
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 117,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.05396678966789668,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 286,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.4532488114104596,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 1045,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.15125199015776522,
+        "worst_seed_retention": 1.0,
+        "judgments": 2791
+      },
+      "eligible": true,
+      "selection_score": 0.44570068669008117
+    },
+    "impact/sequential": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61520,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 0.9979075086376097,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 0.9895824921263022,
+          "judgments": 472
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 363,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.5299270072992701,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62157,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 0.9937170263788969,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 0.9687971417229059,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25250,
+          "false_pairs": 145,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 0.9966842977816374,
+          "false_fraction": 0.04358280733393448,
+          "worst_seed_retention": 0.9834221432800474,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1947,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8980627306273062,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 286,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.4532488114104596,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259087,
+        "false_pairs": 2839,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.9976664754152018,
+        "false_fraction": 0.41091330149080907,
+        "worst_seed_retention": 0.9687971417229059,
+        "judgments": 2822
+      },
+      "eligible": false,
+      "selection_score": 0.6541368927784951
+    },
+    "impact/triple": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 577,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.17342951608055304,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 2168,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 372,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.589540412044374,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 3900,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.5644811115935736,
+        "worst_seed_retention": 1.0,
+        "judgments": 2880
+      },
+      "eligible": true,
+      "selection_score": 0.7938283213541545
+    },
+    "impact/unanimous": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 363,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.5299270072992701,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 377,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.11331529906822964,
+          "worst_seed_retention": 1.0,
+          "judgments": 471
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1947,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8980627306273062,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 286,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.4532488114104596,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 3071,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.4444926906932986,
+        "worst_seed_retention": 1.0,
+        "judgments": 2821
+      },
+      "eligible": true,
+      "selection_score": 0.665758974734211
+    },
+    "relative-impact/confirmed": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 466
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 466
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 3321,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.9981965734896303,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 2162,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.9972324723247232,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 631,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 6897,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.9982631350412505,
+        "worst_seed_retention": 1.0,
+        "judgments": 2792
+      },
+      "eligible": true,
+      "selection_score": 0.9992381743023921
+    },
+    "relative-impact/diverse": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 467
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 3321,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.9981965734896303,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 2162,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.9972324723247232,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 631,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 466
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 6897,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.9982631350412505,
+        "worst_seed_retention": 1.0,
+        "judgments": 2793
+      },
+      "eligible": true,
+      "selection_score": 0.9992381743023921
+    },
+    "relative-impact/sequential": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 3321,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.9981965734896303,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24378,
+          "false_pairs": 2162,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 0.9997129382817306,
+          "false_fraction": 0.9972324723247232,
+          "worst_seed_retention": 0.9984955942402751,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 631,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259686,
+        "false_pairs": 6897,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.9999730450955552,
+        "false_fraction": 0.9982631350412505,
+        "worst_seed_retention": 0.9984955942402751,
+        "judgments": 2820
+      },
+      "eligible": true,
+      "selection_score": 0.9992381743023921
+    },
+    "relative-impact/triple": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 3326,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.9996994289149383,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 2165,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.9986162361623616,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 631,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 6905,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.9994210450137502,
+        "worst_seed_retention": 1.0,
+        "judgments": 2880
+      },
+      "eligible": true,
+      "selection_score": 0.9997192775128833
+    },
+    "relative-impact/unanimous": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 471
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 3321,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.9981965734896303,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 2162,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.9972324723247232,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 631,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 6897,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.9982631350412505,
+        "worst_seed_retention": 1.0,
+        "judgments": 2821
+      },
+      "eligible": true,
+      "selection_score": 0.9992381743023921
+    },
+    "relative-risk/confirmed": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 1507,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.4529606251878569,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1927,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8888376383763837,
+          "worst_seed_retention": 1.0,
+          "judgments": 466
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 628,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.9952456418383518,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 4845,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.7012592270950934,
+        "worst_seed_retention": 1.0,
+        "judgments": 2791
+      },
+      "eligible": true,
+      "selection_score": 0.8895073175670988
+    },
+    "relative-risk/diverse": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 2307,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.6934174932371506,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1927,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8888376383763837,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 628,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.9952456418383518,
+          "worst_seed_retention": 1.0,
+          "judgments": 466
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 5645,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.8170502243450571,
+        "worst_seed_retention": 1.0,
+        "judgments": 2791
+      },
+      "eligible": true,
+      "selection_score": 0.9295834622419811
+    },
+    "relative-risk/sequential": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 472
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 1507,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.4529606251878569,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24378,
+          "false_pairs": 1927,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 0.9997129382817306,
+          "false_fraction": 0.8888376383763837,
+          "worst_seed_retention": 0.9984955942402751,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 628,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.9952456418383518,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259686,
+        "false_pairs": 4845,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.9999730450955552,
+        "false_fraction": 0.7012592270950934,
+        "worst_seed_retention": 0.9984955942402751,
+        "judgments": 2822
+      },
+      "eligible": true,
+      "selection_score": 0.8895073175670988
+    },
+    "relative-risk/triple": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 3326,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.9996994289149383,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 2167,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.9995387453874539,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 631,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 6907,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.9997105225068751,
+        "worst_seed_retention": 1.0,
+        "judgments": 2880
+      },
+      "eligible": true,
+      "selection_score": 0.9998730290503987
+    },
+    "relative-risk/unanimous": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 471
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 1507,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.4529606251878569,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1927,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8888376383763837,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 628,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.9952456418383518,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 4845,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.7012592270950934,
+        "worst_seed_retention": 1.0,
+        "judgments": 2821
+      },
+      "eligible": true,
+      "selection_score": 0.8895073175670988
+    },
+    "risk/confirmed": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 931,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.2798316801923655,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1884,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8690036900369004,
+          "worst_seed_retention": 1.0,
+          "judgments": 467
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 545,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.8637083993660856,
+          "worst_seed_retention": 1.0,
+          "judgments": 467
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 4143,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.5996526270082501,
+        "worst_seed_retention": 1.0,
+        "judgments": 2794
+      },
+      "eligible": true,
+      "selection_score": 0.8354239615992253
+    },
+    "risk/diverse": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 466
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 939,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.2822362488728584,
+          "worst_seed_retention": 1.0,
+          "judgments": 468
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1038,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.47878228782287824,
+          "worst_seed_retention": 1.0,
+          "judgments": 469
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 545,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.8637083993660856,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 3305,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.478361557388913,
+        "worst_seed_retention": 1.0,
+        "judgments": 2798
+      },
+      "eligible": true,
+      "selection_score": 0.7707878226769704
+    },
+    "risk/sequential": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61520,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 0.9979075086376097,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 0.9895824921263022,
+          "judgments": 472
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62157,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 0.9937170263788969,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 0.9687971417229059,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 931,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.2798316801923655,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1884,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8690036900369004,
+          "worst_seed_retention": 1.0,
+          "judgments": 471
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 545,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.8637083993660856,
+          "worst_seed_retention": 1.0,
+          "judgments": 471
+        }
+      },
+      "pooled": {
+        "true_pairs": 259171,
+        "false_pairs": 4143,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.9979899342685402,
+        "false_fraction": 0.5996526270082501,
+        "worst_seed_retention": 0.9687971417229059,
+        "judgments": 2824
+      },
+      "eligible": false,
+      "selection_score": 0.8354239615992253
+    },
+    "risk/triple": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "camera/source-shared": {
+          "true_pairs": 62157,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 0.9937170263788969,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 0.9687971417229059,
+          "judgments": 480
+        },
+        "notebook/independent": {
+          "true_pairs": 25299,
+          "false_pairs": 1468,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 0.9986184574090156,
+          "false_fraction": 0.4412383528704539,
+          "worst_seed_retention": 0.9929049260085141,
+          "judgments": 480
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1947,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8980627306273062,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 631,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        }
+      },
+      "pooled": {
+        "true_pairs": 259265,
+        "false_pairs": 4829,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.9983519001282283,
+        "false_fraction": 0.6989434071500941,
+        "worst_seed_retention": 0.9687971417229059,
+        "judgments": 2880
+      },
+      "eligible": false,
+      "selection_score": 0.8898835139162934
+    },
+    "risk/unanimous": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 1471,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.4421400661256387,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1884,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8690036900369004,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 545,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.8637083993660856,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 4683,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.6778115501519757,
+        "worst_seed_retention": 1.0,
+        "judgments": 2820
+      },
+      "eligible": true,
+      "selection_score": 0.8624753592547708
+    },
+    "score/confirmed": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/independent": {
+          "true_pairs": 25331,
+          "false_pairs": 1449,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 0.9998815820636299,
+          "false_fraction": 0.43552750225428316,
+          "worst_seed_retention": 0.9994377811094453,
+          "judgments": 465
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1921,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.886070110701107,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 628,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.9952456418383518,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        }
+      },
+      "pooled": {
+        "true_pairs": 259690,
+        "false_pairs": 4781,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.999988447898095,
+        "false_fraction": 0.6919959473150963,
+        "worst_seed_retention": 0.9994377811094453,
+        "judgments": 2790
+      },
+      "eligible": true,
+      "selection_score": 0.8861405424656237
+    },
+    "score/diverse": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/independent": {
+          "true_pairs": 25331,
+          "false_pairs": 1449,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 0.9998815820636299,
+          "false_fraction": 0.43552750225428316,
+          "worst_seed_retention": 0.9994377811094453,
+          "judgments": 465
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1921,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.886070110701107,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 628,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.9952456418383518,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        }
+      },
+      "pooled": {
+        "true_pairs": 259690,
+        "false_pairs": 4781,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.999988447898095,
+        "false_fraction": 0.6919959473150963,
+        "worst_seed_retention": 0.9994377811094453,
+        "judgments": 2790
+      },
+      "eligible": true,
+      "selection_score": 0.8861405424656237
+    },
+    "score/sequential": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25331,
+          "false_pairs": 1449,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 0.9998815820636299,
+          "false_fraction": 0.43552750225428316,
+          "worst_seed_retention": 0.9994377811094453,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1921,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.886070110701107,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 628,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.9952456418383518,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259690,
+        "false_pairs": 4781,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.999988447898095,
+        "false_fraction": 0.6919959473150963,
+        "worst_seed_retention": 0.9994377811094453,
+        "judgments": 2820
+      },
+      "eligible": true,
+      "selection_score": 0.8861405424656237
+    },
+    "score/triple": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61635,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 0.9997729079141592,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 0.9988694177501414,
+          "judgments": 480
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/independent": {
+          "true_pairs": 25331,
+          "false_pairs": 1497,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 0.9998815820636299,
+          "false_fraction": 0.4499549143372408,
+          "worst_seed_retention": 0.9994377811094453,
+          "judgments": 480
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1925,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8879151291512916,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 631,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        }
+      },
+      "pooled": {
+        "true_pairs": 259676,
+        "false_pairs": 4836,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.9999345380892053,
+        "false_fraction": 0.6999565783760313,
+        "worst_seed_retention": 0.9988694177501414,
+        "judgments": 2880
+      },
+      "eligible": true,
+      "selection_score": 0.8896450072480887
+    },
+    "score/unanimous": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 471
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25331,
+          "false_pairs": 1449,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 0.9998815820636299,
+          "false_fraction": 0.43552750225428316,
+          "worst_seed_retention": 0.9994377811094453,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1921,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.886070110701107,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 628,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.9952456418383518,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259690,
+        "false_pairs": 4781,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.999988447898095,
+        "false_fraction": 0.6919959473150963,
+        "worst_seed_retention": 0.9994377811094453,
+        "judgments": 2821
+      },
+      "eligible": true,
+      "selection_score": 0.8861405424656237
+    },
+    "support-risk/confirmed": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 89,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.02675082657048392,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 2131,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.9829335793357934,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 250,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.39619651347068147,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 3253,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.47083514256766534,
+        "worst_seed_retention": 1.0,
+        "judgments": 2790
+      },
+      "eligible": true,
+      "selection_score": 0.7343134865628266
+    },
+    "support-risk/diverse": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 466
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 485,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.14577697625488428,
+          "worst_seed_retention": 1.0,
+          "judgments": 467
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 301,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.13883763837638377,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 226,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.358161648177496,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 1795,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.25980605007960633,
+        "worst_seed_retention": 1.0,
+        "judgments": 2793
+      },
+      "eligible": true,
+      "selection_score": 0.607129377134794
+    },
+    "support-risk/sequential": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 472
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62157,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 0.9937170263788969,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 0.9687971417229059,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25250,
+          "false_pairs": 89,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 0.9966842977816374,
+          "false_fraction": 0.02675082657048392,
+          "worst_seed_retention": 0.9834221432800474,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 2131,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.9829335793357934,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 250,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.39619651347068147,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259216,
+        "false_pairs": 3253,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.9981632157971143,
+        "false_fraction": 0.47083514256766534,
+        "worst_seed_retention": 0.9687971417229059,
+        "judgments": 2822
+      },
+      "eligible": false,
+      "selection_score": 0.7343134865628266
+    },
+    "support-risk/strict2": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61019,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 0.9897808561371636,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 0.9477395271671506,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 59842,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 0.9787700359829898,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 0.8915984633372307,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 485,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.14577697625488428,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24218,
+          "false_pairs": 301,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 0.9931515275784294,
+          "false_fraction": 0.13883763837638377,
+          "worst_seed_retention": 0.9672677381419051,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 226,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.358161648177496,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 257598,
+        "false_pairs": 1795,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.9919327821697158,
+        "false_fraction": 0.25980605007960633,
+        "worst_seed_retention": 0.8915984633372307,
+        "judgments": 2820
+      },
+      "eligible": false,
+      "selection_score": 0.607129377134794
+    },
+    "support-risk/strict3": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 485,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.14577697625488428,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 301,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.13883763837638377,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 226,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.358161648177496,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 1795,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.25980605007960633,
+        "worst_seed_retention": 1.0,
+        "judgments": 2820
+      },
+      "eligible": true,
+      "selection_score": 0.607129377134794
+    },
+    "support-risk/strict4": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 485,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.14577697625488428,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 2131,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.9829335793357934,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 250,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.39619651347068147,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 3649,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.5281516862063974,
+        "worst_seed_retention": 1.0,
+        "judgments": 2790
+      },
+      "eligible": true,
+      "selection_score": 0.7541511781768931
+    },
+    "support-risk/triple": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 377,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.11331529906822964,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 2168,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 372,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.589540412044374,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 3700,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.5355333622810826,
+        "worst_seed_retention": 1.0,
+        "judgments": 2880
+      },
+      "eligible": true,
+      "selection_score": 0.783809285185434
+    },
+    "support-risk/unanimous": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 377,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.11331529906822964,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 2131,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.9829335793357934,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 250,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.39619651347068147,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 3541,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.5125199015776524,
+        "worst_seed_retention": 1.0,
+        "judgments": 2820
+      },
+      "eligible": true,
+      "selection_score": 0.7487408986457842
+    },
+    "support-risk/veto3": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 485,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.14577697625488428,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 301,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.13883763837638377,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 226,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.358161648177496,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 1795,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.25980605007960633,
+        "worst_seed_retention": 1.0,
+        "judgments": 2820
+      },
+      "eligible": true,
+      "selection_score": 0.607129377134794
+    },
+    "witness-risk/confirmed": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 363,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.5299270072992701,
+          "worst_seed_retention": 1.0,
+          "judgments": 466
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 289,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.08686504358280733,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1947,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8980627306273062,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 372,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.589540412044374,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 3069,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.4442032132001737,
+        "worst_seed_retention": 1.0,
+        "judgments": 2791
+      },
+      "eligible": true,
+      "selection_score": 0.6840658655922929
+    },
+    "witness-risk/diverse": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 3,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.004379562043795621,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 685,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.2058911932672077,
+          "worst_seed_retention": 1.0,
+          "judgments": 467
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 261,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.12038745387453874,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 372,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.589540412044374,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 1419,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.2053842813721233,
+        "worst_seed_retention": 1.0,
+        "judgments": 2792
+      },
+      "eligible": true,
+      "selection_score": 0.48669977020498606
+    },
+    "witness-risk/sequential": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 472
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 363,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.5299270072992701,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62157,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 0.9937170263788969,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 0.9687971417229059,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25250,
+          "false_pairs": 289,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 0.9966842977816374,
+          "false_fraction": 0.08686504358280733,
+          "worst_seed_retention": 0.9834221432800474,
+          "judgments": 471
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1947,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8980627306273062,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 372,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.589540412044374,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259216,
+        "false_pairs": 3069,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.9981632157971143,
+        "false_fraction": 0.4442032132001737,
+        "worst_seed_retention": 0.9687971417229059,
+        "judgments": 2823
+      },
+      "eligible": false,
+      "selection_score": 0.6840658655922929
+    },
+    "witness-risk/triple": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 973,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.2924556657649534,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 2168,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 372,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.589540412044374,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 4296,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.6217976552323057,
+        "worst_seed_retention": 1.0,
+        "judgments": 2880
+      },
+      "eligible": true,
+      "selection_score": 0.8136660129682212
+    },
+    "witness-risk/unanimous": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 363,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.5299270072992701,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 521,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.1565975353171025,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1947,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8980627306273062,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 372,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.589540412044374,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 3301,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.4777826024026632,
+        "worst_seed_retention": 1.0,
+        "judgments": 2820
+      },
+      "eligible": true,
+      "selection_score": 0.6956879475480088
+    },
+    "witness-support/confirmed": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 363,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.5299270072992701,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 233,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.07003306281935678,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1910,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8809963099630996,
+          "worst_seed_retention": 1.0,
+          "judgments": 466
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 336,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.5324881141045958,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 2940,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.425531914893617,
+        "worst_seed_retention": 1.0,
+        "judgments": 2791
+      },
+      "eligible": true,
+      "selection_score": 0.6689074156977205
+    },
+    "witness-support/diverse": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 3,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.004379562043795621,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 466
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 629,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.18905921250375715,
+          "worst_seed_retention": 1.0,
+          "judgments": 467
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 445,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.20525830258302583,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 336,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.5324881141045958,
+          "worst_seed_retention": 1.0,
+          "judgments": 465
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 1511,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.21870024605586916,
+        "worst_seed_retention": 1.0,
+        "judgments": 2798
+      },
+      "eligible": true,
+      "selection_score": 0.4885308652058624
+    },
+    "witness-support/sequential": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 363,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.5299270072992701,
+          "worst_seed_retention": 1.0,
+          "judgments": 472
+        },
+        "camera/source-shared": {
+          "true_pairs": 62157,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 0.9937170263788969,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 0.9687971417229059,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25250,
+          "false_pairs": 233,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 0.9966842977816374,
+          "false_fraction": 0.07003306281935678,
+          "worst_seed_retention": 0.9834221432800474,
+          "judgments": 471
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1910,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8809963099630996,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 336,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.5324881141045958,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259216,
+        "false_pairs": 2940,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 0.9981632157971143,
+        "false_fraction": 0.425531914893617,
+        "worst_seed_retention": 0.9687971417229059,
+        "judgments": 2823
+      },
+      "eligible": false,
+      "selection_score": 0.6689074156977205
+    },
+    "witness-support/triple": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 685,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 521,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.1565975353171025,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 2168,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 372,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.589540412044374,
+          "worst_seed_retention": 1.0,
+          "judgments": 480
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 3844,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.5563757417860762,
+        "worst_seed_retention": 1.0,
+        "judgments": 2880
+      },
+      "eligible": true,
+      "selection_score": 0.7910229912269128
+    },
+    "witness-support/unanimous": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 61649,
+          "false_pairs": 79,
+          "initial_true_pairs": 61649,
+          "initial_false_pairs": 79,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "camera/pair-shared": {
+          "true_pairs": 61140,
+          "false_pairs": 363,
+          "initial_true_pairs": 61140,
+          "initial_false_pairs": 685,
+          "true_retention": 1.0,
+          "false_fraction": 0.5299270072992701,
+          "worst_seed_retention": 1.0,
+          "judgments": 471
+        },
+        "camera/source-shared": {
+          "true_pairs": 62550,
+          "false_pairs": 19,
+          "initial_true_pairs": 62550,
+          "initial_false_pairs": 19,
+          "true_retention": 1.0,
+          "false_fraction": 1.0,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/independent": {
+          "true_pairs": 25334,
+          "false_pairs": 521,
+          "initial_true_pairs": 25334,
+          "initial_false_pairs": 3327,
+          "true_retention": 1.0,
+          "false_fraction": 0.1565975353171025,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 24385,
+          "false_pairs": 1910,
+          "initial_true_pairs": 24385,
+          "initial_false_pairs": 2168,
+          "true_retention": 1.0,
+          "false_fraction": 0.8809963099630996,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        },
+        "notebook/source-shared": {
+          "true_pairs": 24635,
+          "false_pairs": 336,
+          "initial_true_pairs": 24635,
+          "initial_false_pairs": 631,
+          "true_retention": 1.0,
+          "false_fraction": 0.5324881141045958,
+          "worst_seed_retention": 1.0,
+          "judgments": 470
+        }
+      },
+      "pooled": {
+        "true_pairs": 259693,
+        "false_pairs": 3228,
+        "initial_true_pairs": 259693,
+        "initial_false_pairs": 6909,
+        "true_retention": 1.0,
+        "false_fraction": 0.467216673903604,
+        "worst_seed_retention": 1.0,
+        "judgments": 2821
+      },
+      "eligible": true,
+      "selection_score": 0.6833348277806781
+    }
+  }
+}
