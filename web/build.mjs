@@ -8,6 +8,8 @@ await copyFile('src/code-bridges.js','dist/code-bridges.js');
 await copyFile('src/review-policy.js','dist/review-policy.js');
 await copyFile('src/group-audit.js','dist/group-audit.js');
 await copyFile('src/audit-paths.js','dist/audit-paths.js');
+await copyFile('src/audit-challenges-v3.js','dist/audit-challenges-v3.js');
+await copyFile('src/repair-policy.js','dist/repair-policy.js');
 await copyFile('src/audit-worker.js','dist/audit-worker.js');
 await copyFile('src/gate.js','dist/gate.js');
 await copyFile('src/triage.js','dist/triage.js');

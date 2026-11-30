@@ -6,3 +6,5 @@
 .audit-panel{margin:24px 0;padding:24px;background:var(--paper,#fff);border:1px solid #dce5e1;border-radius:16px}.audit-row{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:16px 0;border-top:1px solid #dce5e1}.audit-row>div{min-width:0}.audit-row p{overflow-wrap:anywhere;margin:8px 0}.audit-row button{flex-shrink:0}.audit-dialog-body{padding:24px}.audit-dialog-body .dialog-actions{flex-wrap:wrap}.audit-dialog-body details{margin-top:16px}.audit-dialog-body .description{max-height:160px;overflow:auto}#audit-dialog{max-width:1000px;width:calc(100% - 32px);max-height:90vh;overflow:auto}@media(max-width:700px){.audit-row{align-items:flex-start;flex-direction:column}.audit-panel .section-head{flex-wrap:wrap;gap:12px}.audit-dialog-body{padding:12px}}
 
 .review-order{grid-template-columns:minmax(0,1fr)}.review-order select{width:100%;min-width:0}
+
+.audit-crosscheck{margin-top:1.5rem;border-top:1px solid var(--line,#d5dce4);padding-top:1rem}.audit-crosscheck .cards{margin:1rem 0}.audit-crosscheck .dialog-actions{flex-wrap:wrap}

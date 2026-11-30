@@ -1,0 +1,22 @@
+{
+  "verified_at_utc": "2026-11-30T08:13:30.850246+00:00",
+  "surface": "Actual in-app browser on local production build, desktop and 390x844 viewport",
+  "cases": [
+    "30-row real sample imported through UI",
+    "Four reviewed pairs formed a five-listing star",
+    "Three disjoint alternative listing questions shown",
+    "Different/same/different required fourth original-pair confirmation",
+    "Fourth different answer recommended inspection but did not mutate graph",
+    "Manual split produced four-listing group; undo restored five-listing group",
+    "First same answer stopped without recommending a split",
+    "All four temporary review decisions undone"
+  ],
+  "mobile": {
+    "document_client_width": 375,
+    "document_scroll_width": 375,
+    "dialog_client_width": 326,
+    "dialog_scroll_width": 326
+  },
+  "console_errors": 0,
+  "limitations": "UI choices were deliberately exercised for control-flow testing; this is not an accuracy study or independent-human evaluation."
+}

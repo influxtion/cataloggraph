@@ -22,6 +22,10 @@ def aggregate(method,rows):
     itp=sum(t['initial']['true_pairs'] for t in rows);ifp=sum(t['initial']['false_pairs'] for t in rows)
     return {'true_pairs':tp,'false_pairs':fp,'initial_true_pairs':itp,'initial_false_pairs':ifp,
             'true_retention':tp/max(1,itp),'false_fraction':fp/max(1,ifp),
+            'macro_entity_retention':sum(t['methods'][method]['macro_entity_recall'] for t in rows)/max(1e-12,sum(t['initial']['macro_entity_recall'] for t in rows)),
+            'worst_seed_true_retention':min(t['methods'][method]['true_pairs']/max(1,t['initial']['true_pairs']) for t in rows),
+            'seeds_below_95pct_retention':sum(t['methods'][method]['true_pairs']<.95*t['initial']['true_pairs'] for t in rows),
+            'seeds_with_no_remaining_false_pairs':sum(t['methods'][method]['false_pairs']==0 for t in rows),
             'judgments':sum(t['methods'][method]['judgments'] for t in rows),
             'audited_bridges':sum(t['methods'][method]['audited_bridges'] for t in rows)}
 
@@ -58,7 +62,9 @@ def comparison(rows,other=baseline,seed=20261130):
             'fewer_false_pairs':observed,'relative_reduction':observed/max(1,b['false_pairs']),
             'paired_sum_ci95':[float(x) for x in np.percentile(boot,[2.5,97.5])],
             'one_sided_p':float((1+np.count_nonzero(null>=observed))/10001),
-            'candidate_true_retention':a['true_retention'],'baseline_true_retention':b['true_retention']}
+            'candidate_true_retention':a['true_retention'],'baseline_true_retention':b['true_retention'],
+            'candidate_macro_entity_retention':a['macro_entity_retention'],'baseline_macro_entity_retention':b['macro_entity_retention'],
+            'candidate_worst_seed_retention':a['worst_seed_true_retention'],'candidate_low_retention_seeds':a['seeds_below_95pct_retention']}
 
 by_noise={m:comparison([t for t in trials if t['mode']==m]) for m in protocol['noise']}
 ordered=sorted(by_noise,key=lambda m:by_noise[m]['one_sided_p']);previous=0

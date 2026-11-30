@@ -1,0 +1,11 @@
+{
+  "model": "artifacts/onnx/accurate-v2/model-int8-channel.onnx",
+  "model_sha256": "7d8b261950da45271acbd4708850ca856d3740f96754cb31b25b1b322a18aace",
+  "scores_sha256": "3012a147c54e8a32d68dbf94be685e121bb9ef69175382acdf28dfbf64b6a5a1",
+  "pairs": 13764,
+  "batch_size": 8,
+  "max_length": 160,
+  "threads": 2,
+  "provider": "CPUExecutionProvider",
+  "scope": "Actual frozen INT8 inference; each replay can reveal at most 512 cached predictions. All other predictions are inaccessible to policy functions."
+}

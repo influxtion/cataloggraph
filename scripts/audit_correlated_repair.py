@@ -35,13 +35,25 @@ def metrics(labels,decisions):
 for category in protocol[args.phase]['categories']:
     report=read(f'reports/repair-correlated-v4-{args.phase}-{category}.json')
     assert report['protocol']==protocol;assert len(report['trials'])==len(protocol[args.phase]['seeds'])*len(protocol['noise']);checks+=2
-    if args.raw:labels=read(f'experiments/repair-correlated-v4/{category}-labels.json')
+    if args.raw:
+        labels=read(f'experiments/repair-correlated-v4/{category}-labels.json')
+        source_labels=read(f'experiments/repair-correlated-v4/{category}-sources.json')
     for t in report['trials']:
         assert t['initial_neural_calls']<=512;checks+=1
         if args.raw:
             name=f"{category}-{t['mode']}-{t['seed']}";folder=f'experiments/repair-correlated-v4/{args.phase}'
             initial=read(f'{folder}/{name}.json')
             assert metrics(labels,initial['decisions'])==(t['initial']['true_pairs'],t['initial']['false_pairs'],t['initial']['contaminated_groups']);checks+=1
+            assert len(initial['scores'])==initial['calls']<=512;assert len(initial['decisions'])<=512
+            wrong=0
+            for d in initial['decisions']:
+                truth=labels[d['a']]==labels[d['b']]
+                source_key=json.dumps(sorted([source_labels[d['a']],source_labels[d['b']]]),separators=(',',':'))
+                mode=t['mode'];shared=mode!='independent' and uniform('shared-v1',category,t['seed'],mode,d['content'] if mode=='pair-shared' else source_key)<.02
+                residual=.03 if mode=='independent' else (.03-.02)/.98
+                flip=shared or uniform('residual-v1',category,t['seed'],mode,d['content'],'initial')<residual
+                assert (d['action']=='match')==(truth!=flip);wrong+=int(flip);checks+=1
+            assert wrong==initial['wrong'];checks+=3
         for method,result in t['methods'].items():
             assert result['judgments']<=96;assert result['true_pairs']<=t['initial']['true_pairs'];assert result['false_pairs']<=t['initial']['false_pairs'];checks+=3
             if not args.raw:continue
@@ -49,9 +61,26 @@ for category in protocol[args.phase]['categories']:
             decisions=[dict(d) for d in initial['decisions']];lookup={d['key']:d for d in decisions};used=0;seen=set();contents=set();sources=set()
             for item in trace:
                 assert item['key'] not in seen;seen.add(item['key']);assert lookup[item['key']]['action']=='match'
+                if strategy=='diverse':
+                    adj={k:[] for k in labels}
+                    for d in decisions:
+                        if d['action']=='match':adj[d['a']].append((d['b'],d['key']));adj[d['b']].append((d['a'],d['key']))
+                    def path(a,b):
+                        stack=[(a,[])];visited={a}
+                        while stack:
+                            u,edges=stack.pop()
+                            if u==b:return set(edges)
+                            for v,key in adj[u]:
+                                if v not in visited:visited.add(v);stack.append((v,edges+[key]))
+                        raise AssertionError('Question does not have a confirmed path')
+                    side_paths=[]
+                    for q in item['questions'][:3]:
+                        edges=path(q['a'],q['b']);assert item['key'] in edges;edges.remove(item['key'])
+                        assert all(not edges.intersection(old) for old in side_paths);side_paths.append(edges);checks+=2
                 answers=[]
                 for i,q in enumerate(item['questions']):
                     truth=labels[q['a']]==labels[q['b']];assert truth==q['truth']
+                    assert q['sourceKey']==json.dumps(sorted([source_labels[q['a']],source_labels[q['b']]]),separators=(',',':'))
                     mode=t['mode'];shared=mode!='independent' and uniform('shared-v1',category,t['seed'],mode,q['content'] if mode=='pair-shared' else q['sourceKey'])<.02
                     residual=.03 if mode=='independent' else (.03-.02)/.98
                     flip=shared or uniform('residual-v1',category,t['seed'],mode,q['content'],f'secondary-{i}')<residual
