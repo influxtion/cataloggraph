@@ -1,0 +1,82 @@
+{
+  "status": "Development revision after the five original noisy-feedback seeds per category. No evaluation or sensitivity seeds have been run. Original development results remain in repair-development-*.json.",
+  "initial_workflow": "Existing standard-candidate targeted coverage policy; 512 human judgements and at most 512 frozen native INT8 neural calls. Flip each selected pair's human label using a deterministic seed/category/pair hash; noise persists for that first reviewer.",
+  "audit_workflow": "Audit existing positive merge bridges. Three independent secondary-reviewer votes per audit, each with the same error rate as the first reviewer. Majority different replaces the bridge with a cannot-link; majority same retains it. Never audit the same bridge twice. Recompute priorities after every audit. No extra neural calls; use only scores revealed during the initial workflow and the fast scores available to all methods.",
+  "methods": [
+    "random",
+    "score",
+    "impact",
+    "risk",
+    "witness-risk",
+    "support-risk",
+    "witness-support"
+  ],
+  "risk": "cut_size_A * cut_size_B * (1 - existing pair score)",
+  "witness-risk": "cut_size_A * cut_size_B * average(own disagreement, mean disagreement of up to three lowest-scoring unreviewed candidate edges crossing the bridge cut). Missing witnesses fall back to own disagreement. Missing pair scores fall back to 0.5; deferred neural scores use fast scores.",
+  "audit_judgement_budgets": [
+    12,
+    24,
+    48,
+    96
+  ],
+  "development": {
+    "error_rate": 0.03,
+    "seeds": [
+      101,
+      103,
+      107,
+      109,
+      113
+    ]
+  },
+  "selection": "Choose among risk, witness-risk, support-risk and witness-support by lowest pooled false relationships after 96 judgements on development seeds only, retaining >=95% initial true relationships in each category. Ties favor greater pooled true relationships then alphabetical method name. Freeze the selected method before evaluation.",
+  "evaluation": {
+    "primary_error_rate": 0.03,
+    "seeds": [
+      211,
+      223,
+      227,
+      229,
+      233,
+      239,
+      241,
+      251,
+      257,
+      263,
+      269,
+      271,
+      277,
+      281,
+      283,
+      293,
+      307,
+      311,
+      313,
+      317
+    ],
+    "sensitivity_error_rates": [
+      0.01,
+      0.05
+    ],
+    "sensitivity_seeds": [
+      401,
+      409,
+      419,
+      421,
+      431
+    ]
+  },
+  "primary_metrics": [
+    "false relationships",
+    "true relationships retained",
+    "pair precision",
+    "equal-weight entity recall",
+    "contaminated groups",
+    "audit judgements",
+    "neural calls"
+  ],
+  "promotion": "At 96 audit judgements, selected policy must retain at least 95% of initial true relationships in BOTH categories and reduce pooled false relationships versus BOTH random and score-only audits in BOTH categories, with positive lower bounds of paired 95% bootstrap intervals over the 20 primary noise seeds. Impact-only is also reported, whether favorable or not.",
+  "limits": "Synthetic independent reviewer errors do not establish real human accuracy, merchant outcomes, novel research, or robustness to correlated systematic misconceptions. No automatic score-based splits. Rechecking three times assumes distinct independent reviewers in this simulation; repeated judgement by the same person does not satisfy that assumption.",
+  "support-risk": "Cut relationship count / (1 + sum of max(0, 2*score - 1) over unreviewed candidate pair contents crossing this bridge). Deduplicate identical contents and exclude the bridge own content. Scores use already revealed native predictions, otherwise fast scores. No additional inference.",
+  "witness-support": "support-risk times average(own disagreement, counterevidence) as defined in v1."
+}

@@ -8,7 +8,7 @@ import {auditBridges,rankAudits,repairBridge} from '../src/group-audit.js';
 const read=async p=>JSON.parse(await readFile(p,'utf8'));
 const [category,phase='development']=process.argv.slice(2);
 if(!['camera','notebook'].includes(category)||!['development','evaluation','sensitivity','parity'].includes(phase))throw Error('Usage: repair-review.mjs camera|notebook development|evaluation|sensitivity|parity');
-const protocol=await read('../reports/repair-protocol.json'),model=await read('dist/gate.json'),manifest=await read('dist/models/accurate-v2/manifest.json');
+const protocol=await read('../reports/repair-protocol-v2.json'),model=await read('dist/gate.json'),manifest=await read('dist/models/accurate-v2/manifest.json');
 if(phase==='evaluation'||phase==='sensitivity')await access('../reports/repair-selection.json');
 const source=await read(`../experiments/transfer-catalogs/${category}.json`),gold=new Map(source.map(r=>[r.id,r.entity_id]));
 const records=source.map(({entity_id,...r})=>r),byId=new Map(records.map(r=>[r.id,r]));
@@ -50,5 +50,5 @@ for(const rate of rates)for(const seed of seeds){
   }
   trial.methods[method]={curve,seconds:(performance.now()-started)/1000};await writeFile(`${folder}/${name}-${method}-trace.json`,JSON.stringify(trace));
  }
- results.push(trial);await writeFile(`../reports/repair-${phase}-${category}.json`,JSON.stringify({protocol,phase,category,trials:results},null,2)+'\n');console.log(name,JSON.stringify({initial:initial.metrics.false_pairs,after:Object.fromEntries(Object.entries(trial.methods).map(([k,v])=>[k,v.curve.at(-1).false_pairs])),initial_seconds:initial.seconds}));
+ results.push(trial);await writeFile(`../reports/repair-v2-${phase}-${category}.json`,JSON.stringify({protocol,phase,category,trials:results},null,2)+'\n');console.log(name,JSON.stringify({initial:initial.metrics.false_pairs,after:Object.fromEntries(Object.entries(trial.methods).map(([k,v])=>[k,v.curve.at(-1).false_pairs])),initial_seconds:initial.seconds}));
 }
