@@ -1,0 +1,420 @@
+{
+  "protocol": "Published e9704c2 queue versus feature-decorated sorting and shared partition; same process, one warm-up each, three alternating repetitions. Six fixed 512-review development snapshots, three queue modes; model inference, CSV import and rendering excluded.",
+  "node": "v24.15.0",
+  "results": [
+    {
+      "category": "camera",
+      "seed": 101,
+      "mode": "score",
+      "candidates": 32133,
+      "queue_length": 29713,
+      "times": {
+        "before": [
+          89.61339999999996,
+          87.62009999999987,
+          85.44369999999981
+        ],
+        "after": [
+          37.946699999999964,
+          34.20679999999993,
+          37.82569999999987
+        ]
+      },
+      "before_ms": 87.62009999999987,
+      "after_ms": 37.82569999999987,
+      "speedup": 2.3164171449570046,
+      "exact_order": true
+    },
+    {
+      "category": "camera",
+      "seed": 101,
+      "mode": "coverage",
+      "candidates": 32133,
+      "queue_length": 29713,
+      "times": {
+        "before": [
+          135.67849999999999,
+          137.29290000000015,
+          129.4846
+        ],
+        "after": [
+          31.489299999999957,
+          29.786299999999983,
+          30.01870000000008
+        ]
+      },
+      "before_ms": 135.67849999999999,
+      "after_ms": 30.01870000000008,
+      "speedup": 4.51979932508735,
+      "exact_order": true
+    },
+    {
+      "category": "camera",
+      "seed": 101,
+      "mode": "query",
+      "candidates": 32133,
+      "queue_length": 17410,
+      "times": {
+        "before": [
+          61.25960000000032,
+          60.90650000000005,
+          59.134900000000016
+        ],
+        "after": [
+          28.446000000000367,
+          25.483299999999872,
+          24.424800000000232
+        ]
+      },
+      "before_ms": 60.90650000000005,
+      "after_ms": 25.483299999999872,
+      "speedup": 2.3900554480777747,
+      "exact_order": true
+    },
+    {
+      "category": "camera",
+      "seed": 103,
+      "mode": "score",
+      "candidates": 32133,
+      "queue_length": 29802,
+      "times": {
+        "before": [
+          74.49360000000024,
+          77.39120000000003,
+          77.03680000000031
+        ],
+        "after": [
+          31.539999999999964,
+          30.810999999999694,
+          31.15059999999994
+        ]
+      },
+      "before_ms": 77.03680000000031,
+      "after_ms": 31.15059999999994,
+      "speedup": 2.4730438579032334,
+      "exact_order": true
+    },
+    {
+      "category": "camera",
+      "seed": 103,
+      "mode": "coverage",
+      "candidates": 32133,
+      "queue_length": 29802,
+      "times": {
+        "before": [
+          132.97969999999987,
+          129.4667999999997,
+          129.53790000000026
+        ],
+        "after": [
+          29.319600000000264,
+          32.10380000000032,
+          28.66820000000007
+        ]
+      },
+      "before_ms": 129.53790000000026,
+      "after_ms": 29.319600000000264,
+      "speedup": 4.418133262390998,
+      "exact_order": true
+    },
+    {
+      "category": "camera",
+      "seed": 103,
+      "mode": "query",
+      "candidates": 32133,
+      "queue_length": 17506,
+      "times": {
+        "before": [
+          56.73810000000003,
+          56.357800000000225,
+          57.29289999999992
+        ],
+        "after": [
+          26.15819999999985,
+          24.543500000000222,
+          24.7170000000001
+        ]
+      },
+      "before_ms": 56.73810000000003,
+      "after_ms": 24.7170000000001,
+      "speedup": 2.295509163733455,
+      "exact_order": true
+    },
+    {
+      "category": "camera",
+      "seed": 107,
+      "mode": "score",
+      "candidates": 32133,
+      "queue_length": 29780,
+      "times": {
+        "before": [
+          76.12959999999975,
+          71.02260000000024,
+          72.2506000000003
+        ],
+        "after": [
+          28.734899999999925,
+          29.66280000000006,
+          30.425599999999577
+        ]
+      },
+      "before_ms": 72.2506000000003,
+      "after_ms": 29.66280000000006,
+      "speedup": 2.435730949202373,
+      "exact_order": true
+    },
+    {
+      "category": "camera",
+      "seed": 107,
+      "mode": "coverage",
+      "candidates": 32133,
+      "queue_length": 29780,
+      "times": {
+        "before": [
+          136.96779999999944,
+          134.77829999999994,
+          151.0662000000002
+        ],
+        "after": [
+          35.59720000000016,
+          35.12049999999999,
+          36.19489999999951
+        ]
+      },
+      "before_ms": 136.96779999999944,
+      "after_ms": 35.59720000000016,
+      "speedup": 3.8477127414515424,
+      "exact_order": true
+    },
+    {
+      "category": "camera",
+      "seed": 107,
+      "mode": "query",
+      "candidates": 32133,
+      "queue_length": 17483,
+      "times": {
+        "before": [
+          66.58430000000044,
+          64.0596999999998,
+          69.41000000000076
+        ],
+        "after": [
+          26.61200000000008,
+          28.57849999999962,
+          29.586899999999332
+        ]
+      },
+      "before_ms": 66.58430000000044,
+      "after_ms": 28.57849999999962,
+      "speedup": 2.329873856220632,
+      "exact_order": true
+    },
+    {
+      "category": "notebook",
+      "seed": 101,
+      "mode": "score",
+      "candidates": 9254,
+      "queue_length": 7484,
+      "times": {
+        "before": [
+          27.490200000000186,
+          27.37379999999939,
+          27.44970000000012
+        ],
+        "after": [
+          13.856200000000172,
+          13.766999999999825,
+          12.84019999999964
+        ]
+      },
+      "before_ms": 27.44970000000012,
+      "after_ms": 13.766999999999825,
+      "speedup": 1.993876661582078,
+      "exact_order": true
+    },
+    {
+      "category": "notebook",
+      "seed": 101,
+      "mode": "coverage",
+      "candidates": 9254,
+      "queue_length": 7484,
+      "times": {
+        "before": [
+          35.47279999999955,
+          33.54500000000007,
+          35.660799999999654
+        ],
+        "after": [
+          13.204799999999523,
+          12.38970000000063,
+          13.651700000000346
+        ]
+      },
+      "before_ms": 35.47279999999955,
+      "after_ms": 13.204799999999523,
+      "speedup": 2.6863564764328753,
+      "exact_order": true
+    },
+    {
+      "category": "notebook",
+      "seed": 101,
+      "mode": "query",
+      "candidates": 9254,
+      "queue_length": 3669,
+      "times": {
+        "before": [
+          22.6270999999997,
+          21.6841000000004,
+          22.51599999999962
+        ],
+        "after": [
+          11.913799999999355,
+          12.428100000000086,
+          12.64220000000023
+        ]
+      },
+      "before_ms": 22.51599999999962,
+      "after_ms": 12.428100000000086,
+      "speedup": 1.8117009035974498,
+      "exact_order": true
+    },
+    {
+      "category": "notebook",
+      "seed": 103,
+      "mode": "score",
+      "candidates": 9254,
+      "queue_length": 7419,
+      "times": {
+        "before": [
+          25.877000000000407,
+          25.457400000000234,
+          25.499799999999595
+        ],
+        "after": [
+          14.375600000000304,
+          14.286600000000362,
+          12.128499999999804
+        ]
+      },
+      "before_ms": 25.499799999999595,
+      "after_ms": 14.286600000000362,
+      "speedup": 1.7848753377289872,
+      "exact_order": true
+    },
+    {
+      "category": "notebook",
+      "seed": 103,
+      "mode": "coverage",
+      "candidates": 9254,
+      "queue_length": 7419,
+      "times": {
+        "before": [
+          33.669200000000274,
+          32.72089999999935,
+          33.38730000000032
+        ],
+        "after": [
+          12.633100000000013,
+          12.774000000000342,
+          12.835199999999531
+        ]
+      },
+      "before_ms": 33.38730000000032,
+      "after_ms": 12.774000000000342,
+      "speedup": 2.6136918741192603,
+      "exact_order": true
+    },
+    {
+      "category": "notebook",
+      "seed": 103,
+      "mode": "query",
+      "candidates": 9254,
+      "queue_length": 3643,
+      "times": {
+        "before": [
+          22.61359999999968,
+          21.838299999999435,
+          19.389799999999923
+        ],
+        "after": [
+          13.585199999999531,
+          11.45259999999962,
+          11.7462000000005
+        ]
+      },
+      "before_ms": 21.838299999999435,
+      "after_ms": 11.7462000000005,
+      "speedup": 1.8591799901243387,
+      "exact_order": true
+    },
+    {
+      "category": "notebook",
+      "seed": 107,
+      "mode": "score",
+      "candidates": 9254,
+      "queue_length": 7412,
+      "times": {
+        "before": [
+          25.263300000000527,
+          24.995199999999386,
+          25.625699999999597
+        ],
+        "after": [
+          14.433899999999994,
+          12.53690000000006,
+          12.494899999999689
+        ]
+      },
+      "before_ms": 25.263300000000527,
+      "after_ms": 12.53690000000006,
+      "speedup": 2.0151153794000436,
+      "exact_order": true
+    },
+    {
+      "category": "notebook",
+      "seed": 107,
+      "mode": "coverage",
+      "candidates": 9254,
+      "queue_length": 7412,
+      "times": {
+        "before": [
+          35.664700000000266,
+          36.024899999999434,
+          34.80339999999978
+        ],
+        "after": [
+          13.783599999999751,
+          13.414600000000064,
+          13.02520000000004
+        ]
+      },
+      "before_ms": 35.664700000000266,
+      "after_ms": 13.414600000000064,
+      "speedup": 2.6586480401950188,
+      "exact_order": true
+    },
+    {
+      "category": "notebook",
+      "seed": 107,
+      "mode": "query",
+      "candidates": 9254,
+      "queue_length": 3621,
+      "times": {
+        "before": [
+          22.383200000000215,
+          22.70969999999943,
+          22.258899999999812
+        ],
+        "after": [
+          12.598299999999654,
+          13.074899999999616,
+          12.510600000000522
+        ]
+      },
+      "before_ms": 22.383200000000215,
+      "after_ms": 12.598299999999654,
+      "speedup": 1.7766841557988642,
+      "exact_order": true
+    }
+  ]
+}

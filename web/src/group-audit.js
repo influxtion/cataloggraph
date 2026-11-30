@@ -1,5 +1,6 @@
 // Audit confirmed merge bridges without reading benchmark identities.
 import {validDecisions,groups} from './review-core.js';
+import {aggregateAuditPaths} from './audit-paths.js';
 
 export function auditBridges(records,decisions,edges=[],scores={},fastScores={}){
  const current=validDecisions(records,decisions),adj=new Map(records.map(r=>[r.id,[]]));
@@ -15,11 +16,8 @@ export function auditBridges(records,decisions,edges=[],scores={},fastScores={})
  const result=new Map();for(const [child,d] of link){const left=size.get(child),right=size.get(root.get(child))-left;
   result.set(d.key,{...d,leftSize:left,rightSize:right,relationships:left*right,probability:probability(d),witnesses:[],support:0,supportingContents:new Set()});}
  const reviewed=new Set(current.map(d=>d.key));
- // Each non-tree edge supplies counterevidence to the unique tree path it crosses.
- for(const e of edges){if(reviewed.has(e.key)||root.get(e.a)!==root.get(e.b))continue;const p=probability(e);let a=e.a,b=e.b;
-  while(a!==b){if(depth.get(a)<depth.get(b))[a,b]=[b,a];const d=link.get(a),entry=result.get(d.key);entry.witnesses.push({a:e.a,b:e.b,key:e.key,probability:p});entry.witnesses.sort((x,y)=>x.probability-y.probability||x.key.localeCompare(y.key));if(entry.witnesses.length>3)entry.witnesses.pop();
-   if(e.content!==d.content&&!entry.supportingContents.has(e.content)){entry.support+=Math.max(0,2*p-1);entry.supportingContents.add(e.content);}a=parent.get(a);}
- }
+ const aggregated=aggregateAuditPaths({order,parent,depth,root,size,link,edges,reviewed,probability});
+ for(const [key,value] of aggregated)Object.assign(result.get(key),value);
  for(const d of result.values()){d.disagreement=1-d.probability;d.risk=d.relationships*d.disagreement;
   d.counterevidence=d.witnesses.length?d.witnesses.reduce((s,w)=>s+1-w.probability,0)/d.witnesses.length:d.disagreement;
   d.witnessRisk=d.relationships*(d.disagreement+d.counterevidence)/2;

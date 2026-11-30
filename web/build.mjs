@@ -7,11 +7,13 @@ await copyFile('src/review-core.js','dist/review-core.js');
 await copyFile('src/code-bridges.js','dist/code-bridges.js');
 await copyFile('src/review-policy.js','dist/review-policy.js');
 await copyFile('src/group-audit.js','dist/group-audit.js');
+await copyFile('src/audit-paths.js','dist/audit-paths.js');
+await copyFile('src/audit-worker.js','dist/audit-worker.js');
 await copyFile('src/gate.js','dist/gate.js');
 await copyFile('src/triage.js','dist/triage.js');
 await copyFile('src/triage-worker.js','dist/triage-worker.js');
 await mkdir('dist/evidence-data',{recursive:true});
-for(const name of ['unseen-test','portable-classifier','browser-wasm-v2','transfer-review','browser-runtime','quick-ranking-scale','transfer-connectivity','progressive-review','impact-refinement','expanded-adaptive'])await copyFile('../reports/'+name+'.json','dist/evidence-data/'+name+'.json');
+for(const name of ['unseen-test','portable-classifier','browser-wasm-v2','transfer-review','browser-runtime','quick-ranking-scale','transfer-connectivity','progressive-review','impact-refinement','expanded-adaptive','repair-study','queue-optimization','audit-optimization'])await copyFile('../reports/'+name+'.json','dist/evidence-data/'+name+'.json');
 let controlledAvailable=false,runtimeAvailable=false;
 try{await access('../reports/controlled-neural.json');await copyFile('../reports/controlled-neural.json','dist/evidence-data/controlled-neural.json');controlledAvailable=true;}catch{}
 try{await access('../reports/runtime-ablation.json');await copyFile('../reports/runtime-ablation.json','dist/evidence-data/runtime-ablation.json');runtimeAvailable=true;}catch{}

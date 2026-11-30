@@ -97,18 +97,18 @@ export function validDecisions(records, decisions) {
 }
 
 export function groups(records, decisions) {
-  const parent = new Map(records.map(r=>[r.id,r.id]));
-  const find = a => { let p=a; while(parent.get(p)!==p) p=parent.get(p); return p; };
-  const current = validDecisions(records,decisions);
-  for (const d of current.filter(d=>d.action==='match')) {
-    const a=find(d.a), b=find(d.b);
-    if(a===b) continue;
-    const conflict=current.some(x=>x.action==='different' && ((find(x.a)===a && find(x.b)===b)||(find(x.a)===b && find(x.b)===a)));
-    if(conflict) throw new Error('This merge would join products marked different. Undo the conflicting review first.');
-    parent.set(b,a);
+  const parent=new Map(records.map(r=>[r.id,r.id])),size=new Map(records.map(r=>[r.id,1]));
+  const find=a=>{let root=a;while(parent.get(root)!==root)root=parent.get(root);while(a!==root){const next=parent.get(a);parent.set(a,root);a=next;}return root;};
+  const current=validDecisions(records,decisions);
+  // All positive evidence is monotone. A negative constraint is violated iff
+  // its endpoints share a final component, so validate once after all unions.
+  for(const d of current)if(d.action==='match'){
+    let a=find(d.a),b=find(d.b);if(a===b)continue;
+    if(size.get(a)<size.get(b))[a,b]=[b,a];parent.set(b,a);size.set(a,size.get(a)+size.get(b));
   }
+  for(const d of current)if(d.action==='different'&&find(d.a)===find(d.b))throw new Error('This merge would join products marked different. Undo the conflicting review first.');
   const result=new Map();
-  for(const r of records) { const id=find(r.id); if(!result.has(id)) result.set(id,[]); result.get(id).push(r.id); }
+  for(const r of records){const id=find(r.id);if(!result.has(id))result.set(id,[]);result.get(id).push(r.id);}
   return [...result.values()].map(x=>x.sort()).sort((a,b)=>a[0].localeCompare(b[0]));
 }
 

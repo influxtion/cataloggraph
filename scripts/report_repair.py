@@ -28,5 +28,18 @@ lines+=['','## Promotion rule and uncertainty','',('The fixed promotion rule pas
 for c,summary in output['categories'].items():
  for b,v in summary['comparisons'].items():lines.append(f"| {c.title()} | selected vs {b} | {v['mean_fewer_false_pairs']:.2f} | [{v['paired_seed_bootstrap_95'][0]:.2f}, {v['paired_seed_bootstrap_95'][1]:.2f}] |")
 lines+=['','## Live repair workflow','','The application exposes auditable merge bridges, exact split sizes, candidate counterevidence, and every member on each side. A person can replace one mistaken merge with a cannot-link constraint while preserving unrelated reviews, then undo the repair. Model scores never split groups automatically. The live UI is a manual review tool; it does not supply the three independent reviewers assumed by this experiment.','','## Reproduce','','Run `node bench/repair-review.mjs camera evaluation` and the notebook equivalent from `web/` after restoring the data and native score caches. `scripts/report_repair.py` verifies the run counts and computes the fixed comparisons. The selection file and all raw per-run results remain in `reports/`; traces and initial states are included in the repair evidence release.','','[Initial protocol](repair-protocol.json) · [Development revision](repair-protocol-v2.json) · [Frozen selection](repair-selection.json) · [Machine-readable summary](repair-study.json)','']
+output['sensitivity']={}
+lines+=['','## Sensitivity at 1% and 5% error','','Five new paired noise seeds per rate and catalog. These are sensitivity checks, not a replacement primary test. The selected policy remains fixed.','','| Catalog | Noise | Initial false pairs | Selected false pairs | Random | Score | Impact | Selected true-pair retention |','|---|---:|---:|---:|---:|---:|---:|---:|']
+for category in ['camera','notebook']:
+ trials=read(f'reports/repair-v2-sensitivity-{category}.json')['trials'];output['sensitivity'][category]={}
+ for rate in [.01,.05]:
+  runs=[t for t in trials if t['rate']==rate];assert len(runs)==5
+  initial_fp=sum(t['initial']['false_pairs'] for t in runs);initial_tp=sum(t['initial']['true_pairs'] for t in runs)
+  methods={m:{'false_pairs':sum(t['methods'][m]['curve'][-1]['false_pairs'] for t in runs),'true_pairs':sum(t['methods'][m]['curve'][-1]['true_pairs'] for t in runs)} for m in protocol['methods']}
+  retention=methods[chosen]['true_pairs']/initial_tp
+  output['sensitivity'][category][str(rate)]={'initial_false_pairs':initial_fp,'initial_true_pairs':initial_tp,'methods':methods,'selected_true_retention':retention}
+  values=[methods[m]['false_pairs'] for m in [chosen,'random','score','impact']]
+  lines.append(f"| {category.title()} | {rate:.0%} | {initial_fp:,} | "+' | '.join(f'{v:,}' for v in values)+f" | {retention:.2%} |")
+lines+=['','At 1% noise, the selected policy does not improve the notebook graph; random audits do better on these five seeds. At 5%, it removes 80.1% of notebook false pairs, but leaves camera contamination unchanged. This reinforces the domain-dependent result and the failed promotion decision.','']
 for name,value in [('repair-study.json',json.dumps(output,indent=2)+'\n'),('repair-study.md','\n'.join(lines))]:(root/'reports'/name).write_bytes(value.encode('utf8'))
 print(json.dumps({'promote':output['promote'],'categories':output['categories']}))

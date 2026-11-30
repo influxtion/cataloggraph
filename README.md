@@ -81,6 +81,16 @@ Nine runs compare plain RoBERTa, a Ditto deletion-MixDA adaptation, and an ident
 
 Validation selected `roberta-41` at **73.56 test F1**. The predeclared validation-selected nine-model ensemble reached **74.20 F1 / 83.29 AP**, at nine forward passes. The identifier-prefix hypothesis did not improve F1. These results do not justify replacing the extensively audited single-model browser release. All seeds, thresholds, uncertainty intervals and unfavorable results are retained in [the controlled study](reports/controlled-study.md). The test was previously observed; this is a paired replication, not a blind discovery set.
 
+## Repairing noisy reviews
+
+The largest uncovered weakness was error amplification: a mistaken human merge can connect many unrelated listings. The live app now audits confirmed merge bridges, previews the exact split, shows all affected members and candidate counterevidence, and repairs one decision while preserving unrelated reviews. Repairs persist across reload and can be undone. Audit computation runs in a worker.
+
+A development-selected support heuristic, frozen before 20 evaluation noise seeds per catalog, removed **74.8% of false notebook relationships while retaining 99.6% of true relationships**. This uses **96 additional audit judgments after 512 initial reviews**, at 3% independent synthetic reviewer error. It beats random and score-only audits on paired intervals, but does **not** establish a win over impact-only auditing. Camera gains are not reliable, and the cross-category promotion rule failed. Impact remains the live default; support ranking is explicitly experimental. Sensitivity tests at 1% and 5% error preserve the mixed result.
+
+[Complete repair study and uncertainty](reports/repair-study.md) · [Raw-trace audit](scripts/audit_repair.py) · [Comparison with established tools and research](reports/tool-comparison.md)
+
+Queue computation is **1.78–4.52x faster** across 18 fixed snapshot/mode comparisons with identical complete orders. Exact graph-audit aggregation is **10.20x faster on a synthetic 1,000-node chain** and 1.62x on a synthetic 5,000-node balanced tree; shallow real cases have small setup overhead instead of a speedup. These are Node computation timings, not neural or page-load speedups. [Every case and the rejected optimization](reports/review-performance.md)
+
 ## Resume wording
 
 - Built CatalogGraph, a product identity ML service over **200,000 offers**; trained a supervised bi-encoder and hybrid retrieval pipeline that improved **recall@20 from 85.43% to 92.60%** on a development-pair-disjoint WDC audit.

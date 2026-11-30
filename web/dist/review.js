@@ -1,5 +1,5 @@
 import {importCSV,candidates,canonical,contentKey,edgeKey,codes,groups,decide,edit,exportCSV,validDecisions,unresolvedEdges} from './review-core.js';
-import {auditBridges,rankAudits,repairBridge,undoRepair,previewRepair} from './group-audit.js';
+import {rankAudits,repairBridge,undoRepair,previewRepair} from './group-audit.js';
 import {gateScore} from './gate.js';
 import {codeBridges} from './code-bridges.js';
 import {rankReviewQueue,rankRefinementQueue} from './review-policy.js';
@@ -21,7 +21,7 @@ function call(type,data={}){
 function byId(){return recordMap;}
 function scored(edge){return state.scores[edge.content];}
 function queue(){return rankReviewQueue(state.records,state.decisions,edges,state.scores,state.fastScores,model?.threshold??.5,state.reviewMode||'score');}
-function recompute(){recordMap=new Map(state.records.map(r=>[r.id,r]));const initial=candidates(state.records);edges=(state.expanded?codeBridges(state.records,initial):initial).map(e=>({...e,content:contentKey(recordMap.get(e.a),recordMap.get(e.b))}));selected=null;render();}
+function recompute(){auditRevision=-1;recordMap=new Map(state.records.map(r=>[r.id,r]));const initial=candidates(state.records);edges=(state.expanded?codeBridges(state.records,initial):initial).map(e=>({...e,content:contentKey(recordMap.get(e.a),recordMap.get(e.b))}));selected=null;render();}
 function render(){
   const g=groups(state.records,state.decisions).filter(g=>g.length>1),q=queue();
   $('listing-count').textContent=state.records.length.toLocaleString();$('candidate-count').textContent=edges.length.toLocaleString();$('review-count').textContent=state.decisions.length;$('group-count').textContent=g.length;
@@ -72,7 +72,7 @@ function openAudit(d){
  auditing=d;const target=$('audit-detail');target.replaceChildren();const parts=previewRepair(state,d.key),rows=byId();
  target.append(el('p',`Splitting this merge removes ${parts.relationships.toLocaleString()} implied relationships and preserves the reviewed connections inside each side.`));
  const cards=el('div',undefined,'cards');for(const [label,ids,endpoint] of [['First group',parts.left,d.a],['Second group',parts.right,d.b]]){
-  const card=el('article',undefined,'product');card.append(el('h3',label+' · '+ids.length+' listings'),el('strong',rows.get(endpoint).title),el('p',rows.get(endpoint).description||'No description available.','description'));
+  const card=el('article',undefined,'product');card.append(el('h3',label+' · '+ids.length+(ids.length===1?' listing':' listings')),el('strong',rows.get(endpoint).title),el('p',rows.get(endpoint).description||'No description available.','description'));
   const members=el('details'),summary=el('summary','Show every group member');members.append(summary);for(const id of ids)members.append(el('p',rows.get(id).title));card.append(members);cards.append(card);
  }target.append(cards);
  const evidence=el('div',undefined,'evidence');evidence.append(el('strong','Candidate counterevidence'),el('p','Existing merge score: '+d.probability.toFixed(3)+'. These are model scores, not calibrated probabilities of reviewer error.'));
@@ -81,7 +81,19 @@ function openAudit(d){
  target.append(evidence);$('audit-dialog').showModal();
 }
 $('audit-order').onchange=renderAudits;
-$('audit-groups').onclick=()=>{try{auditRows=auditBridges(state.records,state.decisions,edges,state.scores,state.fastScores);auditRevision=state.revision;renderAudits();status('Group audit ready. Inspect a merge before deciding whether to split.');}catch(e){status(e.message,true);}};
+$('audit-groups').onclick=()=>mutate(async()=>{
+ const auditor=new Worker('./audit-worker.js',{type:'module'});
+ status('Checking confirmed connections and candidate evidence...');
+ try{
+  const result=await new Promise((resolve,reject)=>{
+   auditor.onmessage=({data})=>data.error?reject(Error(data.error)):resolve(data);
+   auditor.onerror=e=>reject(Error(e.message||'Group audit failed.'));
+   auditor.postMessage({records:state.records,decisions:state.decisions,edges,scores:state.scores,fastScores:state.fastScores});
+  });
+  auditRows=result.bridges;auditRevision=state.revision;
+  status('Group audit ready. Inspect a merge before deciding whether to split.');
+ }finally{auditor.terminate();}
+});
 $('audit-keep').onclick=()=>mutate(async()=>{if(!auditing)return;await persist({...state,audits:[...(state.audits||[]),{key:auditing.key,revision:state.revision}]});$('audit-dialog').close();status('Merge retained and marked checked for this catalog revision.');});
 $('audit-split').onclick=()=>mutate(async()=>{if(!auditing)return;const preview=previewRepair(state,auditing.key);await persist(repairBridge(state,auditing.key));$('audit-dialog').close();selected=null;status(`Group split. Removed ${preview.relationships.toLocaleString()} implied relationships; unrelated reviews preserved. You can undo this repair.`);});
 $('close-audit').onclick=()=>$('audit-dialog').close();
@@ -105,7 +117,7 @@ $('quick').onclick=async()=>{
   });
   const lookup=new Map(edges.map(e=>[e.key,e.content]));
   await persist({...state,fastScores:Object.fromEntries(result.scores.map(([key,p])=>[lookup.get(key),p])),fastVersion:result.version});
-  selected=null;status(`Quick-ranked ${edges.length.toLocaleString()} pairs in ${(result.milliseconds/1000).toFixed(2)} seconds. Refine promising pairs with the neural model, or start reviewing.`);
+  auditRevision=-1;selected=null;status(`Quick-ranked ${edges.length.toLocaleString()} pairs in ${(result.milliseconds/1000).toFixed(2)} seconds. Refine promising pairs with the neural model, or start reviewing.`);
  }catch(error){status(error.message,true);}finally{triage.terminate();busy=false;$('progress').hidden=true;render();}
 };
 $('rank').onclick=async()=>{
@@ -121,9 +133,9 @@ $('rank').onclick=async()=>{
       else{const result=await call('score',{pairs:[pair]});if(state.revision!==revision)throw new Error('Catalog changed during scoring. Retry on the current catalog.');elapsed+=result.milliseconds;state.scores[e.content]={probability:result.probabilities[0],model:result.model};neuralCalls++;}
       $('progress').value=i+1;status(`Ranked ${i+1} of ${next.length} pairs · ${neuralCalls} neural calls · ${deferred} deferred · ${(elapsed/1000).toFixed(1)} seconds of inference`);render();}
     await save();selected=null;if(cancelled)status('Scoring stopped. Completed scores are saved.');else status('Ranking complete. Review the suggestions and confirm product identity.');
-  }catch(e){status(e.message,true);}finally{busy=false;$('cancel').hidden=true;$('progress').hidden=true;render();}
+  }catch(e){status(e.message,true);}finally{auditRevision=-1;busy=false;$('cancel').hidden=true;$('progress').hidden=true;render();}
 };
-async function forceScore(e){busy=true;render();try{model=await call('load');const rows=byId();const r=await call('score',{pairs:[[rows.get(e.a),rows.get(e.b)]]});state.scores[e.content]={probability:r.probabilities[0],model:r.model};await save();status('Full neural score computed for the selected pair.');}catch(error){status(error.message,true);}finally{busy=false;render();}}
+async function forceScore(e){busy=true;render();try{model=await call('load');const rows=byId();const r=await call('score',{pairs:[[rows.get(e.a),rows.get(e.b)]]});state.scores[e.content]={probability:r.probabilities[0],model:r.model};await save();status('Full neural score computed for the selected pair.');auditRevision=-1;}catch(error){status(error.message,true);}finally{busy=false;render();}}
 $('cancel').onclick=()=>{cancelled=true;status('Stopping after the current inference batch…');};
 async function review(action){const e=edges.find(e=>e.key===selected);if(!e)return;return mutate(async()=>{await persist(decide(state,e.a,e.b,action));selected=null;status(action==='match'?'Match confirmed. Reviewed groups updated.':'Marked as different products. This pair also blocks conflicting transitive merges.');});}
 $('accept').onclick=()=>review('match');$('reject').onclick=()=>review('different');$('skip').onclick=()=>{const q=queue(),i=q.findIndex(e=>e.key===selected);selected=q[(i+1)%q.length]?.key;render();};

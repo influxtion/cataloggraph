@@ -176,5 +176,151 @@
       "passes": true
     }
   },
-  "promote": false
+  "promote": false,
+  "sensitivity": {
+    "camera": {
+      "0.01": {
+        "initial_false_pairs": 0,
+        "initial_true_pairs": 65418,
+        "methods": {
+          "random": {
+            "false_pairs": 0,
+            "true_pairs": 65418
+          },
+          "score": {
+            "false_pairs": 0,
+            "true_pairs": 65418
+          },
+          "impact": {
+            "false_pairs": 0,
+            "true_pairs": 65418
+          },
+          "risk": {
+            "false_pairs": 0,
+            "true_pairs": 65418
+          },
+          "witness-risk": {
+            "false_pairs": 0,
+            "true_pairs": 65418
+          },
+          "support-risk": {
+            "false_pairs": 0,
+            "true_pairs": 65418
+          },
+          "witness-support": {
+            "false_pairs": 0,
+            "true_pairs": 65418
+          }
+        },
+        "selected_true_retention": 1.0
+      },
+      "0.05": {
+        "initial_false_pairs": 172,
+        "initial_true_pairs": 58322,
+        "methods": {
+          "random": {
+            "false_pairs": 172,
+            "true_pairs": 58306
+          },
+          "score": {
+            "false_pairs": 135,
+            "true_pairs": 58322
+          },
+          "impact": {
+            "false_pairs": 172,
+            "true_pairs": 57429
+          },
+          "risk": {
+            "false_pairs": 172,
+            "true_pairs": 57109
+          },
+          "witness-risk": {
+            "false_pairs": 172,
+            "true_pairs": 57429
+          },
+          "support-risk": {
+            "false_pairs": 172,
+            "true_pairs": 58322
+          },
+          "witness-support": {
+            "false_pairs": 172,
+            "true_pairs": 58322
+          }
+        },
+        "selected_true_retention": 1.0
+      }
+    },
+    "notebook": {
+      "0.01": {
+        "initial_false_pairs": 104,
+        "initial_true_pairs": 26254,
+        "methods": {
+          "random": {
+            "false_pairs": 77,
+            "true_pairs": 26254
+          },
+          "score": {
+            "false_pairs": 104,
+            "true_pairs": 26254
+          },
+          "impact": {
+            "false_pairs": 104,
+            "true_pairs": 26254
+          },
+          "risk": {
+            "false_pairs": 104,
+            "true_pairs": 26254
+          },
+          "witness-risk": {
+            "false_pairs": 104,
+            "true_pairs": 26254
+          },
+          "support-risk": {
+            "false_pairs": 104,
+            "true_pairs": 26254
+          },
+          "witness-support": {
+            "false_pairs": 104,
+            "true_pairs": 26254
+          }
+        },
+        "selected_true_retention": 1.0
+      },
+      "0.05": {
+        "initial_false_pairs": 2409,
+        "initial_true_pairs": 24122,
+        "methods": {
+          "random": {
+            "false_pairs": 1920,
+            "true_pairs": 24122
+          },
+          "score": {
+            "false_pairs": 1985,
+            "true_pairs": 24092
+          },
+          "impact": {
+            "false_pairs": 893,
+            "true_pairs": 22806
+          },
+          "risk": {
+            "false_pairs": 998,
+            "true_pairs": 24092
+          },
+          "witness-risk": {
+            "false_pairs": 893,
+            "true_pairs": 22806
+          },
+          "support-risk": {
+            "false_pairs": 479,
+            "true_pairs": 23186
+          },
+          "witness-support": {
+            "false_pairs": 398,
+            "true_pairs": 23186
+          }
+        },
+        "selected_true_retention": 0.9611972473260924
+      }
+    }
+  }
 }

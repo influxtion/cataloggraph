@@ -1,0 +1,3418 @@
+{
+  "protocol": {
+    "status": "Development revision after the five original noisy-feedback seeds per category. No evaluation or sensitivity seeds have been run. Original development results remain in repair-development-*.json.",
+    "initial_workflow": "Existing standard-candidate targeted coverage policy; 512 human judgements and at most 512 frozen native INT8 neural calls. Flip each selected pair's human label using a deterministic seed/category/pair hash; noise persists for that first reviewer.",
+    "audit_workflow": "Audit existing positive merge bridges. Three independent secondary-reviewer votes per audit, each with the same error rate as the first reviewer. Majority different replaces the bridge with a cannot-link; majority same retains it. Never audit the same bridge twice. Recompute priorities after every audit. No extra neural calls; use only scores revealed during the initial workflow and the fast scores available to all methods.",
+    "methods": [
+      "random",
+      "score",
+      "impact",
+      "risk",
+      "witness-risk",
+      "support-risk",
+      "witness-support"
+    ],
+    "risk": "cut_size_A * cut_size_B * (1 - existing pair score)",
+    "witness-risk": "cut_size_A * cut_size_B * average(own disagreement, mean disagreement of up to three lowest-scoring unreviewed candidate edges crossing the bridge cut). Missing witnesses fall back to own disagreement. Missing pair scores fall back to 0.5; deferred neural scores use fast scores.",
+    "audit_judgement_budgets": [
+      12,
+      24,
+      48,
+      96
+    ],
+    "development": {
+      "error_rate": 0.03,
+      "seeds": [
+        101,
+        103,
+        107,
+        109,
+        113
+      ]
+    },
+    "selection": "Choose among risk, witness-risk, support-risk and witness-support by lowest pooled false relationships after 96 judgements on development seeds only, retaining >=95% initial true relationships in each category. Ties favor greater pooled true relationships then alphabetical method name. Freeze the selected method before evaluation.",
+    "evaluation": {
+      "primary_error_rate": 0.03,
+      "seeds": [
+        211,
+        223,
+        227,
+        229,
+        233,
+        239,
+        241,
+        251,
+        257,
+        263,
+        269,
+        271,
+        277,
+        281,
+        283,
+        293,
+        307,
+        311,
+        313,
+        317
+      ],
+      "sensitivity_error_rates": [
+        0.01,
+        0.05
+      ],
+      "sensitivity_seeds": [
+        401,
+        409,
+        419,
+        421,
+        431
+      ]
+    },
+    "primary_metrics": [
+      "false relationships",
+      "true relationships retained",
+      "pair precision",
+      "equal-weight entity recall",
+      "contaminated groups",
+      "audit judgements",
+      "neural calls"
+    ],
+    "promotion": "At 96 audit judgements, selected policy must retain at least 95% of initial true relationships in BOTH categories and reduce pooled false relationships versus BOTH random and score-only audits in BOTH categories, with positive lower bounds of paired 95% bootstrap intervals over the 20 primary noise seeds. Impact-only is also reported, whether favorable or not.",
+    "limits": "Synthetic independent reviewer errors do not establish real human accuracy, merchant outcomes, novel research, or robustness to correlated systematic misconceptions. No automatic score-based splits. Rechecking three times assumes distinct independent reviewers in this simulation; repeated judgement by the same person does not satisfy that assumption.",
+    "support-risk": "Cut relationship count / (1 + sum of max(0, 2*score - 1) over unreviewed candidate pair contents crossing this bridge). Deduplicate identical contents and exclude the bridge own content. Scores use already revealed native predictions, otherwise fast scores. No additional inference.",
+    "witness-support": "support-risk times average(own disagreement, counterevidence) as defined in v1."
+  },
+  "phase": "sensitivity",
+  "category": "camera",
+  "trials": [
+    {
+      "category": "camera",
+      "rate": 0.01,
+      "seed": 401,
+      "initial": {
+        "true_pairs": 12898,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.08207079544659163,
+        "macro_entity_recall": 0.04605378796114354,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 4,
+      "initial_neural_calls": 494,
+      "initial_seconds": 17.792999599999998,
+      "methods": {
+        "random": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.6362632999999988
+        },
+        "score": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.3229955000000009
+        },
+        "impact": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.3297490999999973
+        },
+        "risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.3193609999999972
+        },
+        "witness-risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.34409839999999897
+        },
+        "support-risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.3516934000000001
+        },
+        "witness-support": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12898,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08207079544659163,
+              "macro_entity_recall": 0.04605378796114354,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.32064849999999934
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "rate": 0.01,
+      "seed": 409,
+      "initial": {
+        "true_pairs": 14632,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.09310434788141794,
+        "macro_entity_recall": 0.03828488711777363,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 7,
+      "initial_neural_calls": 484,
+      "initial_seconds": 17.3778008,
+      "methods": {
+        "random": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.7311146999999982
+        },
+        "score": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.3987969999999987
+        },
+        "impact": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.4476218999999983
+        },
+        "risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.3882791999999972
+        },
+        "witness-risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.3915336000000025
+        },
+        "support-risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.41473830000000456
+        },
+        "witness-support": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 14632,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.09310434788141794,
+              "macro_entity_recall": 0.03828488711777363,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.39390699999999923
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "rate": 0.01,
+      "seed": 419,
+      "initial": {
+        "true_pairs": 12820,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.08157447647893508,
+        "macro_entity_recall": 0.0465614024608553,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 4,
+      "initial_neural_calls": 506,
+      "initial_seconds": 17.7137927,
+      "methods": {
+        "random": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.6462052000000039
+        },
+        "score": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.32379699999999867
+        },
+        "impact": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.3254230000000025
+        },
+        "risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.32077580000000305
+        },
+        "witness-risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.32180369999999675
+        },
+        "support-risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.31533350000000065
+        },
+        "witness-support": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12820,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08157447647893508,
+              "macro_entity_recall": 0.0465614024608553,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.32409769999999843
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "rate": 0.01,
+      "seed": 421,
+      "initial": {
+        "true_pairs": 12316,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.07836749238023123,
+        "macro_entity_recall": 0.046576222435369165,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 1,
+      "initial_neural_calls": 505,
+      "initial_seconds": 18.408786799999994,
+      "methods": {
+        "random": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.6410706999999966
+        },
+        "score": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.32873129999999945
+        },
+        "impact": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.3259556000000011
+        },
+        "risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.3331704000000027
+        },
+        "witness-risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.32069319999999424
+        },
+        "support-risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.315457699999999
+        },
+        "witness-support": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12316,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.07836749238023123,
+              "macro_entity_recall": 0.046576222435369165,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.3357271999999939
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "rate": 0.01,
+      "seed": 431,
+      "initial": {
+        "true_pairs": 12752,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.08114178814815758,
+        "macro_entity_recall": 0.046317979108140964,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 5,
+      "initial_neural_calls": 506,
+      "initial_seconds": 17.321591199999997,
+      "methods": {
+        "random": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.6353666000000084
+        },
+        "score": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.3168583999999973
+        },
+        "impact": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.3166214000000036
+        },
+        "risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.3149728999999934
+        },
+        "witness-risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.3274753999999957
+        },
+        "support-risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.33105719999999567
+        },
+        "witness-support": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12752,
+              "false_pairs": 0,
+              "pair_precision": 1,
+              "pair_recall": 0.08114178814815758,
+              "macro_entity_recall": 0.046317979108140964,
+              "contaminated_groups": 0
+            }
+          ],
+          "seconds": 0.3317973000000056
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "rate": 0.05,
+      "seed": 401,
+      "initial": {
+        "true_pairs": 11316,
+        "false_pairs": 19,
+        "pair_precision": 0.9983237759153065,
+        "pair_recall": 0.07200442869232677,
+        "macro_entity_recall": 0.045029857904175234,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 30,
+      "initial_neural_calls": 465,
+      "initial_seconds": 19.355079299999996,
+      "methods": {
+        "random": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.6333387999999978
+        },
+        "score": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.336769100000005
+        },
+        "impact": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 10423,
+              "false_pairs": 19,
+              "pair_precision": 0.9981804252058992,
+              "pair_recall": 0.0663222128190281,
+              "macro_entity_recall": 0.04291266549572068,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 10423,
+              "false_pairs": 19,
+              "pair_precision": 0.9981804252058992,
+              "pair_recall": 0.0663222128190281,
+              "macro_entity_recall": 0.04291266549572068,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.3957448999999906
+        },
+        "risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 10423,
+              "false_pairs": 19,
+              "pair_precision": 0.9981804252058992,
+              "pair_recall": 0.0663222128190281,
+              "macro_entity_recall": 0.04291266549572068,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 10423,
+              "false_pairs": 19,
+              "pair_precision": 0.9981804252058992,
+              "pair_recall": 0.0663222128190281,
+              "macro_entity_recall": 0.04291266549572068,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.3509450999999972
+        },
+        "witness-risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 10423,
+              "false_pairs": 19,
+              "pair_precision": 0.9981804252058992,
+              "pair_recall": 0.0663222128190281,
+              "macro_entity_recall": 0.04291266549572068,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 10423,
+              "false_pairs": 19,
+              "pair_precision": 0.9981804252058992,
+              "pair_recall": 0.0663222128190281,
+              "macro_entity_recall": 0.04291266549572068,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.32821310000000814
+        },
+        "support-risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.3338825999999972
+        },
+        "witness-support": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11316,
+              "false_pairs": 19,
+              "pair_precision": 0.9983237759153065,
+              "pair_recall": 0.07200442869232677,
+              "macro_entity_recall": 0.045029857904175234,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.35587240000000747
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "rate": 0.05,
+      "seed": 409,
+      "initial": {
+        "true_pairs": 12197,
+        "false_pairs": 3,
+        "pair_precision": 0.9997540983606558,
+        "pair_recall": 0.07761028780137061,
+        "macro_entity_recall": 0.036128743662624856,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 27,
+      "initial_neural_calls": 496,
+      "initial_seconds": 18.167155099999988,
+      "methods": {
+        "random": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.610781799999997
+        },
+        "score": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.3117505999999994
+        },
+        "impact": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.3096675999999861
+        },
+        "risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11877,
+              "false_pairs": 3,
+              "pair_precision": 0.9997474747474747,
+              "pair_recall": 0.07557410742124118,
+              "macro_entity_recall": 0.0350941795212646,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.30383840000000784
+        },
+        "witness-risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.3080455999999831
+        },
+        "support-risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.30275459999998566
+        },
+        "witness-support": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 12197,
+              "false_pairs": 3,
+              "pair_precision": 0.9997540983606558,
+              "pair_recall": 0.07761028780137061,
+              "macro_entity_recall": 0.036128743662624856,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.31445920000001204
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "rate": 0.05,
+      "seed": 419,
+      "initial": {
+        "true_pairs": 11568,
+        "false_pairs": 44,
+        "pair_precision": 0.9962108163968308,
+        "pair_recall": 0.0736079207416787,
+        "macro_entity_recall": 0.042038655485183506,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 21,
+      "initial_neural_calls": 506,
+      "initial_seconds": 18.820813200000003,
+      "methods": {
+        "random": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.6040978999999934
+        },
+        "score": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.3156601999999839
+        },
+        "impact": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.32305870000002324
+        },
+        "risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.31018820000000413
+        },
+        "witness-risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.35175930000000516
+        },
+        "support-risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.32517949999999834
+        },
+        "witness-support": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11568,
+              "false_pairs": 44,
+              "pair_precision": 0.9962108163968308,
+              "pair_recall": 0.0736079207416787,
+              "macro_entity_recall": 0.042038655485183506,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.3195677999999898
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "rate": 0.05,
+      "seed": 421,
+      "initial": {
+        "true_pairs": 11660,
+        "false_pairs": 45,
+        "pair_precision": 0.9961554891072192,
+        "pair_recall": 0.07419332260096591,
+        "macro_entity_recall": 0.044223721555716945,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 23,
+      "initial_neural_calls": 479,
+      "initial_seconds": 18.109620200000005,
+      "methods": {
+        "random": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.6108775000000023
+        },
+        "score": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.31787559999999937
+        },
+        "impact": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.33072039999999103
+        },
+        "risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.33585200000001353
+        },
+        "witness-risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.3173586000000068
+        },
+        "support-risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.31152540000001316
+        },
+        "witness-support": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11660,
+              "false_pairs": 45,
+              "pair_precision": 0.9961554891072192,
+              "pair_recall": 0.07419332260096591,
+              "macro_entity_recall": 0.044223721555716945,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.30302549999998885
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "rate": 0.05,
+      "seed": 431,
+      "initial": {
+        "true_pairs": 11581,
+        "false_pairs": 61,
+        "pair_precision": 0.9947603504552482,
+        "pair_recall": 0.07369064056962146,
+        "macro_entity_recall": 0.04235022706935314,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 25,
+      "initial_neural_calls": 509,
+      "initial_seconds": 17.890854600000022,
+      "methods": {
+        "random": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11565,
+              "false_pairs": 61,
+              "pair_precision": 0.9947531395148804,
+              "pair_recall": 0.07358883155061499,
+              "macro_entity_recall": 0.04231229305083659,
+              "contaminated_groups": 2
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11565,
+              "false_pairs": 61,
+              "pair_precision": 0.9947531395148804,
+              "pair_recall": 0.07358883155061499,
+              "macro_entity_recall": 0.04231229305083659,
+              "contaminated_groups": 2
+            }
+          ],
+          "seconds": 0.5751613999999827
+        },
+        "score": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11581,
+              "false_pairs": 24,
+              "pair_precision": 0.9979319258940113,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11581,
+              "false_pairs": 24,
+              "pair_precision": 0.9979319258940113,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11581,
+              "false_pairs": 24,
+              "pair_precision": 0.9979319258940113,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 1
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11581,
+              "false_pairs": 24,
+              "pair_precision": 0.9979319258940113,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 1
+            }
+          ],
+          "seconds": 0.3047243999999773
+        },
+        "impact": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            }
+          ],
+          "seconds": 0.30127880000000007
+        },
+        "risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            }
+          ],
+          "seconds": 0.31208290000000855
+        },
+        "witness-risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            }
+          ],
+          "seconds": 0.28756070000000183
+        },
+        "support-risk": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            }
+          ],
+          "seconds": 0.28785980000000566
+        },
+        "witness-support": {
+          "curve": [
+            {
+              "judgements": 12,
+              "audited_bridges": 4,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            },
+            {
+              "judgements": 24,
+              "audited_bridges": 8,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            },
+            {
+              "judgements": 48,
+              "audited_bridges": 16,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            },
+            {
+              "judgements": 96,
+              "audited_bridges": 32,
+              "true_pairs": 11581,
+              "false_pairs": 61,
+              "pair_precision": 0.9947603504552482,
+              "pair_recall": 0.07369064056962146,
+              "macro_entity_recall": 0.04235022706935314,
+              "contaminated_groups": 2
+            }
+          ],
+          "seconds": 0.29405629999999655
+        }
+      }
+    }
+  ]
+}

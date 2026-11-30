@@ -53,3 +53,17 @@ The application exposes auditable merge bridges, exact split sizes, candidate co
 Run `node bench/repair-review.mjs camera evaluation` and the notebook equivalent from `web/` after restoring the data and native score caches. `scripts/report_repair.py` verifies the run counts and computes the fixed comparisons. The selection file and all raw per-run results remain in `reports/`; traces and initial states are included in the repair evidence release.
 
 [Initial protocol](repair-protocol.json) · [Development revision](repair-protocol-v2.json) · [Frozen selection](repair-selection.json) · [Machine-readable summary](repair-study.json)
+
+
+## Sensitivity at 1% and 5% error
+
+Five new paired noise seeds per rate and catalog. These are sensitivity checks, not a replacement primary test. The selected policy remains fixed.
+
+| Catalog | Noise | Initial false pairs | Selected false pairs | Random | Score | Impact | Selected true-pair retention |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Camera | 1% | 0 | 0 | 0 | 0 | 0 | 100.00% |
+| Camera | 5% | 172 | 172 | 172 | 135 | 172 | 100.00% |
+| Notebook | 1% | 104 | 104 | 77 | 104 | 104 | 100.00% |
+| Notebook | 5% | 2,409 | 479 | 1,920 | 1,985 | 893 | 96.12% |
+
+At 1% noise, the selected policy does not improve the notebook graph; random audits do better on these five seeds. At 5%, it removes 80.1% of notebook false pairs, but leaves camera contamination unchanged. This reinforces the domain-dependent result and the failed promotion decision.

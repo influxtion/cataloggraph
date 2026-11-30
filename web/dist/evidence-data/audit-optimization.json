@@ -1,0 +1,213 @@
+{
+  "protocol": "Same-process direct-path versus heavy-light aggregation. One full warm-up each, three alternating timed repetitions. Six real development snapshots and three explicitly synthetic tree shapes: chain 1,000 nodes/10,000 candidates; balanced and star 5,000/50,000. The earlier 5,000/50,000 chain reference run was stopped after more than 6 minutes without completing the first warm-up; no speedup is inferred from that incomplete run. No neural inference or UI rendering included. Exact split counts, top-three witnesses and complete support-risk ranking checked every run.",
+  "node": "v24.15.0",
+  "results": [
+    {
+      "name": "camera-101",
+      "records": 3865,
+      "edges": 32133,
+      "bridges": 477,
+      "times": {
+        "reference": [
+          12.351199999999949,
+          10.034099999999967,
+          9.612300000000005
+        ],
+        "optimized": [
+          15.168199999999956,
+          13.394900000000007,
+          12.608699999999999
+        ]
+      },
+      "reference_ms": 10.034099999999967,
+      "optimized_ms": 13.394900000000007,
+      "speedup": 0.7490985375030766,
+      "max_support_error": 0,
+      "exact_witnesses_and_ranking": true
+    },
+    {
+      "name": "camera-103",
+      "records": 3865,
+      "edges": 32133,
+      "bridges": 471,
+      "times": {
+        "reference": [
+          9.863099999999918,
+          9.504999999999882,
+          9.202199999999948
+        ],
+        "optimized": [
+          15.0231,
+          13.685799999999972,
+          13.672199999999975
+        ]
+      },
+      "reference_ms": 9.504999999999882,
+      "optimized_ms": 13.685799999999972,
+      "speedup": 0.6945154832015594,
+      "max_support_error": 0,
+      "exact_witnesses_and_ranking": true
+    },
+    {
+      "name": "camera-107",
+      "records": 3865,
+      "edges": 32133,
+      "bridges": 477,
+      "times": {
+        "reference": [
+          9.194899999999961,
+          9.495200000000068,
+          9.071500000000015
+        ],
+        "optimized": [
+          13.418099999999868,
+          12.475999999999885,
+          14.613200000000006
+        ]
+      },
+      "reference_ms": 9.194899999999961,
+      "optimized_ms": 13.418099999999868,
+      "speedup": 0.6852609534882027,
+      "max_support_error": 0,
+      "exact_witnesses_and_ranking": true
+    },
+    {
+      "name": "notebook-101",
+      "records": 1143,
+      "edges": 9254,
+      "bridges": 386,
+      "times": {
+        "reference": [
+          4.683299999999917,
+          6.165700000000015,
+          4.246900000000096
+        ],
+        "optimized": [
+          5.179499999999962,
+          5.185799999999972,
+          5.132600000000139
+        ]
+      },
+      "reference_ms": 4.683299999999917,
+      "optimized_ms": 5.179499999999962,
+      "speedup": 0.9041992470315575,
+      "max_support_error": 0,
+      "exact_witnesses_and_ranking": true
+    },
+    {
+      "name": "notebook-103",
+      "records": 1143,
+      "edges": 9254,
+      "bridges": 388,
+      "times": {
+        "reference": [
+          4.1698999999998705,
+          3.9049999999999727,
+          3.741999999999962
+        ],
+        "optimized": [
+          7.1965000000000146,
+          5.306599999999889,
+          6.072699999999941
+        ]
+      },
+      "reference_ms": 3.9049999999999727,
+      "optimized_ms": 6.072699999999941,
+      "speedup": 0.6430418100680111,
+      "max_support_error": 0,
+      "exact_witnesses_and_ranking": true
+    },
+    {
+      "name": "notebook-107",
+      "records": 1143,
+      "edges": 9254,
+      "bridges": 388,
+      "times": {
+        "reference": [
+          4.0840999999998076,
+          5.375999999999976,
+          3.833499999999958
+        ],
+        "optimized": [
+          5.173600000000079,
+          4.515300000000025,
+          4.599699999999984
+        ]
+      },
+      "reference_ms": 4.0840999999998076,
+      "optimized_ms": 4.599699999999984,
+      "speedup": 0.887905732982547,
+      "max_support_error": 0,
+      "exact_witnesses_and_ranking": true
+    },
+    {
+      "name": "synthetic-chain",
+      "records": 1000,
+      "edges": 10000,
+      "bridges": 999,
+      "times": {
+        "reference": [
+          1298.6522,
+          1433.7580000000007,
+          1358.2569000000003
+        ],
+        "optimized": [
+          133.21609999999964,
+          129.64019999999982,
+          145.7400000000007
+        ]
+      },
+      "reference_ms": 1358.2569000000003,
+      "optimized_ms": 133.21609999999964,
+      "speedup": 10.195891487590494,
+      "max_support_error": 0,
+      "exact_witnesses_and_ranking": true
+    },
+    {
+      "name": "synthetic-balanced",
+      "records": 5000,
+      "edges": 50000,
+      "bridges": 4999,
+      "times": {
+        "reference": [
+          550.3158999999996,
+          591.5776999999998,
+          558.9763000000003
+        ],
+        "optimized": [
+          325.4370999999992,
+          366.6050000000014,
+          344.2055999999993
+        ]
+      },
+      "reference_ms": 558.9763000000003,
+      "optimized_ms": 344.2055999999993,
+      "speedup": 1.6239605050005037,
+      "max_support_error": 0,
+      "exact_witnesses_and_ranking": true
+    },
+    {
+      "name": "synthetic-star",
+      "records": 5000,
+      "edges": 50000,
+      "bridges": 4999,
+      "times": {
+        "reference": [
+          77.54299999999967,
+          78.21680000000015,
+          77.66339999999946
+        ],
+        "optimized": [
+          81.58929999999964,
+          82.92599999999948,
+          93.95839999999953
+        ]
+      },
+      "reference_ms": 77.66339999999946,
+      "optimized_ms": 82.92599999999948,
+      "speedup": 0.9365386006801238,
+      "max_support_error": 0,
+      "exact_witnesses_and_ranking": true
+    }
+  ]
+}
