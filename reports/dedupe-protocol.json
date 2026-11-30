@@ -1,0 +1,16 @@
+{
+  "library": "dedupe==3.0.3",
+  "task": "Pair matching only on the identical WDC Products 80%-corner-case, 100%-unseen protocol used by the published browser matcher. Does not benchmark learned blocking, full-catalog clustering, active label acquisition or the commercial Dedupe.io service.",
+  "training": "All 19,835 original training pairs; no extra labels. Dedupe learns its own classifier and blocking rules through its public training API; blocking is not used to remove any benchmark test pair.",
+  "development": "The same 1,569 strict entity-disjoint validation pairs; select configuration by validation AP and select decision threshold by validation F1.",
+  "configurations": {
+    "string": "Title as String, brand as String with missing values, description as Text with training-only corpus and missing values.",
+    "text": "Title as Text with training-only corpus, brand as String with missing values, description as Text with training-only corpus and missing values.",
+    "combined": "Both title String and title Text, brand String and description Text, with training-only corpora. Duplicate title representations are explicit features."
+  },
+  "normalization": "Unicode NFKC, lowercase, whitespace normalization; empty optional fields become None. Title and description are limited to 1,600 characters. No model codes or target labels supplied as features.",
+  "seed": 17,
+  "cores": 0,
+  "test": "4,500 previously observed test pairs including 500 positives. Freeze the selected configuration and thresholds before executing this comparator on test. Retain all configurations, raw scores, timings, package versions and the actual trained settings.",
+  "claims": "A matched-data implementation comparison, not an independent blind benchmark, exhaustive tuning, or a claim that Dedupe is inferior for other workloads. Dedupe is designed for structured entity resolution; this is a difficult product-text task."
+}
