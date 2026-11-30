@@ -1,10 +1,12 @@
 import {importCSV,candidates,canonical,contentKey,edgeKey,codes,groups,decide,edit,exportCSV,validDecisions,unresolvedEdges} from './review-core.js';
+import {auditBridges,rankAudits,repairBridge,undoRepair,previewRepair} from './group-audit.js';
 import {gateScore} from './gate.js';
 import {codeBridges} from './code-bridges.js';
 import {rankReviewQueue,rankRefinementQueue} from './review-policy.js';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag); if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 let state={records:[],decisions:[],revision:0,name:'',scores:{}}, edges=[], selected=null, busy=false, cancelled=false, model=null, editing=null;
+let auditing=null,auditRows=null,auditRevision=-1;
 let worker=null, serial=0, recordMap=new Map(), gate=null; const pending=new Map();
 function status(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error);}
 const dbReady=new Promise((resolve,reject)=>{const r=indexedDB.open('cataloggraph-workspace',1);r.onupgradeneeded=()=>r.result.createObjectStore('workspace');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
@@ -32,7 +34,7 @@ function render(){
   if(!q.length)$('pair-list').append(el('p',state.records.length?'All candidate pairs reviewed. Import another catalog or undo a review.':'Your review queue will appear here.','empty'));
   $('groups').replaceChildren();for(const ids of g){const box=el('div',undefined,'group');box.append(el('strong',ids.length+' confirmed listings'));ids.forEach(id=>box.append(el('div',rows.get(id).title)));$('groups').append(box);}if(!g.length)$('groups').append(el('p','Confirmed matches will appear here.','empty'));
   $('history').replaceChildren();state.decisions.slice(-20).reverse().forEach(d=>{const n=el('div',undefined,'history-row');n.append(el('strong',d.action==='match'?'Same product':'Different products'),el('div',rows.get(d.a).title+' / '+rows.get(d.b).title),el('span',new Date(d.at).toLocaleString()));$('history').append(n);});if(!state.decisions.length)$('history').append(el('p','No decisions yet.','empty'));
-  renderPair();renderCatalog();
+  renderPair();renderCatalog();renderAudits();
 }
 function renderPair(){
   const e=edges.find(e=>e.key===selected), target=$('pair-detail');target.replaceChildren();$('decision-controls').hidden=!e;$('score').textContent='';
@@ -51,6 +53,40 @@ function renderPair(){
   if(s?.deferred){evidence.append(el('div','The inexpensive filter deferred this pair. You can review it manually or request the full neural model.'));const force=el('button','Run full model on this pair');force.disabled=busy;force.onclick=()=>forceScore(e);evidence.append(force);}
   target.append(evidence);$('accept').disabled=busy;$('reject').disabled=busy;
 }
+
+function renderAudits(){
+ $('audit-groups').disabled=busy||!state.decisions.some(d=>d.action==='match');
+ $('undo-repair').hidden=!state.repairUndo;
+ $('undo-repair').disabled=busy||!state.repairUndo||JSON.stringify(state.decisions)!==JSON.stringify(state.repairUndo.after);
+ if(auditRevision!==state.revision){auditRows=null;$('audit-list').replaceChildren(el('p','Run an audit to inspect the current merge decisions.','empty'));}
+ if(!auditRows)return;
+ const checked=new Set((state.audits||[]).filter(a=>a.revision===state.revision).map(a=>a.key));
+ const queue=rankAudits(auditRows,$('audit-order').value,checked);$('audit-list').replaceChildren();
+ for(const d of queue.slice(0,5)){const row=el('div',undefined,'audit-row'),text=el('div');
+  text.append(el('strong',d.relationships.toLocaleString()+' relationships depend on this merge'),el('p',byId().get(d.a).title+' / '+byId().get(d.b).title),el('small',`Separates ${d.leftSize} and ${d.rightSize} listings · ${d.witnesses.length} candidate checks available`));
+  const button=el('button','Inspect merge');button.disabled=busy;button.onclick=()=>openAudit(d);row.append(text,button);$('audit-list').append(row);
+ }
+ if(!queue.length)$('audit-list').append(el('p','All current merge bridges have been checked. New reviews or edits make them eligible again.','empty'));
+}
+function openAudit(d){
+ auditing=d;const target=$('audit-detail');target.replaceChildren();const parts=previewRepair(state,d.key),rows=byId();
+ target.append(el('p',`Splitting this merge removes ${parts.relationships.toLocaleString()} implied relationships and preserves the reviewed connections inside each side.`));
+ const cards=el('div',undefined,'cards');for(const [label,ids,endpoint] of [['First group',parts.left,d.a],['Second group',parts.right,d.b]]){
+  const card=el('article',undefined,'product');card.append(el('h3',label+' · '+ids.length+' listings'),el('strong',rows.get(endpoint).title),el('p',rows.get(endpoint).description||'No description available.','description'));
+  const members=el('details'),summary=el('summary','Show every group member');members.append(summary);for(const id of ids)members.append(el('p',rows.get(id).title));card.append(members);cards.append(card);
+ }target.append(cards);
+ const evidence=el('div',undefined,'evidence');evidence.append(el('strong','Candidate counterevidence'),el('p','Existing merge score: '+d.probability.toFixed(3)+'. These are model scores, not calibrated probabilities of reviewer error.'));
+ for(const w of d.witnesses)evidence.append(el('p',`${rows.get(w.a).title} / ${rows.get(w.b).title} · score ${w.probability.toFixed(3)}`));
+ if(!d.witnesses.length)evidence.append(el('p','No unreviewed candidate crosses this connection. Priority uses its existing pair score.'));
+ target.append(evidence);$('audit-dialog').showModal();
+}
+$('audit-order').onchange=renderAudits;
+$('audit-groups').onclick=()=>{try{auditRows=auditBridges(state.records,state.decisions,edges,state.scores,state.fastScores);auditRevision=state.revision;renderAudits();status('Group audit ready. Inspect a merge before deciding whether to split.');}catch(e){status(e.message,true);}};
+$('audit-keep').onclick=()=>mutate(async()=>{if(!auditing)return;await persist({...state,audits:[...(state.audits||[]),{key:auditing.key,revision:state.revision}]});$('audit-dialog').close();status('Merge retained and marked checked for this catalog revision.');});
+$('audit-split').onclick=()=>mutate(async()=>{if(!auditing)return;const preview=previewRepair(state,auditing.key);await persist(repairBridge(state,auditing.key));$('audit-dialog').close();selected=null;status(`Group split. Removed ${preview.relationships.toLocaleString()} implied relationships; unrelated reviews preserved. You can undo this repair.`);});
+$('close-audit').onclick=()=>$('audit-dialog').close();
+$('undo-repair').onclick=()=>mutate(async()=>{await persist(undoRepair(state));status('Group repair undone. The previous reviewed groups are restored.');});
+
 function renderCatalog(){const query=$('filter').value.toLowerCase();const target=$('catalog-list');target.replaceChildren();const filtered=state.records.filter(r=>(r.title+' '+r.sku).toLowerCase().includes(query));for(const r of filtered.slice(0,80)){const row=el('div',undefined,'catalog-row'),text=el('div',r.title);text.append(el('small',r.id));const button=el('button','Edit');button.disabled=busy;button.onclick=()=>openEdit(r.id);row.append(text,button);target.append(row);}if(filtered.length>80)target.append(el('p','Showing 80 of '+filtered.length+' listings. Narrow your search.','small'));}
 function openEdit(id){editing=id;const r=byId().get(id);for(const k of ['title','brand','description'])$('edit-form').elements[k].value=r[k]||'';$('edit-dialog').showModal();}
 async function importText(text,name){if(state.decisions.length&&!confirm('Replace the current workspace? Export first to keep these reviewed groups.'))return;const {records,skipped}=importCSV(text);await persist({records,decisions:[],revision:state.revision+1,name,scores:{}});recompute();status(`Imported ${records.length} listings from ${name}. ${skipped?skipped+' image-only rows skipped. ':''}Rank candidates to run the model.`);}

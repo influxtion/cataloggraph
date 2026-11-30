@@ -123,9 +123,9 @@ export function decide(state, a, b, action) {
   return {...state,decisions,revision:state.revision+1};
 }
 
-export function unresolvedEdges(records,decisions,edges) {
+export function unresolvedEdges(records,decisions,edges,partition=null) {
   const valid=validDecisions(records,decisions),reviewed=new Set(valid.map(d=>d.key));
-  const component=new Map();groups(records,valid).forEach((g,i)=>g.forEach(id=>component.set(id,i)));
+  const component=new Map();(partition||groups(records,valid)).forEach((g,i)=>g.forEach(id=>component.set(id,i)));
   const componentKey=(a,b)=>edgeKey(String(component.get(a)),String(component.get(b)));
   const blocked=new Set(valid.filter(d=>d.action==='different').map(d=>componentKey(d.a,d.b)));
   return edges.filter(e=>!reviewed.has(e.key)&&component.get(e.a)!==component.get(e.b)&&!blocked.has(componentKey(e.a,e.b)));

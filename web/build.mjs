@@ -6,6 +6,7 @@ for(const file of ['ort-wasm-simd-threaded.wasm','ort-wasm-simd-threaded.mjs']) 
 await copyFile('src/review-core.js','dist/review-core.js');
 await copyFile('src/code-bridges.js','dist/code-bridges.js');
 await copyFile('src/review-policy.js','dist/review-policy.js');
+await copyFile('src/group-audit.js','dist/group-audit.js');
 await copyFile('src/gate.js','dist/gate.js');
 await copyFile('src/triage.js','dist/triage.js');
 await copyFile('src/triage-worker.js','dist/triage-worker.js');
