@@ -37,3 +37,9 @@ Sources checked November 29, 2026. Tool capabilities and published research resu
 ## Correlated-review follow-up
 
 The subsequent disjoint-path cross-check is tested against 40 direct-audit baselines across three public domains and three error mechanisms, with policy selection frozen before 180 evaluation trials. It reduces remaining false relationships by 67.3% versus the development-selected strongest direct baseline under persistent pair-content misconceptions, retaining 99.991% of initially correct relationships. The paired interval excludes zero for this pooled condition; the camera-only comparison remains uncertain. Source-wide gains do not establish superiority, and identity-wide misconceptions show no gain. The promotion rule fails. These results improve the project's evidence but do not establish a general solution to correlated human error or research novelty. [Complete follow-up](repair-correlated-study.md)
+
+## Fresh-seed replication and conservative follow-up
+
+A further 180 trials retain the frozen previous method and its direct-confirmation reference. Under pair-shared misconceptions, the previous method leaves 5,490 versus 10,324 false relationships: 46.8% fewer, retaining 100% of initially correct relationships. The paired 95% interval is 1,530 to 8,325 fewer; Holm-adjusted p across three secondary conditions is 0.0093. This repeats the direction of the original result with a smaller effect. Source-shared superiority remains unsupported.
+
+Twelve new conservative confirmation configurations were also tested in development; the chosen one failed to beat the prior best on fresh evaluation. The live cross-check now stops on contradictory matching evidence, but that behavioral change is not advertised as an overall accuracy improvement. These experiments support a substantial internship project, not a new state-of-the-art algorithm. [Full study](repair-veto-study.md)

@@ -54,6 +54,8 @@ try{
     row($('correlated-results'),[category[0].toUpperCase()+category.slice(1),v.baseline_false_pairs.toLocaleString(),v.candidate_false_pairs.toLocaleString(),pct(v.candidate_true_retention),v.paired_sum_ci95.map(x=>x.toLocaleString(undefined,{maximumFractionDigits:1})).join(' to ')]);
    }
    $('correlated-selection').textContent='Frozen candidate: '+study.selection.candidate+'. '+(posthoc?'Each row uses the lowest-error eligible direct baseline on that evaluation cell. This is a demanding post-hoc comparison, not a deployable selection.':'Frozen baseline: '+study.selection.baseline+'. Both were selected before evaluation.');
+   const replication=study.prior_policy_replication[mode];
+   $('veto-replication').textContent=`Secondary replication of the previous method against direct confirmation: ${replication.baseline_false_pairs.toLocaleString()} versus ${replication.candidate_false_pairs.toLocaleString()} false relationships; ${pct(replication.candidate_true_retention)} true-pair retention. Holm-adjusted p across the three secondary conditions: ${replication.secondary_holm_p.toFixed(4)}. This compares the previous method, not the new conservative rule.`;
    const v=study.by_noise[mode];
    $('correlated-context').textContent=posthoc?'The full report names each per-cell baseline. Intervals here are descriptive because this comparator was selected using test outcomes.':`Across the three catalogs, the fixed baseline leaves ${v.baseline_false_pairs.toLocaleString()} false pairs and the candidate leaves ${v.candidate_false_pairs.toLocaleString()}. The paired 95% interval for fewer false pairs is ${v.paired_sum_ci95.map(x=>x.toLocaleString(undefined,{maximumFractionDigits:1})).join(' to ')}. Holm-adjusted one-sided p: ${v.holm_p.toFixed(4)}. Intervals reflect simulation seeds, not new merchants.`;
    $('correlated-promotion').textContent=study.promoted?'The predeclared cross-domain promotion rule passed.':'The predeclared cross-domain promotion rule did not pass. The alternative-pair policy remains experimental; the live default has not been changed.';
@@ -61,3 +63,24 @@ try{
   $('correlated-mode').onchange=renderCorrelated;$('correlated-baseline').onchange=renderCorrelated;renderCorrelated();$('correlated-section').hidden=false;
  }
 }catch(error){$('load-status').textContent+=' Correlated-review report unavailable: '+error.message;}
+
+try {
+ const manifest=await read('manifest');
+ if(manifest.vetoAvailable){
+  const study=await read('repair-veto-study');$('veto-section').hidden=false;
+  $('veto-selection').textContent=`Frozen candidate: ${study.selection.candidate}. Strongest development baseline: ${study.selection.baseline}.`;
+  function renderVeto(){
+   const mode=$('veto-mode').value;$('veto-results').replaceChildren();
+   for(const category of ['camera','notebook','monitor']){
+    const v=study.by_cell[category+'/'+mode];
+    row($('veto-results'),[category[0].toUpperCase()+category.slice(1),v.baseline_false_pairs.toLocaleString(),v.candidate_false_pairs.toLocaleString(),pct(v.baseline_worst_seed_retention),pct(v.candidate_worst_seed_retention)]);
+   }
+   const replication=study.prior_policy_replication[mode];
+   $('veto-replication').textContent=`Secondary replication of the previous method against direct confirmation: ${replication.baseline_false_pairs.toLocaleString()} versus ${replication.candidate_false_pairs.toLocaleString()} false relationships; ${pct(replication.candidate_true_retention)} true-pair retention. Holm-adjusted p across the three secondary conditions: ${replication.secondary_holm_p.toFixed(4)}. This compares the previous method, not the new conservative rule.`;
+   const v=study.by_noise[mode];
+   $('veto-context').textContent=`Pooled remaining false pairs: ${v.baseline_false_pairs.toLocaleString()} versus ${v.candidate_false_pairs.toLocaleString()}. Paired 95% interval for fewer false pairs: ${v.paired_sum_ci95.map(x=>x.toLocaleString(undefined,{maximumFractionDigits:1})).join(' to ')}. ${v.holm_p!==undefined?'Holm-adjusted p: '+v.holm_p.toFixed(4):'Independent-error control; unadjusted p: '+v.one_sided_p.toFixed(4)}. Candidate pooled true-pair retention: ${pct(v.candidate_true_retention)}.`;
+  }
+  $('veto-promotion').textContent=study.promoted?'The predeclared promotion criteria passed in this simulation study. This does not establish real-reviewer reliability.':'The predeclared promotion criteria did not pass. The workflow uses conservative guidance, while algorithmic superiority remains unproven.';
+  $('veto-mode').onchange=renderVeto;renderVeto();
+ }
+}catch(error){console.error(error);}

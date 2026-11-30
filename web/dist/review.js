@@ -1,7 +1,7 @@
 import {importCSV,candidates,canonical,contentKey,edgeKey,codes,groups,decide,edit,exportCSV,validDecisions,unresolvedEdges} from './review-core.js';
 import {rankAudits,repairBridge,undoRepair,previewRepair} from './group-audit.js';
-import {auditChallenges} from './audit-challenges-v3.js';
-import {rankRepairAudits,confirmationStatus} from './repair-policy.js';
+import {vetoPlan,vetoStatus} from './veto-audit.js';
+import {rankRepairAudits} from './repair-policy.js';
 import {gateScore} from './gate.js';
 import {codeBridges} from './code-bridges.js';
 import {rankReviewQueue,rankRefinementQueue} from './review-policy.js';
@@ -87,27 +87,27 @@ function openAudit(d){
  for(const w of d.witnesses)evidence.append(el('p',`${rows.get(w.a).title} / ${rows.get(w.b).title} · score ${w.probability.toFixed(3)}`));
  if(!d.witnesses.length)evidence.append(el('p','No unreviewed candidate crosses this connection. Inspect the group members directly.'));
  target.append(evidence);
- const questions=auditChallenges(state.records,state.decisions,d);
- auditSession={key:d.key,revision:state.revision,questions:[...questions,d],answers:[]};
+ const questions=vetoPlan(state.records,state.decisions,d,'strict3');
+ auditSession={key:d.key,revision:state.revision,questions,answers:[]};
  const crossCheck=el('section',undefined,'audit-crosscheck');crossCheck.id='audit-crosscheck';target.append(crossCheck);renderCrossCheck();
  $('audit-dialog').showModal();
 }
 function renderCrossCheck(){
  const target=$('audit-crosscheck');if(!target||!auditSession)return;target.replaceChildren();
- target.append(el('h3','Cross-check with other listings'));
+ target.append(el('h3','Conservative cross-check with other listings'));
  const unique=new Set(auditSession.questions.slice(0,3).map(q=>q.content));
  if(unique.size<3||auditSession.questions.slice(0,3).some(q=>q.key===auditSession.key)){
   target.append(el('p','This connection has too few independent listing paths for a guided cross-check. Inspect the group members or ask another reviewer before changing it.'));return;
  }
- target.append(el('p','These alternative pairs cross the same merge through separate paths. They can expose an assumption hidden in the original pair. Your answers provide review guidance; they are not independent reviewer votes or a guarantee of correctness.','small'));
- const result=confirmationStatus(auditSession.answers.map(a=>a.answer));
+ target.append(el('p','These alternative pairs cross the same merge through separate paths. They can expose an assumption hidden in the original pair. All three must indicate different products before the cross-check supports a split. Any matching answer stops the check. Your answers provide review guidance; they are not independent reviewer votes or a guarantee of correctness.','small'));
+ const result=vetoStatus(auditSession.answers.map(a=>a.answer),auditSession.questions.length);
  if(result!=='pending'){
   target.append(el('strong',result==='split'?'The cross-check supports inspecting a split.':'The cross-check does not support splitting this merge.'));
   target.append(el('p','No groups have changed. Make the final decision using the controls below.'));
   const reset=el('button','Restart cross-check');reset.onclick=()=>{auditSession.answers=[];renderCrossCheck();};target.append(reset);return;
  }
  const q=auditSession.questions[auditSession.answers.length],rows=byId(),cards=el('div',undefined,'cards');
- target.append(el('p',q.key===auditSession.key?'The answers disagree. Recheck the original pair before deciding.':`Identity check ${auditSession.answers.length+1} · alternative listing pair`));
+ target.append(el('p',`Identity check ${auditSession.answers.length+1} of 3 · alternative listing pair`));
  for(const id of [q.a,q.b]){const r=rows.get(id),card=el('article',undefined,'product');card.append(el('strong',r.title),el('p',r.source||'Source unspecified','small'));
   if(r.sku||r.variant)card.append(el('p',[r.sku?'SKU: '+r.sku:'',r.variant?'Variant: '+r.variant:''].filter(Boolean).join(' · ')));
   const detail=el('details');detail.append(el('summary','Inspect listing details'),el('p',r.description||'No description available.','description'));card.append(detail);cards.append(card);

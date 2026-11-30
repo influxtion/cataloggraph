@@ -109,6 +109,11 @@ The improvement is strongest on notebooks and monitors; the camera-only interval
 
 [Final comparison and all uncertainty](reports/repair-correlated-study.md) · [Disjoint-path mechanism and failed iterations](reports/disjoint-repair-design.md) · [Frozen protocol](reports/repair-correlated-protocol-v4.json) · [Raw-trace audit](scripts/audit_correlated_repair.py)
 
+
+The **fresh-seed follow-up** independently repeats the previous pair-shared comparison: **46.8% fewer false relationships** (10,324 to 5,490), **100% initial true-pair retention**, paired 95% interval **1,530 to 8,325 fewer**, secondary Holm-adjusted **p = 0.0093**. This is a replication on new simulated error seeds in the same three catalogs, not new merchants. The result is smaller than the original 67.3% gain and supports the same narrow error mechanism; source-shared superiority still fails.
+
+The same follow-up tested 12 conservative confirmation variants against 50 prior configurations. Its selected candidate failed to improve on the previous best in fresh evaluation, so it is not presented as an accuracy advance. The live guided cross-check now stops on a matching answer instead of letting mixed answers support a cut; split actions remain explicit and reversible. [All fresh results and rejected candidates](reports/repair-veto-study.md) · [Reproducible follow-up](https://github.com/influxtion/cataloggraph/releases/tag/evidence-v4)
+
 ## Resume wording
 
 - Built CatalogGraph, a product identity ML service over **200,000 offers**; trained a supervised bi-encoder and hybrid retrieval pipeline that improved **recall@20 from 85.43% to 92.60%** on a development-pair-disjoint WDC audit.

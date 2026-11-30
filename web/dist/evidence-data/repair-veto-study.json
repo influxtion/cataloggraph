@@ -1,0 +1,821 @@
+{
+  "protocol": {
+    "version": 6,
+    "status": "Safety and stopping-rule follow-up. Prior v4 evaluation informs hypothesis only; selection uses development only; new evaluation seeds are untouched.",
+    "initial": "512 judgments, at most 512 revealed native INT8 scores, same standard candidates and targeted coverage queue as repair-v2. All audit methods share each initial state.",
+    "budget": 96,
+    "rate": 0.03,
+    "noise": {
+      "independent": "Each reviewer has independent 3% error, persistent per reviewer and pair.",
+      "pair-shared": "2% of pair contents have a shared persistent misconception across ALL reviewers including the initial reviewer. Otherwise independent error probability (0.03-0.02)/(1-0.02).",
+      "source-shared": "2% of unordered source pairs have a shared persistent misconception across ALL reviewers and listings including the initial reviewer. Otherwise independent error probability (0.03-0.02)/(1-0.02)."
+    },
+    "development": {
+      "categories": [
+        "camera",
+        "notebook"
+      ],
+      "seeds": [
+        601,
+        607,
+        613,
+        617,
+        619
+      ]
+    },
+    "evaluation": {
+      "categories": [
+        "camera",
+        "notebook",
+        "monitor"
+      ],
+      "seeds": [
+        5001,
+        5018,
+        5035,
+        5052,
+        5069,
+        5086,
+        5103,
+        5120,
+        5137,
+        5154,
+        5171,
+        5188,
+        5205,
+        5222,
+        5239,
+        5256,
+        5273,
+        5290,
+        5307,
+        5324
+      ]
+    },
+    "rankings": [
+      "impact",
+      "risk",
+      "score",
+      "witness-risk",
+      "support-risk",
+      "witness-support",
+      "balanced-impact",
+      "relative-impact",
+      "relative-risk",
+      "identifier-impact"
+    ],
+    "strategies": [
+      "triple",
+      "sequential",
+      "unanimous",
+      "confirmed",
+      "diverse"
+    ],
+    "triple": "Existing three-vote majority on the original bridge, 32 bridge audits at budget 96.",
+    "sequential": "One original-pair vote; stop if same. If different, request two further original-pair votes, split only if at least two of all three say different. Never overspend.",
+    "diverse": "Same confirmed rule with the three disjoint-path alternative questions from v3; fourth question is the original bridge. Fallback includes original first if three alternatives are unavailable. All questions counted, no external expert.",
+    "selection": "All 50 previous methods are comparator candidates. Require >=99% initial true-pair retention in EVERY development trial (not only pooled cells). Select eligible baseline and new candidate by equal-cell mean remaining false-pair fraction, pooled false pairs, negative true pairs, name. Fresh evaluation only if candidate improves strongest eligible baseline score. Record strongest unconstrained baseline too.",
+    "promotion": "Across fresh trials: positive lower paired bootstrap interval and Holm-adjusted one-sided p<0.05 in BOTH correlated modes against selected strongest baseline; >=99% true-pair retention in EVERY trial, no category/noise cell false-pair regression. Independent condition is a reported control. Failure keeps policy experimental.",
+    "metrics": [
+      "false pairs",
+      "true pairs",
+      "true-pair retention",
+      "contaminated groups",
+      "judgments",
+      "audited bridges",
+      "distinct pair contents",
+      "distinct source pairs"
+    ],
+    "limits": "Synthetic error mechanisms are stress models, not measured human behavior. Source-wide misconceptions may be impossible to resolve without external evidence. Monitor has appeared in earlier graph studies but is not used to select this repair policy. No claims of novel crowd-resolution theory or superiority over PERC without an implementation comparison.",
+    "unanimous": "Budget-efficient direct baseline: up to three original-pair votes, stop at first same, split only on three different votes.",
+    "balanced-impact": "Cut impact / (1 + number of already checked bridges whose endpoints are in the current component)^2.",
+    "relative-impact": "Cut impact / component pair count.",
+    "relative-risk": "Relative impact times disagreement of the existing pair score.",
+    "confirmed": "Direct baseline: stop after first same vote; otherwise collect three votes, split on three different; if exactly two different, request a fourth vote and split only if it is different. Reserve four judgments before starting.",
+    "identifier-impact": "Pairs with nonempty disjoint sets of letter-leading alphanumeric title codes rank first, then cut impact. Unit-leading numeric tokens are excluded. No automatic code-based cuts.",
+    "candidate_rankings": [
+      "identifier-impact",
+      "support-risk",
+      "balanced-impact"
+    ],
+    "candidate_rules": [
+      "veto3",
+      "strict3",
+      "strict2",
+      "strict4"
+    ],
+    "candidate_definition": {
+      "veto3": "Use existing three-question plan, including fallback; stop at first same, split only if all three different.",
+      "strict3": "Use three distinct alternative questions only when all three are available; otherwise use three original-pair questions. Stop at first same; split only after three different.",
+      "strict2": "Use two distinct alternative questions when available; otherwise use three original-pair questions. Stop at first same; split only after all planned answers different.",
+      "strict4": "Use three distinct alternative questions then original if available; otherwise three original-pair questions. Stop at first same; split only after all planned answers different."
+    },
+    "evaluation_methods": "Only frozen selected candidate, selected strongest baseline, and prior identifier-impact/confirmed and identifier-impact/diverse references; deduplicate. Same initial graphs and 96-judgment cap."
+  },
+  "selection": {
+    "baseline": "identifier-impact/diverse",
+    "candidate": "identifier-impact/strict3",
+    "strongest_unconstrained_baseline": "identifier-impact/diverse"
+  },
+  "input_sha256": {
+    "reports/repair-veto-evaluation-camera.json": "cdd6da9260b5c3714a7559e9d561dedec42f51cb991906eefe07f29b04e4e662",
+    "reports/repair-veto-evaluation-notebook.json": "34b7314c37012705ae16febf319c68ad56f8c745c4566721e001944693140fcf",
+    "reports/repair-veto-evaluation-monitor.json": "2a54d108098e63febbbd4ba1786a07b197c33842ded79c843450ef9ae711c6b7"
+  },
+  "promoted": false,
+  "by_noise": {
+    "independent": {
+      "baseline": "identifier-impact/diverse",
+      "candidate": "identifier-impact/strict3",
+      "baseline_false_pairs": 2143,
+      "candidate_false_pairs": 2939,
+      "fewer_false_pairs": -796,
+      "relative_reduction": -0.37144190387307513,
+      "paired_sum_ci95": [
+        -2353.0,
+        93.0
+      ],
+      "one_sided_p": 0.8757124287571243,
+      "candidate_true_retention": 0.9999377852546076,
+      "candidate_worst_seed_retention": 0.9961180124223602,
+      "baseline_true_retention": 0.9999377852546076,
+      "baseline_worst_seed_retention": 0.9961180124223602
+    },
+    "pair-shared": {
+      "baseline": "identifier-impact/diverse",
+      "candidate": "identifier-impact/strict3",
+      "baseline_false_pairs": 5490,
+      "candidate_false_pairs": 5405,
+      "fewer_false_pairs": 85,
+      "relative_reduction": 0.015482695810564663,
+      "paired_sum_ci95": [
+        0.0,
+        255.0
+      ],
+      "one_sided_p": 0.5047495250474953,
+      "candidate_true_retention": 1.0,
+      "candidate_worst_seed_retention": 1.0,
+      "baseline_true_retention": 1.0,
+      "baseline_worst_seed_retention": 1.0,
+      "holm_p": 1
+    },
+    "source-shared": {
+      "baseline": "identifier-impact/diverse",
+      "candidate": "identifier-impact/strict3",
+      "baseline_false_pairs": 2964,
+      "candidate_false_pairs": 3072,
+      "fewer_false_pairs": -108,
+      "relative_reduction": -0.03643724696356275,
+      "paired_sum_ci95": [
+        -324.0,
+        0.0
+      ],
+      "one_sided_p": 1.0,
+      "candidate_true_retention": 0.9998693822024625,
+      "candidate_worst_seed_retention": 0.9946365822082486,
+      "baseline_true_retention": 0.9998693822024625,
+      "baseline_worst_seed_retention": 0.9946365822082486,
+      "holm_p": 1
+    }
+  },
+  "by_cell": {
+    "camera/independent": {
+      "baseline": "identifier-impact/diverse",
+      "candidate": "identifier-impact/strict3",
+      "baseline_false_pairs": 550,
+      "candidate_false_pairs": 639,
+      "fewer_false_pairs": -89,
+      "relative_reduction": -0.1618181818181818,
+      "paired_sum_ci95": [
+        -228.0,
+        0.0
+      ],
+      "one_sided_p": 1.0,
+      "candidate_true_retention": 0.999940035978413,
+      "candidate_worst_seed_retention": 0.9993604093380236,
+      "baseline_true_retention": 0.999940035978413,
+      "baseline_worst_seed_retention": 0.9993604093380236
+    },
+    "camera/pair-shared": {
+      "baseline": "identifier-impact/diverse",
+      "candidate": "identifier-impact/strict3",
+      "baseline_false_pairs": 287,
+      "candidate_false_pairs": 287,
+      "fewer_false_pairs": 0,
+      "relative_reduction": 0.0,
+      "paired_sum_ci95": [
+        0.0,
+        0.0
+      ],
+      "one_sided_p": 1.0,
+      "candidate_true_retention": 1.0,
+      "candidate_worst_seed_retention": 1.0,
+      "baseline_true_retention": 1.0,
+      "baseline_worst_seed_retention": 1.0
+    },
+    "camera/source-shared": {
+      "baseline": "identifier-impact/diverse",
+      "candidate": "identifier-impact/strict3",
+      "baseline_false_pairs": 1905,
+      "candidate_false_pairs": 1905,
+      "fewer_false_pairs": 0,
+      "relative_reduction": 0.0,
+      "paired_sum_ci95": [
+        0.0,
+        0.0
+      ],
+      "one_sided_p": 1.0,
+      "candidate_true_retention": 1.0,
+      "candidate_worst_seed_retention": 1.0,
+      "baseline_true_retention": 1.0,
+      "baseline_worst_seed_retention": 1.0
+    },
+    "notebook/independent": {
+      "baseline": "identifier-impact/diverse",
+      "candidate": "identifier-impact/strict3",
+      "baseline_false_pairs": 1585,
+      "candidate_false_pairs": 2220,
+      "fewer_false_pairs": -635,
+      "relative_reduction": -0.40063091482649843,
+      "paired_sum_ci95": [
+        -2142.0,
+        237.0
+      ],
+      "one_sided_p": 0.7561243875612439,
+      "candidate_true_retention": 1.0,
+      "candidate_worst_seed_retention": 1.0,
+      "baseline_true_retention": 1.0,
+      "baseline_worst_seed_retention": 1.0
+    },
+    "notebook/pair-shared": {
+      "baseline": "identifier-impact/diverse",
+      "candidate": "identifier-impact/strict3",
+      "baseline_false_pairs": 4363,
+      "candidate_false_pairs": 4278,
+      "fewer_false_pairs": 85,
+      "relative_reduction": 0.019482007792803117,
+      "paired_sum_ci95": [
+        0.0,
+        255.0
+      ],
+      "one_sided_p": 0.5053494650534947,
+      "candidate_true_retention": 1.0,
+      "candidate_worst_seed_retention": 1.0,
+      "baseline_true_retention": 1.0,
+      "baseline_worst_seed_retention": 1.0
+    },
+    "notebook/source-shared": {
+      "baseline": "identifier-impact/diverse",
+      "candidate": "identifier-impact/strict3",
+      "baseline_false_pairs": 948,
+      "candidate_false_pairs": 1056,
+      "fewer_false_pairs": -108,
+      "relative_reduction": -0.11392405063291139,
+      "paired_sum_ci95": [
+        -324.0,
+        0.0
+      ],
+      "one_sided_p": 1.0,
+      "candidate_true_retention": 0.9994922982604031,
+      "candidate_worst_seed_retention": 0.9946365822082486,
+      "baseline_true_retention": 0.9994922982604031,
+      "baseline_worst_seed_retention": 0.9946365822082486
+    },
+    "monitor/independent": {
+      "baseline": "identifier-impact/diverse",
+      "candidate": "identifier-impact/strict3",
+      "baseline_false_pairs": 8,
+      "candidate_false_pairs": 80,
+      "fewer_false_pairs": -72,
+      "relative_reduction": -9.0,
+      "paired_sum_ci95": [
+        -216.0,
+        0.0
+      ],
+      "one_sided_p": 1.0,
+      "candidate_true_retention": 0.9998110140983483,
+      "candidate_worst_seed_retention": 0.9961180124223602,
+      "baseline_true_retention": 0.9998110140983483,
+      "baseline_worst_seed_retention": 0.9961180124223602
+    },
+    "monitor/pair-shared": {
+      "baseline": "identifier-impact/diverse",
+      "candidate": "identifier-impact/strict3",
+      "baseline_false_pairs": 840,
+      "candidate_false_pairs": 840,
+      "fewer_false_pairs": 0,
+      "relative_reduction": 0.0,
+      "paired_sum_ci95": [
+        0.0,
+        0.0
+      ],
+      "one_sided_p": 1.0,
+      "candidate_true_retention": 1.0,
+      "candidate_worst_seed_retention": 1.0,
+      "baseline_true_retention": 1.0,
+      "baseline_worst_seed_retention": 1.0
+    },
+    "monitor/source-shared": {
+      "baseline": "identifier-impact/diverse",
+      "candidate": "identifier-impact/strict3",
+      "baseline_false_pairs": 111,
+      "candidate_false_pairs": 111,
+      "fewer_false_pairs": 0,
+      "relative_reduction": 0.0,
+      "paired_sum_ci95": [
+        0.0,
+        0.0
+      ],
+      "one_sided_p": 1.0,
+      "candidate_true_retention": 1.0,
+      "candidate_worst_seed_retention": 1.0,
+      "baseline_true_retention": 1.0,
+      "baseline_worst_seed_retention": 1.0
+    }
+  },
+  "all_methods": {
+    "identifier-impact/confirmed": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 250135,
+          "false_pairs": 1705,
+          "initial_true_pairs": 250150,
+          "initial_false_pairs": 6858,
+          "true_retention": 0.999940035978413,
+          "false_fraction": 0.24861475648877224,
+          "worst_seed_retention": 0.9993604093380236,
+          "judgments": 1864
+        },
+        "camera/pair-shared": {
+          "true_pairs": 243541,
+          "false_pairs": 1476,
+          "initial_true_pairs": 243541,
+          "initial_false_pairs": 1890,
+          "true_retention": 1.0,
+          "false_fraction": 0.780952380952381,
+          "worst_seed_retention": 1.0,
+          "judgments": 1860
+        },
+        "camera/source-shared": {
+          "true_pairs": 247813,
+          "false_pairs": 1905,
+          "initial_true_pairs": 247813,
+          "initial_false_pairs": 17567,
+          "true_retention": 1.0,
+          "false_fraction": 0.10844196504810155,
+          "worst_seed_retention": 1.0,
+          "judgments": 1862
+        },
+        "notebook/independent": {
+          "true_pairs": 98770,
+          "false_pairs": 1506,
+          "initial_true_pairs": 98770,
+          "initial_false_pairs": 6741,
+          "true_retention": 1.0,
+          "false_fraction": 0.22340898976412996,
+          "worst_seed_retention": 1.0,
+          "judgments": 1860
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 99489,
+          "false_pairs": 6940,
+          "initial_true_pairs": 99489,
+          "initial_false_pairs": 8881,
+          "true_retention": 1.0,
+          "false_fraction": 0.7814435311338813,
+          "worst_seed_retention": 1.0,
+          "judgments": 1860
+        },
+        "notebook/source-shared": {
+          "true_pairs": 104339,
+          "false_pairs": 726,
+          "initial_true_pairs": 104392,
+          "initial_false_pairs": 5056,
+          "true_retention": 0.9994922982604031,
+          "false_fraction": 0.14359177215189872,
+          "worst_seed_retention": 0.9946365822082486,
+          "judgments": 1860
+        },
+        "monitor/independent": {
+          "true_pairs": 52870,
+          "false_pairs": 8,
+          "initial_true_pairs": 52914,
+          "initial_false_pairs": 3834,
+          "true_retention": 0.9991684620327324,
+          "false_fraction": 0.0020865936358894104,
+          "worst_seed_retention": 0.9870476190476191,
+          "judgments": 1860
+        },
+        "monitor/pair-shared": {
+          "true_pairs": 52701,
+          "false_pairs": 1908,
+          "initial_true_pairs": 52701,
+          "initial_false_pairs": 1988,
+          "true_retention": 1.0,
+          "false_fraction": 0.959758551307847,
+          "worst_seed_retention": 1.0,
+          "judgments": 1860
+        },
+        "monitor/source-shared": {
+          "true_pairs": 53559,
+          "false_pairs": 271,
+          "initial_true_pairs": 53559,
+          "initial_false_pairs": 739,
+          "true_retention": 1.0,
+          "false_fraction": 0.36671177266576455,
+          "worst_seed_retention": 1.0,
+          "judgments": 1863
+        }
+      },
+      "pooled": {
+        "true_pairs": 1203217,
+        "false_pairs": 16445,
+        "initial_true_pairs": 1203329,
+        "initial_false_pairs": 53554,
+        "true_retention": 0.9999069248725826,
+        "false_fraction": 0.3070732344922882,
+        "worst_seed_retention": 0.9870476190476191,
+        "judgments": 16749
+      },
+      "eligible": false,
+      "selection_score": 0.401667812572074
+    },
+    "identifier-impact/diverse": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 250135,
+          "false_pairs": 550,
+          "initial_true_pairs": 250150,
+          "initial_false_pairs": 6858,
+          "true_retention": 0.999940035978413,
+          "false_fraction": 0.08019830854476524,
+          "worst_seed_retention": 0.9993604093380236,
+          "judgments": 1860
+        },
+        "camera/pair-shared": {
+          "true_pairs": 243541,
+          "false_pairs": 287,
+          "initial_true_pairs": 243541,
+          "initial_false_pairs": 1890,
+          "true_retention": 1.0,
+          "false_fraction": 0.15185185185185185,
+          "worst_seed_retention": 1.0,
+          "judgments": 1862
+        },
+        "camera/source-shared": {
+          "true_pairs": 247813,
+          "false_pairs": 1905,
+          "initial_true_pairs": 247813,
+          "initial_false_pairs": 17567,
+          "true_retention": 1.0,
+          "false_fraction": 0.10844196504810155,
+          "worst_seed_retention": 1.0,
+          "judgments": 1861
+        },
+        "notebook/independent": {
+          "true_pairs": 98770,
+          "false_pairs": 1585,
+          "initial_true_pairs": 98770,
+          "initial_false_pairs": 6741,
+          "true_retention": 1.0,
+          "false_fraction": 0.23512831924046879,
+          "worst_seed_retention": 1.0,
+          "judgments": 1861
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 99489,
+          "false_pairs": 4363,
+          "initial_true_pairs": 99489,
+          "initial_false_pairs": 8881,
+          "true_retention": 1.0,
+          "false_fraction": 0.49127350523589686,
+          "worst_seed_retention": 1.0,
+          "judgments": 1860
+        },
+        "notebook/source-shared": {
+          "true_pairs": 104339,
+          "false_pairs": 948,
+          "initial_true_pairs": 104392,
+          "initial_false_pairs": 5056,
+          "true_retention": 0.9994922982604031,
+          "false_fraction": 0.1875,
+          "worst_seed_retention": 0.9946365822082486,
+          "judgments": 1860
+        },
+        "monitor/independent": {
+          "true_pairs": 52904,
+          "false_pairs": 8,
+          "initial_true_pairs": 52914,
+          "initial_false_pairs": 3834,
+          "true_retention": 0.9998110140983483,
+          "false_fraction": 0.0020865936358894104,
+          "worst_seed_retention": 0.9961180124223602,
+          "judgments": 1861
+        },
+        "monitor/pair-shared": {
+          "true_pairs": 52701,
+          "false_pairs": 840,
+          "initial_true_pairs": 52701,
+          "initial_false_pairs": 1988,
+          "true_retention": 1.0,
+          "false_fraction": 0.4225352112676056,
+          "worst_seed_retention": 1.0,
+          "judgments": 1863
+        },
+        "monitor/source-shared": {
+          "true_pairs": 53559,
+          "false_pairs": 111,
+          "initial_true_pairs": 53559,
+          "initial_false_pairs": 739,
+          "true_retention": 1.0,
+          "false_fraction": 0.15020297699594046,
+          "worst_seed_retention": 1.0,
+          "judgments": 1860
+        }
+      },
+      "pooled": {
+        "true_pairs": 1203251,
+        "false_pairs": 10597,
+        "initial_true_pairs": 1203329,
+        "initial_false_pairs": 53554,
+        "true_retention": 0.9999351798219772,
+        "false_fraction": 0.19787504201366846,
+        "worst_seed_retention": 0.9946365822082486,
+        "judgments": 16748
+      },
+      "eligible": true,
+      "selection_score": 0.20324652575783553
+    },
+    "identifier-impact/strict3": {
+      "cells": {
+        "camera/independent": {
+          "true_pairs": 250135,
+          "false_pairs": 639,
+          "initial_true_pairs": 250150,
+          "initial_false_pairs": 6858,
+          "true_retention": 0.999940035978413,
+          "false_fraction": 0.09317585301837271,
+          "worst_seed_retention": 0.9993604093380236,
+          "judgments": 1880
+        },
+        "camera/pair-shared": {
+          "true_pairs": 243541,
+          "false_pairs": 287,
+          "initial_true_pairs": 243541,
+          "initial_false_pairs": 1890,
+          "true_retention": 1.0,
+          "false_fraction": 0.15185185185185185,
+          "worst_seed_retention": 1.0,
+          "judgments": 1881
+        },
+        "camera/source-shared": {
+          "true_pairs": 247813,
+          "false_pairs": 1905,
+          "initial_true_pairs": 247813,
+          "initial_false_pairs": 17567,
+          "true_retention": 1.0,
+          "false_fraction": 0.10844196504810155,
+          "worst_seed_retention": 1.0,
+          "judgments": 1880
+        },
+        "notebook/independent": {
+          "true_pairs": 98770,
+          "false_pairs": 2220,
+          "initial_true_pairs": 98770,
+          "initial_false_pairs": 6741,
+          "true_retention": 1.0,
+          "false_fraction": 0.32932799287939474,
+          "worst_seed_retention": 1.0,
+          "judgments": 1880
+        },
+        "notebook/pair-shared": {
+          "true_pairs": 99489,
+          "false_pairs": 4278,
+          "initial_true_pairs": 99489,
+          "initial_false_pairs": 8881,
+          "true_retention": 1.0,
+          "false_fraction": 0.4817025109784934,
+          "worst_seed_retention": 1.0,
+          "judgments": 1881
+        },
+        "notebook/source-shared": {
+          "true_pairs": 104339,
+          "false_pairs": 1056,
+          "initial_true_pairs": 104392,
+          "initial_false_pairs": 5056,
+          "true_retention": 0.9994922982604031,
+          "false_fraction": 0.2088607594936709,
+          "worst_seed_retention": 0.9946365822082486,
+          "judgments": 1880
+        },
+        "monitor/independent": {
+          "true_pairs": 52904,
+          "false_pairs": 80,
+          "initial_true_pairs": 52914,
+          "initial_false_pairs": 3834,
+          "true_retention": 0.9998110140983483,
+          "false_fraction": 0.020865936358894107,
+          "worst_seed_retention": 0.9961180124223602,
+          "judgments": 1881
+        },
+        "monitor/pair-shared": {
+          "true_pairs": 52701,
+          "false_pairs": 840,
+          "initial_true_pairs": 52701,
+          "initial_false_pairs": 1988,
+          "true_retention": 1.0,
+          "false_fraction": 0.4225352112676056,
+          "worst_seed_retention": 1.0,
+          "judgments": 1882
+        },
+        "monitor/source-shared": {
+          "true_pairs": 53559,
+          "false_pairs": 111,
+          "initial_true_pairs": 53559,
+          "initial_false_pairs": 739,
+          "true_retention": 1.0,
+          "false_fraction": 0.15020297699594046,
+          "worst_seed_retention": 1.0,
+          "judgments": 1881
+        }
+      },
+      "pooled": {
+        "true_pairs": 1203251,
+        "false_pairs": 11416,
+        "initial_true_pairs": 1203329,
+        "initial_false_pairs": 53554,
+        "true_retention": 0.9999351798219772,
+        "false_fraction": 0.21316801732830415,
+        "worst_seed_retention": 0.9946365822082486,
+        "judgments": 16926
+      },
+      "eligible": true,
+      "selection_score": 0.21855167309914725
+    }
+  },
+  "reference_comparisons": {
+    "identifier-impact/confirmed": {
+      "independent": {
+        "baseline": "identifier-impact/confirmed",
+        "candidate": "identifier-impact/strict3",
+        "baseline_false_pairs": 3219,
+        "candidate_false_pairs": 2939,
+        "fewer_false_pairs": 280,
+        "relative_reduction": 0.08698353525939732,
+        "paired_sum_ci95": [
+          -2534.025,
+          3998.199999999997
+        ],
+        "one_sided_p": 0.5017498250174982,
+        "candidate_true_retention": 0.9999377852546076,
+        "candidate_worst_seed_retention": 0.9961180124223602,
+        "baseline_true_retention": 0.999853173200874,
+        "baseline_worst_seed_retention": 0.9870476190476191
+      },
+      "pair-shared": {
+        "baseline": "identifier-impact/confirmed",
+        "candidate": "identifier-impact/strict3",
+        "baseline_false_pairs": 10324,
+        "candidate_false_pairs": 5405,
+        "fewer_false_pairs": 4919,
+        "relative_reduction": 0.47646261139093377,
+        "paired_sum_ci95": [
+          1618.975,
+          8401.124999999998
+        ],
+        "one_sided_p": 0.0025997400259974,
+        "candidate_true_retention": 1.0,
+        "candidate_worst_seed_retention": 1.0,
+        "baseline_true_retention": 1.0,
+        "baseline_worst_seed_retention": 1.0
+      },
+      "source-shared": {
+        "baseline": "identifier-impact/confirmed",
+        "candidate": "identifier-impact/strict3",
+        "baseline_false_pairs": 2902,
+        "candidate_false_pairs": 3072,
+        "fewer_false_pairs": -170,
+        "relative_reduction": -0.0585802894555479,
+        "paired_sum_ci95": [
+          -774.0,
+          320.0
+        ],
+        "one_sided_p": 0.7445255474452555,
+        "candidate_true_retention": 0.9998693822024625,
+        "candidate_worst_seed_retention": 0.9946365822082486,
+        "baseline_true_retention": 0.9998693822024625,
+        "baseline_worst_seed_retention": 0.9946365822082486
+      }
+    },
+    "identifier-impact/diverse": {
+      "independent": {
+        "baseline": "identifier-impact/diverse",
+        "candidate": "identifier-impact/strict3",
+        "baseline_false_pairs": 2143,
+        "candidate_false_pairs": 2939,
+        "fewer_false_pairs": -796,
+        "relative_reduction": -0.37144190387307513,
+        "paired_sum_ci95": [
+          -2353.0,
+          93.0
+        ],
+        "one_sided_p": 0.8757124287571243,
+        "candidate_true_retention": 0.9999377852546076,
+        "candidate_worst_seed_retention": 0.9961180124223602,
+        "baseline_true_retention": 0.9999377852546076,
+        "baseline_worst_seed_retention": 0.9961180124223602
+      },
+      "pair-shared": {
+        "baseline": "identifier-impact/diverse",
+        "candidate": "identifier-impact/strict3",
+        "baseline_false_pairs": 5490,
+        "candidate_false_pairs": 5405,
+        "fewer_false_pairs": 85,
+        "relative_reduction": 0.015482695810564663,
+        "paired_sum_ci95": [
+          0.0,
+          255.0
+        ],
+        "one_sided_p": 0.5047495250474953,
+        "candidate_true_retention": 1.0,
+        "candidate_worst_seed_retention": 1.0,
+        "baseline_true_retention": 1.0,
+        "baseline_worst_seed_retention": 1.0
+      },
+      "source-shared": {
+        "baseline": "identifier-impact/diverse",
+        "candidate": "identifier-impact/strict3",
+        "baseline_false_pairs": 2964,
+        "candidate_false_pairs": 3072,
+        "fewer_false_pairs": -108,
+        "relative_reduction": -0.03643724696356275,
+        "paired_sum_ci95": [
+          -324.0,
+          0.0
+        ],
+        "one_sided_p": 1.0,
+        "candidate_true_retention": 0.9998693822024625,
+        "candidate_worst_seed_retention": 0.9946365822082486,
+        "baseline_true_retention": 0.9998693822024625,
+        "baseline_worst_seed_retention": 0.9946365822082486
+      }
+    }
+  },
+  "scope": "Fresh noise seeds on fixed public catalogs; simulated reviewer errors, not humans or new merchants. Selection uses development only.",
+  "prior_policy_replication": {
+    "independent": {
+      "baseline": "identifier-impact/confirmed",
+      "candidate": "identifier-impact/diverse",
+      "baseline_false_pairs": 3219,
+      "candidate_false_pairs": 2143,
+      "fewer_false_pairs": 1076,
+      "relative_reduction": 0.33426529978254116,
+      "paired_sum_ci95": [
+        -945.025,
+        4331.0
+      ],
+      "one_sided_p": 0.5017498250174982,
+      "candidate_true_retention": 0.9999377852546076,
+      "candidate_worst_seed_retention": 0.9961180124223602,
+      "baseline_true_retention": 0.999853173200874,
+      "baseline_worst_seed_retention": 0.9870476190476191,
+      "secondary_holm_p": 1
+    },
+    "pair-shared": {
+      "baseline": "identifier-impact/confirmed",
+      "candidate": "identifier-impact/diverse",
+      "baseline_false_pairs": 10324,
+      "candidate_false_pairs": 5490,
+      "fewer_false_pairs": 4834,
+      "relative_reduction": 0.4682293684618365,
+      "paired_sum_ci95": [
+        1529.975,
+        8325.025
+      ],
+      "one_sided_p": 0.0030996900309969004,
+      "candidate_true_retention": 1.0,
+      "candidate_worst_seed_retention": 1.0,
+      "baseline_true_retention": 1.0,
+      "baseline_worst_seed_retention": 1.0,
+      "secondary_holm_p": 0.009299070092990702
+    },
+    "source-shared": {
+      "baseline": "identifier-impact/confirmed",
+      "candidate": "identifier-impact/diverse",
+      "baseline_false_pairs": 2902,
+      "candidate_false_pairs": 2964,
+      "fewer_false_pairs": -62,
+      "relative_reduction": -0.021364576154376293,
+      "paired_sum_ci95": [
+        -666.0,
+        480.0
+      ],
+      "one_sided_p": 0.7445255474452555,
+      "candidate_true_retention": 0.9998693822024625,
+      "candidate_worst_seed_retention": 0.9946365822082486,
+      "baseline_true_retention": 0.9998693822024625,
+      "baseline_worst_seed_retention": 0.9946365822082486,
+      "secondary_holm_p": 1
+    }
+  }
+}

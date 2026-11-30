@@ -29,6 +29,7 @@ jobs:
           python scripts/audit_correlated_repair.py
           python scripts/audit_correlated_repair.py --stress
           python scripts/audit_anchor_repair.py
+          python scripts/audit_veto_repair.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

@@ -1,0 +1,11 @@
+{
+  "scope": "Actual browser interaction with local production build and five synthetic listings; behavioral regression, not accuracy evidence.",
+  "checks": {
+    "different_then_same": "stops with no split recommendation",
+    "three_different": "recommends inspecting split without mutating graph",
+    "manual_split": "5 to 4 grouped listings",
+    "undo_repair": "4 to 5 grouped listings",
+    "cleanup": "all four test reviews undone",
+    "console_errors": 0
+  }
+}

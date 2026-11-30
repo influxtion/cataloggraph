@@ -37,6 +37,8 @@ def metrics(labels,decisions):
 for category in ([args.category] if args.category else protocol[args.phase]['categories']):
     report=read(f'reports/{family}-{category}.json' if args.stress else f'reports/{family}-{args.phase}-{category}.json')
     assert report['protocol']==protocol;assert len(report['trials'])==len(protocol[args.phase]['seeds'])*len(protocol['noise']);checks+=2
+    assert {(t['mode'],t['seed']) for t in report['trials']}=={(m,s) for m in protocol['noise'] for s in protocol[args.phase]['seeds']}
+    assert all(len(t['methods'])==(62 if args.phase=='development' else 3) for t in report['trials']);checks+=2
     if args.raw:
         labels=read(f'experiments/repair-correlated-v4/{category}-labels.json')
         source_labels=read(f'experiments/repair-correlated-v4/{category}-sources.json')

@@ -36,4 +36,5 @@ web/dist/models/accurate-v3/
 web/dist/runtime/
 web/dist/inference-worker.js
 web/dist/audit-local-data.json
+reports/repair-veto-evaluation-*-shard-*.json
 

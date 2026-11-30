@@ -1,0 +1,3539 @@
+{
+  "protocol": {
+    "version": 6,
+    "status": "Safety and stopping-rule follow-up. Prior v4 evaluation informs hypothesis only; selection uses development only; new evaluation seeds are untouched.",
+    "initial": "512 judgments, at most 512 revealed native INT8 scores, same standard candidates and targeted coverage queue as repair-v2. All audit methods share each initial state.",
+    "budget": 96,
+    "rate": 0.03,
+    "noise": {
+      "independent": "Each reviewer has independent 3% error, persistent per reviewer and pair.",
+      "pair-shared": "2% of pair contents have a shared persistent misconception across ALL reviewers including the initial reviewer. Otherwise independent error probability (0.03-0.02)/(1-0.02).",
+      "source-shared": "2% of unordered source pairs have a shared persistent misconception across ALL reviewers and listings including the initial reviewer. Otherwise independent error probability (0.03-0.02)/(1-0.02)."
+    },
+    "development": {
+      "categories": [
+        "camera",
+        "notebook"
+      ],
+      "seeds": [
+        601,
+        607,
+        613,
+        617,
+        619
+      ]
+    },
+    "evaluation": {
+      "categories": [
+        "camera",
+        "notebook",
+        "monitor"
+      ],
+      "seeds": [
+        5001,
+        5018,
+        5035,
+        5052,
+        5069,
+        5086,
+        5103,
+        5120,
+        5137,
+        5154,
+        5171,
+        5188,
+        5205,
+        5222,
+        5239,
+        5256,
+        5273,
+        5290,
+        5307,
+        5324
+      ]
+    },
+    "rankings": [
+      "impact",
+      "risk",
+      "score",
+      "witness-risk",
+      "support-risk",
+      "witness-support",
+      "balanced-impact",
+      "relative-impact",
+      "relative-risk",
+      "identifier-impact"
+    ],
+    "strategies": [
+      "triple",
+      "sequential",
+      "unanimous",
+      "confirmed",
+      "diverse"
+    ],
+    "triple": "Existing three-vote majority on the original bridge, 32 bridge audits at budget 96.",
+    "sequential": "One original-pair vote; stop if same. If different, request two further original-pair votes, split only if at least two of all three say different. Never overspend.",
+    "diverse": "Same confirmed rule with the three disjoint-path alternative questions from v3; fourth question is the original bridge. Fallback includes original first if three alternatives are unavailable. All questions counted, no external expert.",
+    "selection": "All 50 previous methods are comparator candidates. Require >=99% initial true-pair retention in EVERY development trial (not only pooled cells). Select eligible baseline and new candidate by equal-cell mean remaining false-pair fraction, pooled false pairs, negative true pairs, name. Fresh evaluation only if candidate improves strongest eligible baseline score. Record strongest unconstrained baseline too.",
+    "promotion": "Across fresh trials: positive lower paired bootstrap interval and Holm-adjusted one-sided p<0.05 in BOTH correlated modes against selected strongest baseline; >=99% true-pair retention in EVERY trial, no category/noise cell false-pair regression. Independent condition is a reported control. Failure keeps policy experimental.",
+    "metrics": [
+      "false pairs",
+      "true pairs",
+      "true-pair retention",
+      "contaminated groups",
+      "judgments",
+      "audited bridges",
+      "distinct pair contents",
+      "distinct source pairs"
+    ],
+    "limits": "Synthetic error mechanisms are stress models, not measured human behavior. Source-wide misconceptions may be impossible to resolve without external evidence. Monitor has appeared in earlier graph studies but is not used to select this repair policy. No claims of novel crowd-resolution theory or superiority over PERC without an implementation comparison.",
+    "unanimous": "Budget-efficient direct baseline: up to three original-pair votes, stop at first same, split only on three different votes.",
+    "balanced-impact": "Cut impact / (1 + number of already checked bridges whose endpoints are in the current component)^2.",
+    "relative-impact": "Cut impact / component pair count.",
+    "relative-risk": "Relative impact times disagreement of the existing pair score.",
+    "confirmed": "Direct baseline: stop after first same vote; otherwise collect three votes, split on three different; if exactly two different, request a fourth vote and split only if it is different. Reserve four judgments before starting.",
+    "identifier-impact": "Pairs with nonempty disjoint sets of letter-leading alphanumeric title codes rank first, then cut impact. Unit-leading numeric tokens are excluded. No automatic code-based cuts.",
+    "candidate_rankings": [
+      "identifier-impact",
+      "support-risk",
+      "balanced-impact"
+    ],
+    "candidate_rules": [
+      "veto3",
+      "strict3",
+      "strict2",
+      "strict4"
+    ],
+    "candidate_definition": {
+      "veto3": "Use existing three-question plan, including fallback; stop at first same, split only if all three different.",
+      "strict3": "Use three distinct alternative questions only when all three are available; otherwise use three original-pair questions. Stop at first same; split only after three different.",
+      "strict2": "Use two distinct alternative questions when available; otherwise use three original-pair questions. Stop at first same; split only after all planned answers different.",
+      "strict4": "Use three distinct alternative questions then original if available; otherwise three original-pair questions. Stop at first same; split only after all planned answers different."
+    },
+    "evaluation_methods": "Only frozen selected candidate, selected strongest baseline, and prior identifier-impact/confirmed and identifier-impact/diverse references; deduplicate. Same initial graphs and 96-judgment cap."
+  },
+  "phase": "evaluation",
+  "category": "camera",
+  "trials": [
+    {
+      "category": "camera",
+      "mode": "independent",
+      "seed": 5001,
+      "initial": {
+        "true_pairs": 12069,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.07679581564931884,
+        "macro_entity_recall": 0.04574393850700095,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 17,
+      "initial_neural_calls": 486,
+      "initial_seconds": 27.8967199,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12069,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07679581564931884,
+          "macro_entity_recall": 0.04574393850700095,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 89,
+          "distinct_sources": 25,
+          "seconds": 0.5544529000000002
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12069,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07679581564931884,
+          "macro_entity_recall": 0.04574393850700095,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 91,
+          "distinct_contents": 88,
+          "distinct_sources": 24,
+          "seconds": 0.526409499999998
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12069,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07679581564931884,
+          "macro_entity_recall": 0.04574393850700095,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 87,
+          "distinct_sources": 23,
+          "seconds": 0.24918230000000038
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "independent",
+      "seed": 5018,
+      "initial": {
+        "true_pairs": 12371,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.07871746088306598,
+        "macro_entity_recall": 0.04520309390008625,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 10,
+      "initial_neural_calls": 506,
+      "initial_seconds": 27.580457399999997,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12371,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07871746088306598,
+          "macro_entity_recall": 0.04520309390008625,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 89,
+          "distinct_sources": 28,
+          "seconds": 0.5479386000000013
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12371,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07871746088306598,
+          "macro_entity_recall": 0.04520309390008625,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 90,
+          "distinct_sources": 28,
+          "seconds": 0.6283173999999999
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12371,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07871746088306598,
+          "macro_entity_recall": 0.04520309390008625,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 86,
+          "distinct_sources": 25,
+          "seconds": 0.20648950000000332
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "independent",
+      "seed": 5035,
+      "initial": {
+        "true_pairs": 13100,
+        "false_pairs": 1564,
+        "pair_precision": 0.8933442444080743,
+        "pair_recall": 0.08335613431154833,
+        "macro_entity_recall": 0.04740164798903736,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 15,
+      "initial_neural_calls": 490,
+      "initial_seconds": 28.126296399999998,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 13100,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08335613431154833,
+          "macro_entity_recall": 0.04740164798903736,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 87,
+          "distinct_sources": 27,
+          "seconds": 0.640606500000009
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 13100,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08335613431154833,
+          "macro_entity_recall": 0.04740164798903736,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 90,
+          "distinct_contents": 87,
+          "distinct_sources": 28,
+          "seconds": 0.5528929999999964
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 13100,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08335613431154833,
+          "macro_entity_recall": 0.04740164798903736,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 86,
+          "distinct_contents": 86,
+          "distinct_sources": 21,
+          "seconds": 0.24188840000001074
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "independent",
+      "seed": 5052,
+      "initial": {
+        "true_pairs": 11887,
+        "false_pairs": 396,
+        "pair_precision": 0.9677603191402752,
+        "pair_recall": 0.07563773805812023,
+        "macro_entity_recall": 0.045111486433128185,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 19,
+      "initial_neural_calls": 480,
+      "initial_seconds": 28.421872600000004,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 11887,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07563773805812023,
+          "macro_entity_recall": 0.045111486433128185,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 88,
+          "distinct_sources": 26,
+          "seconds": 0.7355002999999997
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 11887,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07563773805812023,
+          "macro_entity_recall": 0.045111486433128185,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 91,
+          "distinct_contents": 89,
+          "distinct_sources": 26,
+          "seconds": 0.6622813000000024
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 11887,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07563773805812023,
+          "macro_entity_recall": 0.045111486433128185,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 85,
+          "distinct_contents": 84,
+          "distinct_sources": 25,
+          "seconds": 0.2508889999999956
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "independent",
+      "seed": 5069,
+      "initial": {
+        "true_pairs": 12700,
+        "false_pairs": 1470,
+        "pair_precision": 0.8962597035991532,
+        "pair_recall": 0.08081090883638654,
+        "macro_entity_recall": 0.0476154660953027,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 16,
+      "initial_neural_calls": 489,
+      "initial_seconds": 33.162689799999995,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12700,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08081090883638654,
+          "macro_entity_recall": 0.0476154660953027,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 80,
+          "distinct_contents": 89,
+          "distinct_sources": 29,
+          "seconds": 0.7431386000000056
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12700,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08081090883638654,
+          "macro_entity_recall": 0.0476154660953027,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 86,
+          "distinct_contents": 89,
+          "distinct_sources": 28,
+          "seconds": 0.8220498999999836
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12700,
+          "false_pairs": 1470,
+          "pair_precision": 0.8962597035991532,
+          "pair_recall": 0.08081090883638654,
+          "macro_entity_recall": 0.0476154660953027,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 85,
+          "distinct_contents": 85,
+          "distinct_sources": 23,
+          "seconds": 0.2607603999999992
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "independent",
+      "seed": 5086,
+      "initial": {
+        "true_pairs": 12728,
+        "false_pairs": 50,
+        "pair_precision": 0.9960870245734856,
+        "pair_recall": 0.08098907461964787,
+        "macro_entity_recall": 0.045255925919283645,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 8,
+      "initial_neural_calls": 507,
+      "initial_seconds": 35.2394798,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12728,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08098907461964787,
+          "macro_entity_recall": 0.045255925919283645,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 84,
+          "distinct_contents": 89,
+          "distinct_sources": 28,
+          "seconds": 0.6350773999999801
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12728,
+          "false_pairs": 50,
+          "pair_precision": 0.9960870245734856,
+          "pair_recall": 0.08098907461964787,
+          "macro_entity_recall": 0.045255925919283645,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 89,
+          "distinct_contents": 89,
+          "distinct_sources": 27,
+          "seconds": 0.6451882000000041
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12728,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08098907461964787,
+          "macro_entity_recall": 0.045255925919283645,
+          "contaminated_groups": 0,
+          "judgments": 95,
+          "audited_bridges": 87,
+          "distinct_contents": 86,
+          "distinct_sources": 26,
+          "seconds": 0.28689989999998944
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "independent",
+      "seed": 5103,
+      "initial": {
+        "true_pairs": 12620,
+        "false_pairs": 1386,
+        "pair_precision": 0.9010424103955448,
+        "pair_recall": 0.08030186374135419,
+        "macro_entity_recall": 0.04833607327499313,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 20,
+      "initial_neural_calls": 480,
+      "initial_seconds": 31.4992402,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12620,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08030186374135419,
+          "macro_entity_recall": 0.04833607327499313,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 82,
+          "distinct_contents": 91,
+          "distinct_sources": 28,
+          "seconds": 0.5675849999999919
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12620,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08030186374135419,
+          "macro_entity_recall": 0.04833607327499313,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 88,
+          "distinct_contents": 91,
+          "distinct_sources": 26,
+          "seconds": 0.6001422999999777
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12620,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08030186374135419,
+          "macro_entity_recall": 0.04833607327499313,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 88,
+          "distinct_sources": 25,
+          "seconds": 0.2841978999999992
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "independent",
+      "seed": 5120,
+      "initial": {
+        "true_pairs": 12097,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.07697398143258016,
+        "macro_entity_recall": 0.044533543476636864,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 13,
+      "initial_neural_calls": 509,
+      "initial_seconds": 29.90312459999998,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12097,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07697398143258016,
+          "macro_entity_recall": 0.044533543476636864,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 88,
+          "distinct_sources": 28,
+          "seconds": 0.6091234000000113
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12097,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07697398143258016,
+          "macro_entity_recall": 0.044533543476636864,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 89,
+          "distinct_sources": 27,
+          "seconds": 0.5577165999999852
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12097,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07697398143258016,
+          "macro_entity_recall": 0.044533543476636864,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 81,
+          "distinct_contents": 81,
+          "distinct_sources": 25,
+          "seconds": 0.22460299999997368
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "independent",
+      "seed": 5137,
+      "initial": {
+        "true_pairs": 12887,
+        "false_pairs": 282,
+        "pair_precision": 0.9785860733540892,
+        "pair_recall": 0.08200080174602467,
+        "macro_entity_recall": 0.04663144987786506,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 13,
+      "initial_neural_calls": 470,
+      "initial_seconds": 29.56554959999997,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12887,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08200080174602467,
+          "macro_entity_recall": 0.04663144987786506,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 85,
+          "distinct_contents": 89,
+          "distinct_sources": 25,
+          "seconds": 0.564669899999979
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12887,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08200080174602467,
+          "macro_entity_recall": 0.04663144987786506,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 89,
+          "distinct_contents": 90,
+          "distinct_sources": 24,
+          "seconds": 0.6204126999999862
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12887,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08200080174602467,
+          "macro_entity_recall": 0.04663144987786506,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 89,
+          "distinct_sources": 20,
+          "seconds": 0.28848080000001936
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "independent",
+      "seed": 5154,
+      "initial": {
+        "true_pairs": 11233,
+        "false_pairs": 399,
+        "pair_precision": 0.9656980742778541,
+        "pair_recall": 0.07147629440623071,
+        "macro_entity_recall": 0.04276035523805517,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 21,
+      "initial_neural_calls": 504,
+      "initial_seconds": 30.519353200000012,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 11226,
+          "false_pairs": 45,
+          "pair_precision": 0.9960074527548576,
+          "pair_recall": 0.07143175296041539,
+          "macro_entity_recall": 0.042013529248510734,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 86,
+          "distinct_contents": 88,
+          "distinct_sources": 27,
+          "seconds": 0.6490779999999795
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 11226,
+          "false_pairs": 84,
+          "pair_precision": 0.9925729442970822,
+          "pair_recall": 0.07143175296041539,
+          "macro_entity_recall": 0.042013529248510734,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 90,
+          "distinct_contents": 89,
+          "distinct_sources": 27,
+          "seconds": 0.6629891000000061
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 11226,
+          "false_pairs": 45,
+          "pair_precision": 0.9960074527548576,
+          "pair_recall": 0.07143175296041539,
+          "macro_entity_recall": 0.042013529248510734,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 86,
+          "distinct_sources": 26,
+          "seconds": 0.3566475999999675
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "independent",
+      "seed": 5171,
+      "initial": {
+        "true_pairs": 14369,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.09143086213149908,
+        "macro_entity_recall": 0.03947023615272503,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 12,
+      "initial_neural_calls": 489,
+      "initial_seconds": 29.80685310000001,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 14369,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.09143086213149908,
+          "macro_entity_recall": 0.03947023615272503,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 86,
+          "distinct_sources": 20,
+          "seconds": 0.6603996000000043
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 14369,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.09143086213149908,
+          "macro_entity_recall": 0.03947023615272503,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 92,
+          "distinct_contents": 86,
+          "distinct_sources": 20,
+          "seconds": 0.6178911999999546
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 14369,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.09143086213149908,
+          "macro_entity_recall": 0.03947023615272503,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 91,
+          "distinct_sources": 17,
+          "seconds": 0.2517324999999837
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "independent",
+      "seed": 5188,
+      "initial": {
+        "true_pairs": 12547,
+        "false_pairs": 276,
+        "pair_precision": 0.9784761756219293,
+        "pair_recall": 0.07983736009213717,
+        "macro_entity_recall": 0.04240523364781942,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 16,
+      "initial_neural_calls": 508,
+      "initial_seconds": 30.010309699999983,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12547,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07983736009213717,
+          "macro_entity_recall": 0.04240523364781942,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 90,
+          "distinct_sources": 26,
+          "seconds": 0.6250093999999808
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12547,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07983736009213717,
+          "macro_entity_recall": 0.04240523364781942,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 91,
+          "distinct_contents": 91,
+          "distinct_sources": 26,
+          "seconds": 0.6646892999999691
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12547,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07983736009213717,
+          "macro_entity_recall": 0.04240523364781942,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 86,
+          "distinct_sources": 26,
+          "seconds": 0.2518176000000094
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "independent",
+      "seed": 5205,
+      "initial": {
+        "true_pairs": 11693,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.07440330370266676,
+        "macro_entity_recall": 0.03972798809110337,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 31,
+      "initial_neural_calls": 502,
+      "initial_seconds": 30.37014969999995,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 11693,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07440330370266676,
+          "macro_entity_recall": 0.03972798809110337,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 89,
+          "distinct_sources": 22,
+          "seconds": 0.5914508999999962
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 11693,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07440330370266676,
+          "macro_entity_recall": 0.03972798809110337,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 91,
+          "distinct_contents": 91,
+          "distinct_sources": 22,
+          "seconds": 0.6123108000000357
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 11693,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07440330370266676,
+          "macro_entity_recall": 0.03972798809110337,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 89,
+          "distinct_sources": 20,
+          "seconds": 0.24535729999997422
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "independent",
+      "seed": 5222,
+      "initial": {
+        "true_pairs": 12117,
+        "false_pairs": 294,
+        "pair_precision": 0.9763113367174281,
+        "pair_recall": 0.07710124270633825,
+        "macro_entity_recall": 0.03845748977434114,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 21,
+      "initial_neural_calls": 487,
+      "initial_seconds": 30.331728500000025,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12117,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07710124270633825,
+          "macro_entity_recall": 0.03845748977434114,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 79,
+          "distinct_contents": 89,
+          "distinct_sources": 27,
+          "seconds": 0.517280999999959
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12117,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07710124270633825,
+          "macro_entity_recall": 0.03845748977434114,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 85,
+          "distinct_contents": 88,
+          "distinct_sources": 27,
+          "seconds": 0.5875716999999713
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12117,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07710124270633825,
+          "macro_entity_recall": 0.03845748977434114,
+          "contaminated_groups": 0,
+          "judgments": 95,
+          "audited_bridges": 85,
+          "distinct_contents": 85,
+          "distinct_sources": 26,
+          "seconds": 0.28863400000002004
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "independent",
+      "seed": 5239,
+      "initial": {
+        "true_pairs": 11820,
+        "false_pairs": 315,
+        "pair_precision": 0.9740420271940667,
+        "pair_recall": 0.07521141279103062,
+        "macro_entity_recall": 0.043849489605085355,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 16,
+      "initial_neural_calls": 504,
+      "initial_seconds": 29.331159799999966,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 11820,
+          "false_pairs": 315,
+          "pair_precision": 0.9740420271940667,
+          "pair_recall": 0.07521141279103062,
+          "macro_entity_recall": 0.043849489605085355,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 82,
+          "distinct_contents": 89,
+          "distinct_sources": 23,
+          "seconds": 0.6039106999999494
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 11820,
+          "false_pairs": 315,
+          "pair_precision": 0.9740420271940667,
+          "pair_recall": 0.07521141279103062,
+          "macro_entity_recall": 0.043849489605085355,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 88,
+          "distinct_contents": 89,
+          "distinct_sources": 23,
+          "seconds": 0.5627264999999898
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 11820,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07521141279103062,
+          "macro_entity_recall": 0.043849489605085355,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 85,
+          "distinct_contents": 84,
+          "distinct_sources": 24,
+          "seconds": 0.32477739999996263
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "independent",
+      "seed": 5256,
+      "initial": {
+        "true_pairs": 12861,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.08183536209013915,
+        "macro_entity_recall": 0.04539781501590059,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 9,
+      "initial_neural_calls": 490,
+      "initial_seconds": 28.62431409999996,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12861,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08183536209013915,
+          "macro_entity_recall": 0.04539781501590059,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 89,
+          "distinct_sources": 28,
+          "seconds": 0.9124177000000002
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12861,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08183536209013915,
+          "macro_entity_recall": 0.04539781501590059,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 94,
+          "distinct_contents": 89,
+          "distinct_sources": 28,
+          "seconds": 0.7948496
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12861,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08183536209013915,
+          "macro_entity_recall": 0.04539781501590059,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 90,
+          "distinct_sources": 25,
+          "seconds": 0.3664423999999999
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "independent",
+      "seed": 5273,
+      "initial": {
+        "true_pairs": 12508,
+        "false_pairs": 272,
+        "pair_precision": 0.978716744913928,
+        "pair_recall": 0.07958920060830889,
+        "macro_entity_recall": 0.04333859122003726,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 17,
+      "initial_neural_calls": 503,
+      "initial_seconds": 37.7317307,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12500,
+          "false_pairs": 96,
+          "pair_precision": 0.992378532867577,
+          "pair_recall": 0.07953829609880565,
+          "macro_entity_recall": 0.042485075803415054,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 90,
+          "distinct_sources": 28,
+          "seconds": 0.7700931999999957
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12500,
+          "false_pairs": 96,
+          "pair_precision": 0.992378532867577,
+          "pair_recall": 0.07953829609880565,
+          "macro_entity_recall": 0.042485075803415054,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 91,
+          "distinct_contents": 91,
+          "distinct_sources": 28,
+          "seconds": 0.7824566999999952
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12500,
+          "false_pairs": 96,
+          "pair_precision": 0.992378532867577,
+          "pair_recall": 0.07953829609880565,
+          "macro_entity_recall": 0.042485075803415054,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 87,
+          "distinct_sources": 25,
+          "seconds": 0.32149230000000534
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "independent",
+      "seed": 5290,
+      "initial": {
+        "true_pairs": 14630,
+        "false_pairs": 3,
+        "pair_precision": 0.9997949839404087,
+        "pair_recall": 0.09309162175404213,
+        "macro_entity_recall": 0.03919151308348899,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 12,
+      "initial_neural_calls": 483,
+      "initial_seconds": 37.4599849,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 14630,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.09309162175404213,
+          "macro_entity_recall": 0.03919151308348899,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 88,
+          "distinct_contents": 86,
+          "distinct_sources": 20,
+          "seconds": 0.7640406999999978
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 14630,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.09309162175404213,
+          "macro_entity_recall": 0.03919151308348899,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 91,
+          "distinct_contents": 84,
+          "distinct_sources": 19,
+          "seconds": 0.8239611000000004
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 14630,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.09309162175404213,
+          "macro_entity_recall": 0.03919151308348899,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 79,
+          "distinct_contents": 79,
+          "distinct_sources": 15,
+          "seconds": 0.29171250000000143
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "independent",
+      "seed": 5307,
+      "initial": {
+        "true_pairs": 12055,
+        "false_pairs": 57,
+        "pair_precision": 0.9952939233817701,
+        "pair_recall": 0.07670673275768818,
+        "macro_entity_recall": 0.04543603944391191,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 16,
+      "initial_neural_calls": 504,
+      "initial_seconds": 39.6441034,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12055,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07670673275768818,
+          "macro_entity_recall": 0.04543603944391191,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 73,
+          "distinct_contents": 91,
+          "distinct_sources": 30,
+          "seconds": 0.7759622000000017
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12055,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07670673275768818,
+          "macro_entity_recall": 0.04543603944391191,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 82,
+          "distinct_contents": 89,
+          "distinct_sources": 27,
+          "seconds": 0.8037667000000002
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12055,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07670673275768818,
+          "macro_entity_recall": 0.04543603944391191,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 87,
+          "distinct_sources": 25,
+          "seconds": 0.34164890000000014
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "independent",
+      "seed": 5324,
+      "initial": {
+        "true_pairs": 11858,
+        "false_pairs": 94,
+        "pair_precision": 0.9921352074966533,
+        "pair_recall": 0.07545320921117099,
+        "macro_entity_recall": 0.043579528709087434,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 11,
+      "initial_neural_calls": 491,
+      "initial_seconds": 38.321782000000006,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 11858,
+          "false_pairs": 94,
+          "pair_precision": 0.9921352074966533,
+          "pair_recall": 0.07545320921117099,
+          "macro_entity_recall": 0.043579528709087434,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 84,
+          "distinct_contents": 88,
+          "distinct_sources": 25,
+          "seconds": 0.7624354000000021
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 11858,
+          "false_pairs": 94,
+          "pair_precision": 0.9921352074966533,
+          "pair_recall": 0.07545320921117099,
+          "macro_entity_recall": 0.043579528709087434,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 89,
+          "distinct_contents": 88,
+          "distinct_sources": 24,
+          "seconds": 0.7491319000000003
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 11858,
+          "false_pairs": 94,
+          "pair_precision": 0.9921352074966533,
+          "pair_recall": 0.07545320921117099,
+          "macro_entity_recall": 0.043579528709087434,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 89,
+          "distinct_sources": 23,
+          "seconds": 0.28369050000000423
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "pair-shared",
+      "seed": 5001,
+      "initial": {
+        "true_pairs": 12364,
+        "false_pairs": 36,
+        "pair_precision": 0.9970967741935484,
+        "pair_recall": 0.07867291943725065,
+        "macro_entity_recall": 0.045932215902819644,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 19,
+      "initial_neural_calls": 490,
+      "initial_seconds": 34.0161558,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12364,
+          "false_pairs": 36,
+          "pair_precision": 0.9970967741935484,
+          "pair_recall": 0.07867291943725065,
+          "macro_entity_recall": 0.045932215902819644,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 88,
+          "distinct_sources": 26,
+          "seconds": 0.7682505000000092
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12364,
+          "false_pairs": 36,
+          "pair_precision": 0.9970967741935484,
+          "pair_recall": 0.07867291943725065,
+          "macro_entity_recall": 0.045932215902819644,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 88,
+          "distinct_sources": 26,
+          "seconds": 0.7234342999999935
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12364,
+          "false_pairs": 36,
+          "pair_precision": 0.9970967741935484,
+          "pair_recall": 0.07867291943725065,
+          "macro_entity_recall": 0.045932215902819644,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 89,
+          "distinct_sources": 24,
+          "seconds": 0.33306609999999637
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "pair-shared",
+      "seed": 5018,
+      "initial": {
+        "true_pairs": 11560,
+        "false_pairs": 70,
+        "pair_precision": 0.9939810834049871,
+        "pair_recall": 0.07355701623217546,
+        "macro_entity_recall": 0.04474420678559025,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 17,
+      "initial_neural_calls": 505,
+      "initial_seconds": 34.740974800000004,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 11560,
+          "false_pairs": 70,
+          "pair_precision": 0.9939810834049871,
+          "pair_recall": 0.07355701623217546,
+          "macro_entity_recall": 0.04474420678559025,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 83,
+          "distinct_contents": 90,
+          "distinct_sources": 30,
+          "seconds": 0.6719418999999907
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 11560,
+          "false_pairs": 70,
+          "pair_precision": 0.9939810834049871,
+          "pair_recall": 0.07355701623217546,
+          "macro_entity_recall": 0.04474420678559025,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 89,
+          "distinct_contents": 90,
+          "distinct_sources": 30,
+          "seconds": 0.7121805999999924
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 11560,
+          "false_pairs": 70,
+          "pair_precision": 0.9939810834049871,
+          "pair_recall": 0.07355701623217546,
+          "macro_entity_recall": 0.04474420678559025,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 89,
+          "distinct_sources": 26,
+          "seconds": 0.32849640000000363
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "pair-shared",
+      "seed": 5035,
+      "initial": {
+        "true_pairs": 12238,
+        "false_pairs": 70,
+        "pair_precision": 0.9943126421839454,
+        "pair_recall": 0.07787117341257468,
+        "macro_entity_recall": 0.04279365031854017,
+        "contaminated_groups": 3
+      },
+      "initial_wrong_judgements": 15,
+      "initial_neural_calls": 502,
+      "initial_seconds": 36.294239000000005,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12238,
+          "false_pairs": 70,
+          "pair_precision": 0.9943126421839454,
+          "pair_recall": 0.07787117341257468,
+          "macro_entity_recall": 0.04279365031854017,
+          "contaminated_groups": 3,
+          "judgments": 93,
+          "audited_bridges": 85,
+          "distinct_contents": 89,
+          "distinct_sources": 30,
+          "seconds": 0.7499141999999993
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12238,
+          "false_pairs": 70,
+          "pair_precision": 0.9943126421839454,
+          "pair_recall": 0.07787117341257468,
+          "macro_entity_recall": 0.04279365031854017,
+          "contaminated_groups": 3,
+          "judgments": 94,
+          "audited_bridges": 90,
+          "distinct_contents": 90,
+          "distinct_sources": 29,
+          "seconds": 0.7633736999999965
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12238,
+          "false_pairs": 70,
+          "pair_precision": 0.9943126421839454,
+          "pair_recall": 0.07787117341257468,
+          "macro_entity_recall": 0.04279365031854017,
+          "contaminated_groups": 3,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 89,
+          "distinct_sources": 25,
+          "seconds": 0.40938589999999386
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "pair-shared",
+      "seed": 5052,
+      "initial": {
+        "true_pairs": 12400,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.0789019897300152,
+        "macro_entity_recall": 0.04566047501335095,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 9,
+      "initial_neural_calls": 503,
+      "initial_seconds": 35.3748479,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12400,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.0789019897300152,
+          "macro_entity_recall": 0.04566047501335095,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 85,
+          "distinct_contents": 90,
+          "distinct_sources": 26,
+          "seconds": 0.7348864999999932
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12400,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.0789019897300152,
+          "macro_entity_recall": 0.04566047501335095,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 90,
+          "distinct_contents": 90,
+          "distinct_sources": 26,
+          "seconds": 0.778944399999993
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12400,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.0789019897300152,
+          "macro_entity_recall": 0.04566047501335095,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 91,
+          "distinct_sources": 22,
+          "seconds": 0.3535820999999996
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "pair-shared",
+      "seed": 5069,
+      "initial": {
+        "true_pairs": 11976,
+        "false_pairs": 17,
+        "pair_precision": 0.9985825064621029,
+        "pair_recall": 0.07620405072634372,
+        "macro_entity_recall": 0.04537486680574555,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 13,
+      "initial_neural_calls": 506,
+      "initial_seconds": 33.71660590000001,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 11976,
+          "false_pairs": 17,
+          "pair_precision": 0.9985825064621029,
+          "pair_recall": 0.07620405072634372,
+          "macro_entity_recall": 0.04537486680574555,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 89,
+          "distinct_sources": 23,
+          "seconds": 0.7366441999999952
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 11976,
+          "false_pairs": 17,
+          "pair_precision": 0.9985825064621029,
+          "pair_recall": 0.07620405072634372,
+          "macro_entity_recall": 0.04537486680574555,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 90,
+          "distinct_sources": 23,
+          "seconds": 0.6784189999999944
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 11976,
+          "false_pairs": 17,
+          "pair_precision": 0.9985825064621029,
+          "pair_recall": 0.07620405072634372,
+          "macro_entity_recall": 0.04537486680574555,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 90,
+          "distinct_sources": 25,
+          "seconds": 0.3095650000000023
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "pair-shared",
+      "seed": 5086,
+      "initial": {
+        "true_pairs": 11262,
+        "false_pairs": 329,
+        "pair_precision": 0.9716159088948322,
+        "pair_recall": 0.07166082325317995,
+        "macro_entity_recall": 0.04130200741052483,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 19,
+      "initial_neural_calls": 511,
+      "initial_seconds": 33.42785339999999,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 11262,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07166082325317995,
+          "macro_entity_recall": 0.04130200741052483,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 85,
+          "distinct_contents": 88,
+          "distinct_sources": 27,
+          "seconds": 0.6569373999999952
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 11262,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07166082325317995,
+          "macro_entity_recall": 0.04130200741052483,
+          "contaminated_groups": 0,
+          "judgments": 95,
+          "audited_bridges": 89,
+          "distinct_contents": 89,
+          "distinct_sources": 27,
+          "seconds": 0.7274939000000014
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 11262,
+          "false_pairs": 329,
+          "pair_precision": 0.9716159088948322,
+          "pair_recall": 0.07166082325317995,
+          "macro_entity_recall": 0.04130200741052483,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 90,
+          "distinct_sources": 27,
+          "seconds": 0.33572539999999573
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "pair-shared",
+      "seed": 5103,
+      "initial": {
+        "true_pairs": 11796,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.07505869926252091,
+        "macro_entity_recall": 0.04521161320090351,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 15,
+      "initial_neural_calls": 506,
+      "initial_seconds": 36.0630329,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 11796,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07505869926252091,
+          "macro_entity_recall": 0.04521161320090351,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 88,
+          "distinct_sources": 27,
+          "seconds": 0.6896123999999981
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 11796,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07505869926252091,
+          "macro_entity_recall": 0.04521161320090351,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 91,
+          "distinct_contents": 88,
+          "distinct_sources": 27,
+          "seconds": 0.6755607000000018
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 11796,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07505869926252091,
+          "macro_entity_recall": 0.04521161320090351,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 90,
+          "distinct_sources": 27,
+          "seconds": 0.35945560000000115
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "pair-shared",
+      "seed": 5120,
+      "initial": {
+        "true_pairs": 11767,
+        "false_pairs": 273,
+        "pair_precision": 0.9773255813953489,
+        "pair_recall": 0.07487417041557169,
+        "macro_entity_recall": 0.0419155596099322,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 18,
+      "initial_neural_calls": 507,
+      "initial_seconds": 34.944801999999996,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 11767,
+          "false_pairs": 3,
+          "pair_precision": 0.9997451146983857,
+          "pair_recall": 0.07487417041557169,
+          "macro_entity_recall": 0.0419155596099322,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 90,
+          "distinct_sources": 28,
+          "seconds": 0.8760485000000044
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 11767,
+          "false_pairs": 3,
+          "pair_precision": 0.9997451146983857,
+          "pair_recall": 0.07487417041557169,
+          "macro_entity_recall": 0.0419155596099322,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 92,
+          "distinct_contents": 91,
+          "distinct_sources": 28,
+          "seconds": 0.8178558000000048
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 11767,
+          "false_pairs": 273,
+          "pair_precision": 0.9773255813953489,
+          "pair_recall": 0.07487417041557169,
+          "macro_entity_recall": 0.0419155596099322,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 90,
+          "distinct_sources": 26,
+          "seconds": 0.2948291000000027
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "pair-shared",
+      "seed": 5137,
+      "initial": {
+        "true_pairs": 12260,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.07801116081370858,
+        "macro_entity_recall": 0.04501695102280173,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 18,
+      "initial_neural_calls": 493,
+      "initial_seconds": 33.29463399999999,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12260,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07801116081370858,
+          "macro_entity_recall": 0.04501695102280173,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 85,
+          "distinct_contents": 86,
+          "distinct_sources": 29,
+          "seconds": 0.6647210000000195
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12260,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07801116081370858,
+          "macro_entity_recall": 0.04501695102280173,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 89,
+          "distinct_contents": 87,
+          "distinct_sources": 29,
+          "seconds": 0.6807576000000117
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12260,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07801116081370858,
+          "macro_entity_recall": 0.04501695102280173,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 88,
+          "distinct_sources": 25,
+          "seconds": 0.24636999999999534
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "pair-shared",
+      "seed": 5154,
+      "initial": {
+        "true_pairs": 12409,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.07895925730320635,
+        "macro_entity_recall": 0.04552875134639748,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 10,
+      "initial_neural_calls": 505,
+      "initial_seconds": 32.84809709999998,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12409,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07895925730320635,
+          "macro_entity_recall": 0.04552875134639748,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 88,
+          "distinct_sources": 28,
+          "seconds": 0.7724609000000054
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12409,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07895925730320635,
+          "macro_entity_recall": 0.04552875134639748,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 89,
+          "distinct_sources": 28,
+          "seconds": 0.7297018000000098
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12409,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07895925730320635,
+          "macro_entity_recall": 0.04552875134639748,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 89,
+          "distinct_sources": 25,
+          "seconds": 0.2550771999999997
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "pair-shared",
+      "seed": 5171,
+      "initial": {
+        "true_pairs": 12116,
+        "false_pairs": 46,
+        "pair_precision": 0.9962177273474757,
+        "pair_recall": 0.07709487964265034,
+        "macro_entity_recall": 0.0436575285223491,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 16,
+      "initial_neural_calls": 493,
+      "initial_seconds": 35.274224499999995,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12116,
+          "false_pairs": 46,
+          "pair_precision": 0.9962177273474757,
+          "pair_recall": 0.07709487964265034,
+          "macro_entity_recall": 0.0436575285223491,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 88,
+          "distinct_sources": 28,
+          "seconds": 0.8062127000000037
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12116,
+          "false_pairs": 46,
+          "pair_precision": 0.9962177273474757,
+          "pair_recall": 0.07709487964265034,
+          "macro_entity_recall": 0.0436575285223491,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 92,
+          "distinct_contents": 88,
+          "distinct_sources": 27,
+          "seconds": 0.8400879999999888
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12116,
+          "false_pairs": 46,
+          "pair_precision": 0.9962177273474757,
+          "pair_recall": 0.07709487964265034,
+          "macro_entity_recall": 0.0436575285223491,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 90,
+          "distinct_sources": 24,
+          "seconds": 0.32522919999997246
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "pair-shared",
+      "seed": 5188,
+      "initial": {
+        "true_pairs": 11965,
+        "false_pairs": 414,
+        "pair_precision": 0.9665562646417319,
+        "pair_recall": 0.07613405702577677,
+        "macro_entity_recall": 0.04232397813039609,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 18,
+      "initial_neural_calls": 505,
+      "initial_seconds": 34.1680818,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 11965,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07613405702577677,
+          "macro_entity_recall": 0.04232397813039609,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 81,
+          "distinct_contents": 89,
+          "distinct_sources": 26,
+          "seconds": 0.7653000999999932
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 11965,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07613405702577677,
+          "macro_entity_recall": 0.04232397813039609,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 87,
+          "distinct_contents": 88,
+          "distinct_sources": 26,
+          "seconds": 0.6911493000000192
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 11965,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07613405702577677,
+          "macro_entity_recall": 0.04232397813039609,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 87,
+          "distinct_sources": 25,
+          "seconds": 0.35641079999998326
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "pair-shared",
+      "seed": 5205,
+      "initial": {
+        "true_pairs": 14484,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.09216261445560808,
+        "macro_entity_recall": 0.03766587931275142,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 20,
+      "initial_neural_calls": 454,
+      "initial_seconds": 33.85741340000002,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 14484,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.09216261445560808,
+          "macro_entity_recall": 0.03766587931275142,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 87,
+          "distinct_sources": 22,
+          "seconds": 0.7649676000000036
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 14484,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.09216261445560808,
+          "macro_entity_recall": 0.03766587931275142,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 88,
+          "distinct_sources": 22,
+          "seconds": 0.7167851000000083
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 14484,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.09216261445560808,
+          "macro_entity_recall": 0.03766587931275142,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 91,
+          "distinct_sources": 19,
+          "seconds": 0.2977613999999885
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "pair-shared",
+      "seed": 5222,
+      "initial": {
+        "true_pairs": 12093,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.07694852917782855,
+        "macro_entity_recall": 0.04241098143519207,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 12,
+      "initial_neural_calls": 507,
+      "initial_seconds": 33.72884469999999,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12093,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07694852917782855,
+          "macro_entity_recall": 0.04241098143519207,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 88,
+          "distinct_sources": 24,
+          "seconds": 0.7540904000000155
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12093,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07694852917782855,
+          "macro_entity_recall": 0.04241098143519207,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 94,
+          "distinct_contents": 89,
+          "distinct_sources": 24,
+          "seconds": 0.7515659999999916
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12093,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07694852917782855,
+          "macro_entity_recall": 0.04241098143519207,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 86,
+          "distinct_sources": 23,
+          "seconds": 0.2943712999999989
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "pair-shared",
+      "seed": 5239,
+      "initial": {
+        "true_pairs": 12258,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.07799843468633277,
+        "macro_entity_recall": 0.043982655053401855,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 8,
+      "initial_neural_calls": 505,
+      "initial_seconds": 35.92648680000001,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12258,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07799843468633277,
+          "macro_entity_recall": 0.043982655053401855,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 85,
+          "distinct_contents": 91,
+          "distinct_sources": 30,
+          "seconds": 0.7363091999999888
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12258,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07799843468633277,
+          "macro_entity_recall": 0.043982655053401855,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 90,
+          "distinct_contents": 91,
+          "distinct_sources": 29,
+          "seconds": 0.7388379000000131
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12258,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07799843468633277,
+          "macro_entity_recall": 0.043982655053401855,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 91,
+          "distinct_sources": 25,
+          "seconds": 0.28722490000000106
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "pair-shared",
+      "seed": 5256,
+      "initial": {
+        "true_pairs": 11744,
+        "false_pairs": 45,
+        "pair_precision": 0.9961828823479515,
+        "pair_recall": 0.07472781995074988,
+        "macro_entity_recall": 0.04398575526242593,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 16,
+      "initial_neural_calls": 488,
+      "initial_seconds": 35.0009553,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 11744,
+          "false_pairs": 45,
+          "pair_precision": 0.9961828823479515,
+          "pair_recall": 0.07472781995074988,
+          "macro_entity_recall": 0.04398575526242593,
+          "contaminated_groups": 1,
+          "judgments": 95,
+          "audited_bridges": 91,
+          "distinct_contents": 88,
+          "distinct_sources": 30,
+          "seconds": 0.7332658000000228
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 11744,
+          "false_pairs": 45,
+          "pair_precision": 0.9961828823479515,
+          "pair_recall": 0.07472781995074988,
+          "macro_entity_recall": 0.04398575526242593,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 92,
+          "distinct_contents": 86,
+          "distinct_sources": 30,
+          "seconds": 0.6866847999999882
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 11744,
+          "false_pairs": 45,
+          "pair_precision": 0.9961828823479515,
+          "pair_recall": 0.07472781995074988,
+          "macro_entity_recall": 0.04398575526242593,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 85,
+          "distinct_sources": 25,
+          "seconds": 0.2823153999999922
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "pair-shared",
+      "seed": 5273,
+      "initial": {
+        "true_pairs": 12566,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.07995825830220735,
+        "macro_entity_recall": 0.04573934526882386,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 10,
+      "initial_neural_calls": 507,
+      "initial_seconds": 30.26752059999999,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12566,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07995825830220735,
+          "macro_entity_recall": 0.04573934526882386,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 89,
+          "distinct_sources": 27,
+          "seconds": 0.5938955000000132
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12566,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07995825830220735,
+          "macro_entity_recall": 0.04573934526882386,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 94,
+          "distinct_contents": 90,
+          "distinct_sources": 27,
+          "seconds": 0.643326000000001
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12566,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07995825830220735,
+          "macro_entity_recall": 0.04573934526882386,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 92,
+          "distinct_sources": 26,
+          "seconds": 0.2901491999999853
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "pair-shared",
+      "seed": 5290,
+      "initial": {
+        "true_pairs": 11746,
+        "false_pairs": 308,
+        "pair_precision": 0.9744483159117305,
+        "pair_recall": 0.07474054607812569,
+        "macro_entity_recall": 0.04227327738253795,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 21,
+      "initial_neural_calls": 502,
+      "initial_seconds": 29.52673749999999,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 11746,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07474054607812569,
+          "macro_entity_recall": 0.04227327738253795,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 87,
+          "distinct_sources": 25,
+          "seconds": 0.6282614999999933
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 11746,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07474054607812569,
+          "macro_entity_recall": 0.04227327738253795,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 90,
+          "distinct_contents": 88,
+          "distinct_sources": 25,
+          "seconds": 0.6537816999999922
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 11746,
+          "false_pairs": 308,
+          "pair_precision": 0.9744483159117305,
+          "pair_recall": 0.07474054607812569,
+          "macro_entity_recall": 0.04227327738253795,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 90,
+          "distinct_sources": 23,
+          "seconds": 0.2305486999999848
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "pair-shared",
+      "seed": 5307,
+      "initial": {
+        "true_pairs": 12244,
+        "false_pairs": 282,
+        "pair_precision": 0.97748682739901,
+        "pair_recall": 0.07790935179470211,
+        "macro_entity_recall": 0.04358743476624233,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 12,
+      "initial_neural_calls": 510,
+      "initial_seconds": 30.65620259999999,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12244,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07790935179470211,
+          "macro_entity_recall": 0.04358743476624233,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 88,
+          "distinct_sources": 28,
+          "seconds": 0.5858399999999965
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12244,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07790935179470211,
+          "macro_entity_recall": 0.04358743476624233,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 91,
+          "distinct_contents": 89,
+          "distinct_sources": 27,
+          "seconds": 0.5729772999999987
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12244,
+          "false_pairs": 282,
+          "pair_precision": 0.97748682739901,
+          "pair_recall": 0.07790935179470211,
+          "macro_entity_recall": 0.04358743476624233,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 88,
+          "distinct_sources": 25,
+          "seconds": 0.2235851000000257
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "pair-shared",
+      "seed": 5324,
+      "initial": {
+        "true_pairs": 12293,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.07822114191540944,
+        "macro_entity_recall": 0.0449773240070386,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 13,
+      "initial_neural_calls": 503,
+      "initial_seconds": 30.679585999999983,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12293,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07822114191540944,
+          "macro_entity_recall": 0.0449773240070386,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 87,
+          "distinct_sources": 26,
+          "seconds": 0.6094805999999807
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12293,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07822114191540944,
+          "macro_entity_recall": 0.0449773240070386,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 92,
+          "distinct_contents": 88,
+          "distinct_sources": 26,
+          "seconds": 0.6280192999999854
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12293,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07822114191540944,
+          "macro_entity_recall": 0.0449773240070386,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 91,
+          "distinct_sources": 23,
+          "seconds": 0.27736209999999845
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "source-shared",
+      "seed": 5001,
+      "initial": {
+        "true_pairs": 12082,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.07687853547726159,
+        "macro_entity_recall": 0.04551690072380308,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 16,
+      "initial_neural_calls": 488,
+      "initial_seconds": 28.722989299999988,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12082,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07687853547726159,
+          "macro_entity_recall": 0.04551690072380308,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 87,
+          "distinct_sources": 26,
+          "seconds": 0.5579190999999991
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12082,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07687853547726159,
+          "macro_entity_recall": 0.04551690072380308,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 88,
+          "distinct_sources": 25,
+          "seconds": 0.5190076999999874
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12082,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07687853547726159,
+          "macro_entity_recall": 0.04551690072380308,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 89,
+          "distinct_sources": 23,
+          "seconds": 0.2419875999999931
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "source-shared",
+      "seed": 5018,
+      "initial": {
+        "true_pairs": 12221,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.07776300132988032,
+        "macro_entity_recall": 0.044967077438395495,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 7,
+      "initial_neural_calls": 506,
+      "initial_seconds": 28.785850500000002,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12221,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07776300132988032,
+          "macro_entity_recall": 0.044967077438395495,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 88,
+          "distinct_sources": 28,
+          "seconds": 0.5994349999999977
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12221,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07776300132988032,
+          "macro_entity_recall": 0.044967077438395495,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 92,
+          "distinct_contents": 88,
+          "distinct_sources": 28,
+          "seconds": 0.5336520000000019
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12221,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07776300132988032,
+          "macro_entity_recall": 0.044967077438395495,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 89,
+          "distinct_sources": 26,
+          "seconds": 0.28882790000000386
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "source-shared",
+      "seed": 5035,
+      "initial": {
+        "true_pairs": 9471,
+        "false_pairs": 87,
+        "pair_precision": 0.9908976773383553,
+        "pair_recall": 0.060264576188143064,
+        "macro_entity_recall": 0.050611832626743875,
+        "contaminated_groups": 3
+      },
+      "initial_wrong_judgements": 22,
+      "initial_neural_calls": 474,
+      "initial_seconds": 29.037599199999995,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 9471,
+          "false_pairs": 87,
+          "pair_precision": 0.9908976773383553,
+          "pair_recall": 0.060264576188143064,
+          "macro_entity_recall": 0.050611832626743875,
+          "contaminated_groups": 3,
+          "judgments": 93,
+          "audited_bridges": 88,
+          "distinct_contents": 86,
+          "distinct_sources": 18,
+          "seconds": 0.6582127999999793
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 9471,
+          "false_pairs": 87,
+          "pair_precision": 0.9908976773383553,
+          "pair_recall": 0.060264576188143064,
+          "macro_entity_recall": 0.050611832626743875,
+          "contaminated_groups": 3,
+          "judgments": 94,
+          "audited_bridges": 92,
+          "distinct_contents": 87,
+          "distinct_sources": 17,
+          "seconds": 0.6568834999999963
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 9471,
+          "false_pairs": 87,
+          "pair_precision": 0.9908976773383553,
+          "pair_recall": 0.060264576188143064,
+          "macro_entity_recall": 0.050611832626743875,
+          "contaminated_groups": 3,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 88,
+          "distinct_sources": 16,
+          "seconds": 0.2309605000000156
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "source-shared",
+      "seed": 5052,
+      "initial": {
+        "true_pairs": 12498,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.07952556997142984,
+        "macro_entity_recall": 0.04560075287630671,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 8,
+      "initial_neural_calls": 504,
+      "initial_seconds": 27.822544300000008,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12498,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07952556997142984,
+          "macro_entity_recall": 0.04560075287630671,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 89,
+          "distinct_sources": 26,
+          "seconds": 0.6215010000000184
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12498,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07952556997142984,
+          "macro_entity_recall": 0.04560075287630671,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 92,
+          "distinct_contents": 89,
+          "distinct_sources": 26,
+          "seconds": 0.5606903999999923
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12498,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07952556997142984,
+          "macro_entity_recall": 0.04560075287630671,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 90,
+          "distinct_sources": 25,
+          "seconds": 0.26424139999999896
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "source-shared",
+      "seed": 5069,
+      "initial": {
+        "true_pairs": 9249,
+        "false_pairs": 1656,
+        "pair_precision": 0.8481430536451169,
+        "pair_recall": 0.05885197604942828,
+        "macro_entity_recall": 0.0532649599913247,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 20,
+      "initial_neural_calls": 462,
+      "initial_seconds": 28.401842000000006,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 9249,
+          "false_pairs": 1656,
+          "pair_precision": 0.8481430536451169,
+          "pair_recall": 0.05885197604942828,
+          "macro_entity_recall": 0.0532649599913247,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 83,
+          "distinct_contents": 84,
+          "distinct_sources": 21,
+          "seconds": 0.45786410000000616
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 9249,
+          "false_pairs": 1656,
+          "pair_precision": 0.8481430536451169,
+          "pair_recall": 0.05885197604942828,
+          "macro_entity_recall": 0.0532649599913247,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 89,
+          "distinct_contents": 86,
+          "distinct_sources": 20,
+          "seconds": 0.5284489999999642
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 9249,
+          "false_pairs": 1656,
+          "pair_precision": 0.8481430536451169,
+          "pair_recall": 0.05885197604942828,
+          "macro_entity_recall": 0.0532649599913247,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 92,
+          "distinct_sources": 20,
+          "seconds": 0.23950839999999152
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "source-shared",
+      "seed": 5086,
+      "initial": {
+        "true_pairs": 15220,
+        "false_pairs": 19,
+        "pair_precision": 0.9987531990288077,
+        "pair_recall": 0.09684582932990576,
+        "macro_entity_recall": 0.04096876596316307,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 14,
+      "initial_neural_calls": 466,
+      "initial_seconds": 28.94442279999997,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 15220,
+          "false_pairs": 19,
+          "pair_precision": 0.9987531990288077,
+          "pair_recall": 0.09684582932990576,
+          "macro_entity_recall": 0.04096876596316307,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 86,
+          "distinct_sources": 20,
+          "seconds": 0.6079122999999672
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 15220,
+          "false_pairs": 19,
+          "pair_precision": 0.9987531990288077,
+          "pair_recall": 0.09684582932990576,
+          "macro_entity_recall": 0.04096876596316307,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 94,
+          "distinct_contents": 87,
+          "distinct_sources": 20,
+          "seconds": 0.5680259000000079
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 15220,
+          "false_pairs": 19,
+          "pair_precision": 0.9987531990288077,
+          "pair_recall": 0.09684582932990576,
+          "macro_entity_recall": 0.04096876596316307,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 89,
+          "distinct_sources": 16,
+          "seconds": 0.26183129999996163
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "source-shared",
+      "seed": 5103,
+      "initial": {
+        "true_pairs": 11989,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.07628677055428648,
+        "macro_entity_recall": 0.04654941639981346,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 11,
+      "initial_neural_calls": 506,
+      "initial_seconds": 29.894196299999983,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 11989,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07628677055428648,
+          "macro_entity_recall": 0.04654941639981346,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 86,
+          "distinct_sources": 26,
+          "seconds": 0.6600359000000171
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 11989,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07628677055428648,
+          "macro_entity_recall": 0.04654941639981346,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 92,
+          "distinct_contents": 87,
+          "distinct_sources": 26,
+          "seconds": 0.6705745999999927
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 11989,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07628677055428648,
+          "macro_entity_recall": 0.04654941639981346,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 88,
+          "distinct_sources": 23,
+          "seconds": 0.2311524999999674
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "source-shared",
+      "seed": 5120,
+      "initial": {
+        "true_pairs": 12862,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.08184172515382707,
+        "macro_entity_recall": 0.04594390620466228,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 4,
+      "initial_neural_calls": 506,
+      "initial_seconds": 29.642141499999997,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12862,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08184172515382707,
+          "macro_entity_recall": 0.04594390620466228,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 89,
+          "distinct_sources": 27,
+          "seconds": 0.5384311999999918
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12862,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08184172515382707,
+          "macro_entity_recall": 0.04594390620466228,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 92,
+          "distinct_contents": 90,
+          "distinct_sources": 27,
+          "seconds": 0.5636393999999855
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12862,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08184172515382707,
+          "macro_entity_recall": 0.04594390620466228,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 91,
+          "distinct_sources": 26,
+          "seconds": 0.2610889999999781
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "source-shared",
+      "seed": 5137,
+      "initial": {
+        "true_pairs": 12689,
+        "false_pairs": 46,
+        "pair_precision": 0.9963879073419709,
+        "pair_recall": 0.08074091513581959,
+        "macro_entity_recall": 0.046330321180763814,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 5,
+      "initial_neural_calls": 507,
+      "initial_seconds": 29.419242199999978,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12689,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08074091513581959,
+          "macro_entity_recall": 0.046330321180763814,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 79,
+          "distinct_contents": 88,
+          "distinct_sources": 26,
+          "seconds": 0.6024977000000071
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12689,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08074091513581959,
+          "macro_entity_recall": 0.046330321180763814,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 86,
+          "distinct_contents": 89,
+          "distinct_sources": 27,
+          "seconds": 0.5942357000000192
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12689,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08074091513581959,
+          "macro_entity_recall": 0.046330321180763814,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 88,
+          "distinct_sources": 26,
+          "seconds": 0.27291659999999685
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "source-shared",
+      "seed": 5154,
+      "initial": {
+        "true_pairs": 18086,
+        "false_pairs": 15616,
+        "pair_precision": 0.5366447095127885,
+        "pair_recall": 0.11508236985943993,
+        "macro_entity_recall": 0.03898193818196872,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 3,
+      "initial_neural_calls": 476,
+      "initial_seconds": 29.162615500000015,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 18086,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.11508236985943993,
+          "macro_entity_recall": 0.03898193818196872,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 91,
+          "distinct_sources": 22,
+          "seconds": 0.7209386999999988
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 18086,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.11508236985943993,
+          "macro_entity_recall": 0.03898193818196872,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 92,
+          "distinct_contents": 92,
+          "distinct_sources": 22,
+          "seconds": 0.7101522000000113
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 18086,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.11508236985943993,
+          "macro_entity_recall": 0.03898193818196872,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 89,
+          "distinct_sources": 20,
+          "seconds": 0.3240215999999782
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "source-shared",
+      "seed": 5171,
+      "initial": {
+        "true_pairs": 12365,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.07867928250093856,
+        "macro_entity_recall": 0.04602513387810576,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 5,
+      "initial_neural_calls": 506,
+      "initial_seconds": 30.374433900000003,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12365,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07867928250093856,
+          "macro_entity_recall": 0.04602513387810576,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 88,
+          "distinct_sources": 27,
+          "seconds": 0.5334695000000065
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12365,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07867928250093856,
+          "macro_entity_recall": 0.04602513387810576,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 92,
+          "distinct_contents": 89,
+          "distinct_sources": 27,
+          "seconds": 0.6405043000000297
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12365,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07867928250093856,
+          "macro_entity_recall": 0.04602513387810576,
+          "contaminated_groups": 0,
+          "judgments": 95,
+          "audited_bridges": 93,
+          "distinct_contents": 91,
+          "distinct_sources": 23,
+          "seconds": 0.24244219999999042
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "source-shared",
+      "seed": 5188,
+      "initial": {
+        "true_pairs": 12542,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.07980554477369764,
+        "macro_entity_recall": 0.046225056956613345,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 4,
+      "initial_neural_calls": 507,
+      "initial_seconds": 30.064139599999994,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12542,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07980554477369764,
+          "macro_entity_recall": 0.046225056956613345,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 89,
+          "distinct_sources": 28,
+          "seconds": 0.5438299000000115
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12542,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07980554477369764,
+          "macro_entity_recall": 0.046225056956613345,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 91,
+          "distinct_contents": 89,
+          "distinct_sources": 28,
+          "seconds": 0.5910203000000329
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12542,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07980554477369764,
+          "macro_entity_recall": 0.046225056956613345,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 85,
+          "distinct_contents": 85,
+          "distinct_sources": 25,
+          "seconds": 0.24157680000003892
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "source-shared",
+      "seed": 5205,
+      "initial": {
+        "true_pairs": 11455,
+        "false_pairs": 19,
+        "pair_precision": 0.998344082272965,
+        "pair_recall": 0.0728888945449455,
+        "macro_entity_recall": 0.04138926391051117,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 14,
+      "initial_neural_calls": 504,
+      "initial_seconds": 28.338791600000054,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 11455,
+          "false_pairs": 19,
+          "pair_precision": 0.998344082272965,
+          "pair_recall": 0.0728888945449455,
+          "macro_entity_recall": 0.04138926391051117,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 88,
+          "distinct_contents": 88,
+          "distinct_sources": 24,
+          "seconds": 0.6088134000000427
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 11455,
+          "false_pairs": 19,
+          "pair_precision": 0.998344082272965,
+          "pair_recall": 0.0728888945449455,
+          "macro_entity_recall": 0.04138926391051117,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 91,
+          "distinct_contents": 88,
+          "distinct_sources": 24,
+          "seconds": 0.630029899999965
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 11455,
+          "false_pairs": 19,
+          "pair_precision": 0.998344082272965,
+          "pair_recall": 0.0728888945449455,
+          "macro_entity_recall": 0.04138926391051117,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 89,
+          "distinct_sources": 24,
+          "seconds": 0.2741851000000024
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "source-shared",
+      "seed": 5222,
+      "initial": {
+        "true_pairs": 12196,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.0776039247376827,
+        "macro_entity_recall": 0.04405474618085731,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 9,
+      "initial_neural_calls": 508,
+      "initial_seconds": 28.414977899999997,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12196,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.0776039247376827,
+          "macro_entity_recall": 0.04405474618085731,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 77,
+          "distinct_contents": 89,
+          "distinct_sources": 29,
+          "seconds": 0.5920715000000201
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12196,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.0776039247376827,
+          "macro_entity_recall": 0.04405474618085731,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 87,
+          "distinct_contents": 89,
+          "distinct_sources": 26,
+          "seconds": 0.5736051999999908
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12196,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.0776039247376827,
+          "macro_entity_recall": 0.04405474618085731,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 91,
+          "distinct_sources": 26,
+          "seconds": 0.2287712000000174
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "source-shared",
+      "seed": 5239,
+      "initial": {
+        "true_pairs": 12006,
+        "false_pairs": 16,
+        "pair_precision": 0.9986691066378306,
+        "pair_recall": 0.07639494263698085,
+        "macro_entity_recall": 0.045772594975853446,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 7,
+      "initial_neural_calls": 505,
+      "initial_seconds": 29.733928000000013,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12006,
+          "false_pairs": 16,
+          "pair_precision": 0.9986691066378306,
+          "pair_recall": 0.07639494263698085,
+          "macro_entity_recall": 0.045772594975853446,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 88,
+          "distinct_sources": 25,
+          "seconds": 0.6322549
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12006,
+          "false_pairs": 16,
+          "pair_precision": 0.9986691066378306,
+          "pair_recall": 0.07639494263698085,
+          "macro_entity_recall": 0.045772594975853446,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 89,
+          "distinct_sources": 24,
+          "seconds": 0.6206259000000427
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12006,
+          "false_pairs": 16,
+          "pair_precision": 0.9986691066378306,
+          "pair_recall": 0.07639494263698085,
+          "macro_entity_recall": 0.045772594975853446,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 87,
+          "distinct_sources": 23,
+          "seconds": 0.25184560000000056
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "source-shared",
+      "seed": 5256,
+      "initial": {
+        "true_pairs": 12347,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.07856474735455628,
+        "macro_entity_recall": 0.045784109563797304,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 11,
+      "initial_neural_calls": 497,
+      "initial_seconds": 29.02336499999999,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12347,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07856474735455628,
+          "macro_entity_recall": 0.045784109563797304,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 89,
+          "distinct_sources": 27,
+          "seconds": 0.6002666999999783
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12347,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07856474735455628,
+          "macro_entity_recall": 0.045784109563797304,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 90,
+          "distinct_sources": 27,
+          "seconds": 0.5900217999999877
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12347,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07856474735455628,
+          "macro_entity_recall": 0.045784109563797304,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 89,
+          "distinct_sources": 25,
+          "seconds": 0.2539623000000138
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "source-shared",
+      "seed": 5273,
+      "initial": {
+        "true_pairs": 12603,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.0801936916586598,
+        "macro_entity_recall": 0.04899201284274304,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 5,
+      "initial_neural_calls": 490,
+      "initial_seconds": 28.33340399999998,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12603,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.0801936916586598,
+          "macro_entity_recall": 0.04899201284274304,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 88,
+          "distinct_sources": 24,
+          "seconds": 0.6560689999999595
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12603,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.0801936916586598,
+          "macro_entity_recall": 0.04899201284274304,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 94,
+          "distinct_contents": 89,
+          "distinct_sources": 24,
+          "seconds": 0.5811971999999951
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12603,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.0801936916586598,
+          "macro_entity_recall": 0.04899201284274304,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 92,
+          "distinct_sources": 24,
+          "seconds": 0.23947419999999692
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "source-shared",
+      "seed": 5290,
+      "initial": {
+        "true_pairs": 11997,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.07633767506378972,
+        "macro_entity_recall": 0.04582612676986606,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 6,
+      "initial_neural_calls": 505,
+      "initial_seconds": 28.745505800000043,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 11997,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07633767506378972,
+          "macro_entity_recall": 0.04582612676986606,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 88,
+          "distinct_sources": 27,
+          "seconds": 0.6656471999999485
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 11997,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07633767506378972,
+          "macro_entity_recall": 0.04582612676986606,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 94,
+          "distinct_contents": 89,
+          "distinct_sources": 27,
+          "seconds": 0.5930592999999644
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 11997,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.07633767506378972,
+          "macro_entity_recall": 0.04582612676986606,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 89,
+          "distinct_sources": 25,
+          "seconds": 0.2389208000000217
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "source-shared",
+      "seed": 5307,
+      "initial": {
+        "true_pairs": 12643,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.08044821420617598,
+        "macro_entity_recall": 0.04632724743122331,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 4,
+      "initial_neural_calls": 500,
+      "initial_seconds": 26.63085710000002,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 12643,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08044821420617598,
+          "macro_entity_recall": 0.04632724743122331,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 89,
+          "distinct_sources": 26,
+          "seconds": 0.5344219000000158
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 12643,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08044821420617598,
+          "macro_entity_recall": 0.04632724743122331,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 94,
+          "distinct_contents": 89,
+          "distinct_sources": 26,
+          "seconds": 0.5124181000000099
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 12643,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.08044821420617598,
+          "macro_entity_recall": 0.04632724743122331,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 90,
+          "distinct_sources": 25,
+          "seconds": 0.24235659999999917
+        }
+      }
+    },
+    {
+      "category": "camera",
+      "mode": "source-shared",
+      "seed": 5324,
+      "initial": {
+        "true_pairs": 11292,
+        "false_pairs": 108,
+        "pair_precision": 0.9905263157894737,
+        "pair_recall": 0.07185171516381708,
+        "macro_entity_recall": 0.045493699274807536,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 22,
+      "initial_neural_calls": 503,
+      "initial_seconds": 27.396457700000028,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 11292,
+          "false_pairs": 108,
+          "pair_precision": 0.9905263157894737,
+          "pair_recall": 0.07185171516381708,
+          "macro_entity_recall": 0.045493699274807536,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 85,
+          "distinct_sources": 29,
+          "seconds": 0.4837651000000187
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 11292,
+          "false_pairs": 108,
+          "pair_precision": 0.9905263157894737,
+          "pair_recall": 0.07185171516381708,
+          "macro_entity_recall": 0.045493699274807536,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 92,
+          "distinct_contents": 87,
+          "distinct_sources": 29,
+          "seconds": 0.47187970000004864
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 11292,
+          "false_pairs": 108,
+          "pair_precision": 0.9905263157894737,
+          "pair_recall": 0.07185171516381708,
+          "macro_entity_recall": 0.045493699274807536,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 90,
+          "distinct_sources": 28,
+          "seconds": 0.18368949999997858
+        }
+      }
+    }
+  ]
+}

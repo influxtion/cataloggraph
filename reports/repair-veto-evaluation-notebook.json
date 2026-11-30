@@ -1,0 +1,3539 @@
+{
+  "protocol": {
+    "version": 6,
+    "status": "Safety and stopping-rule follow-up. Prior v4 evaluation informs hypothesis only; selection uses development only; new evaluation seeds are untouched.",
+    "initial": "512 judgments, at most 512 revealed native INT8 scores, same standard candidates and targeted coverage queue as repair-v2. All audit methods share each initial state.",
+    "budget": 96,
+    "rate": 0.03,
+    "noise": {
+      "independent": "Each reviewer has independent 3% error, persistent per reviewer and pair.",
+      "pair-shared": "2% of pair contents have a shared persistent misconception across ALL reviewers including the initial reviewer. Otherwise independent error probability (0.03-0.02)/(1-0.02).",
+      "source-shared": "2% of unordered source pairs have a shared persistent misconception across ALL reviewers and listings including the initial reviewer. Otherwise independent error probability (0.03-0.02)/(1-0.02)."
+    },
+    "development": {
+      "categories": [
+        "camera",
+        "notebook"
+      ],
+      "seeds": [
+        601,
+        607,
+        613,
+        617,
+        619
+      ]
+    },
+    "evaluation": {
+      "categories": [
+        "camera",
+        "notebook",
+        "monitor"
+      ],
+      "seeds": [
+        5001,
+        5018,
+        5035,
+        5052,
+        5069,
+        5086,
+        5103,
+        5120,
+        5137,
+        5154,
+        5171,
+        5188,
+        5205,
+        5222,
+        5239,
+        5256,
+        5273,
+        5290,
+        5307,
+        5324
+      ]
+    },
+    "rankings": [
+      "impact",
+      "risk",
+      "score",
+      "witness-risk",
+      "support-risk",
+      "witness-support",
+      "balanced-impact",
+      "relative-impact",
+      "relative-risk",
+      "identifier-impact"
+    ],
+    "strategies": [
+      "triple",
+      "sequential",
+      "unanimous",
+      "confirmed",
+      "diverse"
+    ],
+    "triple": "Existing three-vote majority on the original bridge, 32 bridge audits at budget 96.",
+    "sequential": "One original-pair vote; stop if same. If different, request two further original-pair votes, split only if at least two of all three say different. Never overspend.",
+    "diverse": "Same confirmed rule with the three disjoint-path alternative questions from v3; fourth question is the original bridge. Fallback includes original first if three alternatives are unavailable. All questions counted, no external expert.",
+    "selection": "All 50 previous methods are comparator candidates. Require >=99% initial true-pair retention in EVERY development trial (not only pooled cells). Select eligible baseline and new candidate by equal-cell mean remaining false-pair fraction, pooled false pairs, negative true pairs, name. Fresh evaluation only if candidate improves strongest eligible baseline score. Record strongest unconstrained baseline too.",
+    "promotion": "Across fresh trials: positive lower paired bootstrap interval and Holm-adjusted one-sided p<0.05 in BOTH correlated modes against selected strongest baseline; >=99% true-pair retention in EVERY trial, no category/noise cell false-pair regression. Independent condition is a reported control. Failure keeps policy experimental.",
+    "metrics": [
+      "false pairs",
+      "true pairs",
+      "true-pair retention",
+      "contaminated groups",
+      "judgments",
+      "audited bridges",
+      "distinct pair contents",
+      "distinct source pairs"
+    ],
+    "limits": "Synthetic error mechanisms are stress models, not measured human behavior. Source-wide misconceptions may be impossible to resolve without external evidence. Monitor has appeared in earlier graph studies but is not used to select this repair policy. No claims of novel crowd-resolution theory or superiority over PERC without an implementation comparison.",
+    "unanimous": "Budget-efficient direct baseline: up to three original-pair votes, stop at first same, split only on three different votes.",
+    "balanced-impact": "Cut impact / (1 + number of already checked bridges whose endpoints are in the current component)^2.",
+    "relative-impact": "Cut impact / component pair count.",
+    "relative-risk": "Relative impact times disagreement of the existing pair score.",
+    "confirmed": "Direct baseline: stop after first same vote; otherwise collect three votes, split on three different; if exactly two different, request a fourth vote and split only if it is different. Reserve four judgments before starting.",
+    "identifier-impact": "Pairs with nonempty disjoint sets of letter-leading alphanumeric title codes rank first, then cut impact. Unit-leading numeric tokens are excluded. No automatic code-based cuts.",
+    "candidate_rankings": [
+      "identifier-impact",
+      "support-risk",
+      "balanced-impact"
+    ],
+    "candidate_rules": [
+      "veto3",
+      "strict3",
+      "strict2",
+      "strict4"
+    ],
+    "candidate_definition": {
+      "veto3": "Use existing three-question plan, including fallback; stop at first same, split only if all three different.",
+      "strict3": "Use three distinct alternative questions only when all three are available; otherwise use three original-pair questions. Stop at first same; split only after three different.",
+      "strict2": "Use two distinct alternative questions when available; otherwise use three original-pair questions. Stop at first same; split only after all planned answers different.",
+      "strict4": "Use three distinct alternative questions then original if available; otherwise three original-pair questions. Stop at first same; split only after all planned answers different."
+    },
+    "evaluation_methods": "Only frozen selected candidate, selected strongest baseline, and prior identifier-impact/confirmed and identifier-impact/diverse references; deduplicate. Same initial graphs and 96-judgment cap."
+  },
+  "phase": "evaluation",
+  "category": "notebook",
+  "trials": [
+    {
+      "category": "notebook",
+      "mode": "independent",
+      "seed": 5001,
+      "initial": {
+        "true_pairs": 5127,
+        "false_pairs": 7,
+        "pair_precision": 0.9986365407089989,
+        "pair_recall": 0.5556518911889021,
+        "macro_entity_recall": 0.21329554435673714,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 11,
+      "initial_neural_calls": 457,
+      "initial_seconds": 6.9704158000000005,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5127,
+          "false_pairs": 7,
+          "pair_precision": 0.9986365407089989,
+          "pair_recall": 0.5556518911889021,
+          "macro_entity_recall": 0.21329554435673714,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 86,
+          "distinct_contents": 78,
+          "distinct_sources": 12,
+          "seconds": 0.5388354
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5127,
+          "false_pairs": 7,
+          "pair_precision": 0.9986365407089989,
+          "pair_recall": 0.5556518911889021,
+          "macro_entity_recall": 0.21329554435673714,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 90,
+          "distinct_contents": 79,
+          "distinct_sources": 12,
+          "seconds": 0.4983816999999999
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5127,
+          "false_pairs": 7,
+          "pair_precision": 0.9986365407089989,
+          "pair_recall": 0.5556518911889021,
+          "macro_entity_recall": 0.21329554435673714,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 82,
+          "distinct_sources": 13,
+          "seconds": 0.2054459999999999
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "independent",
+      "seed": 5018,
+      "initial": {
+        "true_pairs": 5320,
+        "false_pairs": 6,
+        "pair_precision": 0.9988734509951183,
+        "pair_recall": 0.5765687655792782,
+        "macro_entity_recall": 0.20627938494690692,
+        "contaminated_groups": 3
+      },
+      "initial_wrong_judgements": 11,
+      "initial_neural_calls": 462,
+      "initial_seconds": 7.7377291999999995,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5320,
+          "false_pairs": 6,
+          "pair_precision": 0.9988734509951183,
+          "pair_recall": 0.5765687655792782,
+          "macro_entity_recall": 0.20627938494690692,
+          "contaminated_groups": 3,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 78,
+          "distinct_sources": 13,
+          "seconds": 0.44769860000000156
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5320,
+          "false_pairs": 6,
+          "pair_precision": 0.9988734509951183,
+          "pair_recall": 0.5765687655792782,
+          "macro_entity_recall": 0.20627938494690692,
+          "contaminated_groups": 3,
+          "judgments": 94,
+          "audited_bridges": 92,
+          "distinct_contents": 79,
+          "distinct_sources": 13,
+          "seconds": 0.5437713999999978
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5320,
+          "false_pairs": 6,
+          "pair_precision": 0.9988734509951183,
+          "pair_recall": 0.5765687655792782,
+          "macro_entity_recall": 0.20627938494690692,
+          "contaminated_groups": 3,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 81,
+          "distinct_sources": 13,
+          "seconds": 0.19852950000000055
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "independent",
+      "seed": 5035,
+      "initial": {
+        "true_pairs": 5157,
+        "false_pairs": 748,
+        "pair_precision": 0.8733276883996614,
+        "pair_recall": 0.5589032188143492,
+        "macro_entity_recall": 0.20669099187140996,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 18,
+      "initial_neural_calls": 474,
+      "initial_seconds": 7.645177600000003,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5157,
+          "false_pairs": 34,
+          "pair_precision": 0.993450202273165,
+          "pair_recall": 0.5589032188143492,
+          "macro_entity_recall": 0.20669099187140996,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 86,
+          "distinct_contents": 82,
+          "distinct_sources": 13,
+          "seconds": 0.494482
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5157,
+          "false_pairs": 748,
+          "pair_precision": 0.8733276883996614,
+          "pair_recall": 0.5589032188143492,
+          "macro_entity_recall": 0.20669099187140996,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 88,
+          "distinct_contents": 83,
+          "distinct_sources": 14,
+          "seconds": 0.4490853999999999
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5157,
+          "false_pairs": 34,
+          "pair_precision": 0.993450202273165,
+          "pair_recall": 0.5589032188143492,
+          "macro_entity_recall": 0.20669099187140996,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 84,
+          "distinct_sources": 13,
+          "seconds": 0.2718250000000007
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "independent",
+      "seed": 5052,
+      "initial": {
+        "true_pairs": 5046,
+        "false_pairs": 3,
+        "pair_precision": 0.9994058229352347,
+        "pair_recall": 0.5468733066001951,
+        "macro_entity_recall": 0.19953719605009984,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 18,
+      "initial_neural_calls": 460,
+      "initial_seconds": 7.674278900000001,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5046,
+          "false_pairs": 3,
+          "pair_precision": 0.9994058229352347,
+          "pair_recall": 0.5468733066001951,
+          "macro_entity_recall": 0.19953719605009984,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 80,
+          "distinct_sources": 12,
+          "seconds": 0.42904739999999586
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5046,
+          "false_pairs": 3,
+          "pair_precision": 0.9994058229352347,
+          "pair_recall": 0.5468733066001951,
+          "macro_entity_recall": 0.19953719605009984,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 92,
+          "distinct_contents": 79,
+          "distinct_sources": 12,
+          "seconds": 0.44142980000000537
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5046,
+          "false_pairs": 3,
+          "pair_precision": 0.9994058229352347,
+          "pair_recall": 0.5468733066001951,
+          "macro_entity_recall": 0.19953719605009984,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 83,
+          "distinct_sources": 13,
+          "seconds": 0.22382029999999942
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "independent",
+      "seed": 5069,
+      "initial": {
+        "true_pairs": 4554,
+        "false_pairs": 233,
+        "pair_precision": 0.95132650929601,
+        "pair_recall": 0.49355153354286335,
+        "macro_entity_recall": 0.21144180194553946,
+        "contaminated_groups": 3
+      },
+      "initial_wrong_judgements": 14,
+      "initial_neural_calls": 478,
+      "initial_seconds": 7.018928399999997,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 4554,
+          "false_pairs": 80,
+          "pair_precision": 0.9827362969356928,
+          "pair_recall": 0.49355153354286335,
+          "macro_entity_recall": 0.21144180194553946,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 83,
+          "distinct_contents": 77,
+          "distinct_sources": 13,
+          "seconds": 0.4530642000000007
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 4554,
+          "false_pairs": 1,
+          "pair_precision": 0.9997804610318332,
+          "pair_recall": 0.49355153354286335,
+          "macro_entity_recall": 0.21144180194553946,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 86,
+          "distinct_contents": 79,
+          "distinct_sources": 13,
+          "seconds": 0.5534298999999956
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 4554,
+          "false_pairs": 1,
+          "pair_precision": 0.9997804610318332,
+          "pair_recall": 0.49355153354286335,
+          "macro_entity_recall": 0.21144180194553946,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 80,
+          "distinct_sources": 11,
+          "seconds": 0.2372419000000009
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "independent",
+      "seed": 5086,
+      "initial": {
+        "true_pairs": 5116,
+        "false_pairs": 779,
+        "pair_precision": 0.8678541136556404,
+        "pair_recall": 0.5544597377262382,
+        "macro_entity_recall": 0.20283275953437058,
+        "contaminated_groups": 6
+      },
+      "initial_wrong_judgements": 26,
+      "initial_neural_calls": 472,
+      "initial_seconds": 6.699488899999997,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5116,
+          "false_pairs": 91,
+          "pair_precision": 0.9825235260226618,
+          "pair_recall": 0.5544597377262382,
+          "macro_entity_recall": 0.20283275953437058,
+          "contaminated_groups": 5,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 84,
+          "distinct_sources": 13,
+          "seconds": 0.49130760000000007
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5116,
+          "false_pairs": 91,
+          "pair_precision": 0.9825235260226618,
+          "pair_recall": 0.5544597377262382,
+          "macro_entity_recall": 0.20283275953437058,
+          "contaminated_groups": 5,
+          "judgments": 94,
+          "audited_bridges": 90,
+          "distinct_contents": 84,
+          "distinct_sources": 13,
+          "seconds": 0.5152180999999982
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5116,
+          "false_pairs": 91,
+          "pair_precision": 0.9825235260226618,
+          "pair_recall": 0.5544597377262382,
+          "macro_entity_recall": 0.20283275953437058,
+          "contaminated_groups": 5,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 82,
+          "distinct_sources": 14,
+          "seconds": 0.261652399999999
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "independent",
+      "seed": 5103,
+      "initial": {
+        "true_pairs": 4826,
+        "false_pairs": 54,
+        "pair_precision": 0.9889344262295082,
+        "pair_recall": 0.5230302373469167,
+        "macro_entity_recall": 0.2159912770906537,
+        "contaminated_groups": 5
+      },
+      "initial_wrong_judgements": 15,
+      "initial_neural_calls": 464,
+      "initial_seconds": 7.460569099999994,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 4826,
+          "false_pairs": 54,
+          "pair_precision": 0.9889344262295082,
+          "pair_recall": 0.5230302373469167,
+          "macro_entity_recall": 0.2159912770906537,
+          "contaminated_groups": 5,
+          "judgments": 93,
+          "audited_bridges": 78,
+          "distinct_contents": 79,
+          "distinct_sources": 15,
+          "seconds": 0.3696350999999995
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 4826,
+          "false_pairs": 54,
+          "pair_precision": 0.9889344262295082,
+          "pair_recall": 0.5230302373469167,
+          "macro_entity_recall": 0.2159912770906537,
+          "contaminated_groups": 5,
+          "judgments": 94,
+          "audited_bridges": 86,
+          "distinct_contents": 84,
+          "distinct_sources": 15,
+          "seconds": 0.4516947999999975
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 4826,
+          "false_pairs": 54,
+          "pair_precision": 0.9889344262295082,
+          "pair_recall": 0.5230302373469167,
+          "macro_entity_recall": 0.2159912770906537,
+          "contaminated_groups": 5,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 81,
+          "distinct_sources": 14,
+          "seconds": 0.2021637000000046
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "independent",
+      "seed": 5120,
+      "initial": {
+        "true_pairs": 5014,
+        "false_pairs": 344,
+        "pair_precision": 0.9357969391564016,
+        "pair_recall": 0.5434052237997182,
+        "macro_entity_recall": 0.21221917475310886,
+        "contaminated_groups": 3
+      },
+      "initial_wrong_judgements": 17,
+      "initial_neural_calls": 476,
+      "initial_seconds": 7.173639300000002,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5014,
+          "false_pairs": 35,
+          "pair_precision": 0.9930679342444049,
+          "pair_recall": 0.5434052237997182,
+          "macro_entity_recall": 0.21221917475310886,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 75,
+          "distinct_contents": 80,
+          "distinct_sources": 14,
+          "seconds": 0.4595731999999989
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5014,
+          "false_pairs": 35,
+          "pair_precision": 0.9930679342444049,
+          "pair_recall": 0.5434052237997182,
+          "macro_entity_recall": 0.21221917475310886,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 81,
+          "distinct_contents": 78,
+          "distinct_sources": 13,
+          "seconds": 0.4318732000000018
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5014,
+          "false_pairs": 35,
+          "pair_precision": 0.9930679342444049,
+          "pair_recall": 0.5434052237997182,
+          "macro_entity_recall": 0.21221917475310886,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 83,
+          "distinct_contents": 77,
+          "distinct_sources": 13,
+          "seconds": 0.22962089999999444
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "independent",
+      "seed": 5137,
+      "initial": {
+        "true_pairs": 4673,
+        "false_pairs": 995,
+        "pair_precision": 0.8244530698659139,
+        "pair_recall": 0.5064484664571367,
+        "macro_entity_recall": 0.20866396057524025,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 18,
+      "initial_neural_calls": 468,
+      "initial_seconds": 7.219751399999994,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 4673,
+          "false_pairs": 35,
+          "pair_precision": 0.9925658453695837,
+          "pair_recall": 0.5064484664571367,
+          "macro_entity_recall": 0.20866396057524025,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 80,
+          "distinct_sources": 15,
+          "seconds": 0.600748299999992
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 4673,
+          "false_pairs": 35,
+          "pair_precision": 0.9925658453695837,
+          "pair_recall": 0.5064484664571367,
+          "macro_entity_recall": 0.20866396057524025,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 90,
+          "distinct_contents": 79,
+          "distinct_sources": 16,
+          "seconds": 0.3985374000000011
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 4673,
+          "false_pairs": 35,
+          "pair_precision": 0.9925658453695837,
+          "pair_recall": 0.5064484664571367,
+          "macro_entity_recall": 0.20866396057524025,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 86,
+          "distinct_contents": 77,
+          "distinct_sources": 15,
+          "seconds": 0.19203320000000532
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "independent",
+      "seed": 5154,
+      "initial": {
+        "true_pairs": 5080,
+        "false_pairs": 554,
+        "pair_precision": 0.9016684416045438,
+        "pair_recall": 0.5505581445757017,
+        "macro_entity_recall": 0.21055075467487644,
+        "contaminated_groups": 5
+      },
+      "initial_wrong_judgements": 20,
+      "initial_neural_calls": 473,
+      "initial_seconds": 8.109342999999994,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5080,
+          "false_pairs": 31,
+          "pair_precision": 0.9939346507532772,
+          "pair_recall": 0.5505581445757017,
+          "macro_entity_recall": 0.21055075467487644,
+          "contaminated_groups": 6,
+          "judgments": 93,
+          "audited_bridges": 81,
+          "distinct_contents": 79,
+          "distinct_sources": 18,
+          "seconds": 0.4652177999999985
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5080,
+          "false_pairs": 31,
+          "pair_precision": 0.9939346507532772,
+          "pair_recall": 0.5505581445757017,
+          "macro_entity_recall": 0.21055075467487644,
+          "contaminated_groups": 6,
+          "judgments": 94,
+          "audited_bridges": 86,
+          "distinct_contents": 81,
+          "distinct_sources": 17,
+          "seconds": 0.488690499999997
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5080,
+          "false_pairs": 31,
+          "pair_precision": 0.9939346507532772,
+          "pair_recall": 0.5505581445757017,
+          "macro_entity_recall": 0.21055075467487644,
+          "contaminated_groups": 6,
+          "judgments": 93,
+          "audited_bridges": 82,
+          "distinct_contents": 75,
+          "distinct_sources": 14,
+          "seconds": 0.2606296000000002
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "independent",
+      "seed": 5171,
+      "initial": {
+        "true_pairs": 4444,
+        "false_pairs": 28,
+        "pair_precision": 0.9937388193202147,
+        "pair_recall": 0.4816299989162241,
+        "macro_entity_recall": 0.2123981987992431,
+        "contaminated_groups": 3
+      },
+      "initial_wrong_judgements": 15,
+      "initial_neural_calls": 471,
+      "initial_seconds": 7.293020099999994,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 4444,
+          "false_pairs": 28,
+          "pair_precision": 0.9937388193202147,
+          "pair_recall": 0.4816299989162241,
+          "macro_entity_recall": 0.2123981987992431,
+          "contaminated_groups": 3,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 80,
+          "distinct_sources": 13,
+          "seconds": 0.46860069999999543
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 4444,
+          "false_pairs": 28,
+          "pair_precision": 0.9937388193202147,
+          "pair_recall": 0.4816299989162241,
+          "macro_entity_recall": 0.2123981987992431,
+          "contaminated_groups": 3,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 81,
+          "distinct_sources": 13,
+          "seconds": 0.46555190000000585
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 4444,
+          "false_pairs": 28,
+          "pair_precision": 0.9937388193202147,
+          "pair_recall": 0.4816299989162241,
+          "macro_entity_recall": 0.2123981987992431,
+          "contaminated_groups": 3,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 81,
+          "distinct_sources": 12,
+          "seconds": 0.23925070000000415
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "independent",
+      "seed": 5188,
+      "initial": {
+        "true_pairs": 5237,
+        "false_pairs": 857,
+        "pair_precision": 0.8593698720052511,
+        "pair_recall": 0.5675734258155414,
+        "macro_entity_recall": 0.20941469768134932,
+        "contaminated_groups": 3
+      },
+      "initial_wrong_judgements": 17,
+      "initial_neural_calls": 467,
+      "initial_seconds": 7.576232700000007,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5237,
+          "false_pairs": 857,
+          "pair_precision": 0.8593698720052511,
+          "pair_recall": 0.5675734258155414,
+          "macro_entity_recall": 0.20941469768134932,
+          "contaminated_groups": 3,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 81,
+          "distinct_sources": 15,
+          "seconds": 0.6059455000000016
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5237,
+          "false_pairs": 857,
+          "pair_precision": 0.8593698720052511,
+          "pair_recall": 0.5675734258155414,
+          "macro_entity_recall": 0.20941469768134932,
+          "contaminated_groups": 3,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 82,
+          "distinct_sources": 15,
+          "seconds": 0.47988640000000304
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5237,
+          "false_pairs": 857,
+          "pair_precision": 0.8593698720052511,
+          "pair_recall": 0.5675734258155414,
+          "macro_entity_recall": 0.20941469768134932,
+          "contaminated_groups": 3,
+          "judgments": 93,
+          "audited_bridges": 85,
+          "distinct_contents": 81,
+          "distinct_sources": 16,
+          "seconds": 0.2527688000000053
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "independent",
+      "seed": 5205,
+      "initial": {
+        "true_pairs": 5063,
+        "false_pairs": 421,
+        "pair_precision": 0.9232312180889861,
+        "pair_recall": 0.5487157255879485,
+        "macro_entity_recall": 0.20412842066321757,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 17,
+      "initial_neural_calls": 468,
+      "initial_seconds": 7.086461599999995,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5063,
+          "false_pairs": 81,
+          "pair_precision": 0.984253499222395,
+          "pair_recall": 0.5487157255879485,
+          "macro_entity_recall": 0.20412842066321757,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 85,
+          "distinct_contents": 82,
+          "distinct_sources": 15,
+          "seconds": 0.43568270000000486
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5063,
+          "false_pairs": 81,
+          "pair_precision": 0.984253499222395,
+          "pair_recall": 0.5487157255879485,
+          "macro_entity_recall": 0.20412842066321757,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 89,
+          "distinct_contents": 82,
+          "distinct_sources": 15,
+          "seconds": 0.4481631000000052
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5063,
+          "false_pairs": 81,
+          "pair_precision": 0.984253499222395,
+          "pair_recall": 0.5487157255879485,
+          "macro_entity_recall": 0.20412842066321757,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 85,
+          "distinct_contents": 78,
+          "distinct_sources": 12,
+          "seconds": 0.2181298000000097
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "independent",
+      "seed": 5222,
+      "initial": {
+        "true_pairs": 4259,
+        "false_pairs": 6,
+        "pair_precision": 0.9985932004689332,
+        "pair_recall": 0.4615801452259673,
+        "macro_entity_recall": 0.21177242895581783,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 16,
+      "initial_neural_calls": 488,
+      "initial_seconds": 8.255362200000004,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 4259,
+          "false_pairs": 6,
+          "pair_precision": 0.9985932004689332,
+          "pair_recall": 0.4615801452259673,
+          "macro_entity_recall": 0.21177242895581783,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 80,
+          "distinct_contents": 80,
+          "distinct_sources": 14,
+          "seconds": 0.468317200000005
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 4259,
+          "false_pairs": 6,
+          "pair_precision": 0.9985932004689332,
+          "pair_recall": 0.4615801452259673,
+          "macro_entity_recall": 0.21177242895581783,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 88,
+          "distinct_contents": 80,
+          "distinct_sources": 13,
+          "seconds": 0.5173260999999911
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 4259,
+          "false_pairs": 6,
+          "pair_precision": 0.9985932004689332,
+          "pair_recall": 0.4615801452259673,
+          "macro_entity_recall": 0.21177242895581783,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 85,
+          "distinct_contents": 79,
+          "distinct_sources": 10,
+          "seconds": 0.24990549999999348
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "independent",
+      "seed": 5239,
+      "initial": {
+        "true_pairs": 4963,
+        "false_pairs": 6,
+        "pair_precision": 0.9987925135842222,
+        "pair_recall": 0.5378779668364582,
+        "macro_entity_recall": 0.21029239070102668,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 12,
+      "initial_neural_calls": 461,
+      "initial_seconds": 9.448142000000008,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 4963,
+          "false_pairs": 6,
+          "pair_precision": 0.9987925135842222,
+          "pair_recall": 0.5378779668364582,
+          "macro_entity_recall": 0.21029239070102668,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 81,
+          "distinct_sources": 13,
+          "seconds": 0.5624864999999991
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 4963,
+          "false_pairs": 6,
+          "pair_precision": 0.9987925135842222,
+          "pair_recall": 0.5378779668364582,
+          "macro_entity_recall": 0.21029239070102668,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 92,
+          "distinct_contents": 81,
+          "distinct_sources": 15,
+          "seconds": 0.6397736999999907
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 4963,
+          "false_pairs": 6,
+          "pair_precision": 0.9987925135842222,
+          "pair_recall": 0.5378779668364582,
+          "macro_entity_recall": 0.21029239070102668,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 83,
+          "distinct_sources": 14,
+          "seconds": 0.2695917999999947
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "independent",
+      "seed": 5256,
+      "initial": {
+        "true_pairs": 5113,
+        "false_pairs": 56,
+        "pair_precision": 0.9891661830141226,
+        "pair_recall": 0.5541346049636935,
+        "macro_entity_recall": 0.20231727607691763,
+        "contaminated_groups": 4
+      },
+      "initial_wrong_judgements": 16,
+      "initial_neural_calls": 471,
+      "initial_seconds": 9.052360400000005,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5113,
+          "false_pairs": 56,
+          "pair_precision": 0.9891661830141226,
+          "pair_recall": 0.5541346049636935,
+          "macro_entity_recall": 0.20231727607691763,
+          "contaminated_groups": 4,
+          "judgments": 93,
+          "audited_bridges": 81,
+          "distinct_contents": 75,
+          "distinct_sources": 13,
+          "seconds": 0.5687947999999742
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5113,
+          "false_pairs": 56,
+          "pair_precision": 0.9891661830141226,
+          "pair_recall": 0.5541346049636935,
+          "macro_entity_recall": 0.20231727607691763,
+          "contaminated_groups": 4,
+          "judgments": 94,
+          "audited_bridges": 88,
+          "distinct_contents": 80,
+          "distinct_sources": 13,
+          "seconds": 0.5962901999999886
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5113,
+          "false_pairs": 56,
+          "pair_precision": 0.9891661830141226,
+          "pair_recall": 0.5541346049636935,
+          "macro_entity_recall": 0.20231727607691763,
+          "contaminated_groups": 4,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 80,
+          "distinct_sources": 12,
+          "seconds": 0.2504398999999976
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "independent",
+      "seed": 5273,
+      "initial": {
+        "true_pairs": 5161,
+        "false_pairs": 30,
+        "pair_precision": 0.9942207667116163,
+        "pair_recall": 0.5593367291644088,
+        "macro_entity_recall": 0.2135598003175721,
+        "contaminated_groups": 3
+      },
+      "initial_wrong_judgements": 12,
+      "initial_neural_calls": 470,
+      "initial_seconds": 8.743425799999997,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5161,
+          "false_pairs": 30,
+          "pair_precision": 0.9942207667116163,
+          "pair_recall": 0.5593367291644088,
+          "macro_entity_recall": 0.2135598003175721,
+          "contaminated_groups": 3,
+          "judgments": 93,
+          "audited_bridges": 80,
+          "distinct_contents": 77,
+          "distinct_sources": 15,
+          "seconds": 0.47185490000000574
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5161,
+          "false_pairs": 30,
+          "pair_precision": 0.9942207667116163,
+          "pair_recall": 0.5593367291644088,
+          "macro_entity_recall": 0.2135598003175721,
+          "contaminated_groups": 3,
+          "judgments": 94,
+          "audited_bridges": 87,
+          "distinct_contents": 81,
+          "distinct_sources": 14,
+          "seconds": 0.6013185000000231
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5161,
+          "false_pairs": 30,
+          "pair_precision": 0.9942207667116163,
+          "pair_recall": 0.5593367291644088,
+          "macro_entity_recall": 0.2135598003175721,
+          "contaminated_groups": 3,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 83,
+          "distinct_sources": 14,
+          "seconds": 0.3095346000000136
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "independent",
+      "seed": 5290,
+      "initial": {
+        "true_pairs": 4499,
+        "false_pairs": 104,
+        "pair_precision": 0.9774060395394308,
+        "pair_recall": 0.4875907662295437,
+        "macro_entity_recall": 0.20156081855591848,
+        "contaminated_groups": 6
+      },
+      "initial_wrong_judgements": 26,
+      "initial_neural_calls": 472,
+      "initial_seconds": 9.786047699999996,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 4499,
+          "false_pairs": 104,
+          "pair_precision": 0.9774060395394308,
+          "pair_recall": 0.4875907662295437,
+          "macro_entity_recall": 0.20156081855591848,
+          "contaminated_groups": 6,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 81,
+          "distinct_sources": 14,
+          "seconds": 0.5756516999999877
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 4499,
+          "false_pairs": 104,
+          "pair_precision": 0.9774060395394308,
+          "pair_recall": 0.4875907662295437,
+          "macro_entity_recall": 0.20156081855591848,
+          "contaminated_groups": 6,
+          "judgments": 94,
+          "audited_bridges": 91,
+          "distinct_contents": 79,
+          "distinct_sources": 15,
+          "seconds": 0.5594946999999811
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 4499,
+          "false_pairs": 104,
+          "pair_precision": 0.9774060395394308,
+          "pair_recall": 0.4875907662295437,
+          "macro_entity_recall": 0.20156081855591848,
+          "contaminated_groups": 6,
+          "judgments": 93,
+          "audited_bridges": 83,
+          "distinct_contents": 76,
+          "distinct_sources": 14,
+          "seconds": 0.24719710000001943
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "independent",
+      "seed": 5307,
+      "initial": {
+        "true_pairs": 5178,
+        "false_pairs": 911,
+        "pair_precision": 0.8503859418623748,
+        "pair_recall": 0.5611791481521622,
+        "macro_entity_recall": 0.20905624595950084,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 14,
+      "initial_neural_calls": 470,
+      "initial_seconds": 10.12294279999999,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5178,
+          "false_pairs": 37,
+          "pair_precision": 0.9929050814956856,
+          "pair_recall": 0.5611791481521622,
+          "macro_entity_recall": 0.20905624595950084,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 85,
+          "distinct_contents": 82,
+          "distinct_sources": 13,
+          "seconds": 0.6587276999999886
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5178,
+          "false_pairs": 37,
+          "pair_precision": 0.9929050814956856,
+          "pair_recall": 0.5611791481521622,
+          "macro_entity_recall": 0.20905624595950084,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 89,
+          "distinct_contents": 83,
+          "distinct_sources": 13,
+          "seconds": 0.5854357999999774
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5178,
+          "false_pairs": 37,
+          "pair_precision": 0.9929050814956856,
+          "pair_recall": 0.5611791481521622,
+          "macro_entity_recall": 0.20905624595950084,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 83,
+          "distinct_sources": 11,
+          "seconds": 0.34216259999998144
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "independent",
+      "seed": 5324,
+      "initial": {
+        "true_pairs": 4940,
+        "false_pairs": 599,
+        "pair_precision": 0.8918577360534392,
+        "pair_recall": 0.5353852823236155,
+        "macro_entity_recall": 0.19944843009815633,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 18,
+      "initial_neural_calls": 466,
+      "initial_seconds": 8.818188599999994,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 4940,
+          "false_pairs": 4,
+          "pair_precision": 0.9991909385113269,
+          "pair_recall": 0.5353852823236155,
+          "macro_entity_recall": 0.19944843009815633,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 80,
+          "distinct_sources": 16,
+          "seconds": 0.5544928000000072
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 4940,
+          "false_pairs": 4,
+          "pair_precision": 0.9991909385113269,
+          "pair_recall": 0.5353852823236155,
+          "macro_entity_recall": 0.19944843009815633,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 92,
+          "distinct_contents": 80,
+          "distinct_sources": 16,
+          "seconds": 0.5515638999999792
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 4940,
+          "false_pairs": 4,
+          "pair_precision": 0.9991909385113269,
+          "pair_recall": 0.5353852823236155,
+          "macro_entity_recall": 0.19944843009815633,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 84,
+          "distinct_sources": 14,
+          "seconds": 0.2922483999999822
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "pair-shared",
+      "seed": 5001,
+      "initial": {
+        "true_pairs": 4834,
+        "false_pairs": 668,
+        "pair_precision": 0.8785896037804435,
+        "pair_recall": 0.5238972580470359,
+        "macro_entity_recall": 0.2144299922118866,
+        "contaminated_groups": 3
+      },
+      "initial_wrong_judgements": 18,
+      "initial_neural_calls": 477,
+      "initial_seconds": 8.6319032,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 4834,
+          "false_pairs": 2,
+          "pair_precision": 0.9995864350703061,
+          "pair_recall": 0.5238972580470359,
+          "macro_entity_recall": 0.2144299922118866,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 73,
+          "distinct_contents": 81,
+          "distinct_sources": 18,
+          "seconds": 0.5317693999999902
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 4834,
+          "false_pairs": 2,
+          "pair_precision": 0.9995864350703061,
+          "pair_recall": 0.5238972580470359,
+          "macro_entity_recall": 0.2144299922118866,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 81,
+          "distinct_contents": 81,
+          "distinct_sources": 18,
+          "seconds": 0.5731793999999936
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 4834,
+          "false_pairs": 560,
+          "pair_precision": 0.8961809417871709,
+          "pair_recall": 0.5238972580470359,
+          "macro_entity_recall": 0.2144299922118866,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 86,
+          "distinct_sources": 15,
+          "seconds": 0.3174296999999788
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "pair-shared",
+      "seed": 5018,
+      "initial": {
+        "true_pairs": 5073,
+        "false_pairs": 16,
+        "pair_precision": 0.9968559638435842,
+        "pair_recall": 0.5497995014630974,
+        "macro_entity_recall": 0.19970345629863037,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 14,
+      "initial_neural_calls": 468,
+      "initial_seconds": 8.49984169999999,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5073,
+          "false_pairs": 16,
+          "pair_precision": 0.9968559638435842,
+          "pair_recall": 0.5497995014630974,
+          "macro_entity_recall": 0.19970345629863037,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 81,
+          "distinct_contents": 79,
+          "distinct_sources": 13,
+          "seconds": 0.5058714000000036
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5073,
+          "false_pairs": 16,
+          "pair_precision": 0.9968559638435842,
+          "pair_recall": 0.5497995014630974,
+          "macro_entity_recall": 0.19970345629863037,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 88,
+          "distinct_contents": 84,
+          "distinct_sources": 13,
+          "seconds": 0.5947459999999847
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5073,
+          "false_pairs": 16,
+          "pair_precision": 0.9968559638435842,
+          "pair_recall": 0.5497995014630974,
+          "macro_entity_recall": 0.19970345629863037,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 83,
+          "distinct_sources": 13,
+          "seconds": 0.25880959999997866
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "pair-shared",
+      "seed": 5035,
+      "initial": {
+        "true_pairs": 5240,
+        "false_pairs": 50,
+        "pair_precision": 0.9905482041587902,
+        "pair_recall": 0.567898558578086,
+        "macro_entity_recall": 0.210575111382603,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 10,
+      "initial_neural_calls": 472,
+      "initial_seconds": 8.198223399999987,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5240,
+          "false_pairs": 50,
+          "pair_precision": 0.9905482041587902,
+          "pair_recall": 0.567898558578086,
+          "macro_entity_recall": 0.210575111382603,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 81,
+          "distinct_sources": 13,
+          "seconds": 0.5269941000000108
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5240,
+          "false_pairs": 50,
+          "pair_precision": 0.9905482041587902,
+          "pair_recall": 0.567898558578086,
+          "macro_entity_recall": 0.210575111382603,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 82,
+          "distinct_sources": 14,
+          "seconds": 0.5383450000000012
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5240,
+          "false_pairs": 50,
+          "pair_precision": 0.9905482041587902,
+          "pair_recall": 0.567898558578086,
+          "macro_entity_recall": 0.210575111382603,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 84,
+          "distinct_sources": 14,
+          "seconds": 0.2672155999999959
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "pair-shared",
+      "seed": 5052,
+      "initial": {
+        "true_pairs": 5073,
+        "false_pairs": 937,
+        "pair_precision": 0.8440931780366057,
+        "pair_recall": 0.5497995014630974,
+        "macro_entity_recall": 0.20710914050155843,
+        "contaminated_groups": 3
+      },
+      "initial_wrong_judgements": 16,
+      "initial_neural_calls": 469,
+      "initial_seconds": 8.146232300000003,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5073,
+          "false_pairs": 717,
+          "pair_precision": 0.8761658031088083,
+          "pair_recall": 0.5497995014630974,
+          "macro_entity_recall": 0.20710914050155843,
+          "contaminated_groups": 3,
+          "judgments": 93,
+          "audited_bridges": 83,
+          "distinct_contents": 84,
+          "distinct_sources": 14,
+          "seconds": 0.5173242999999784
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5073,
+          "false_pairs": 717,
+          "pair_precision": 0.8761658031088083,
+          "pair_recall": 0.5497995014630974,
+          "macro_entity_recall": 0.20710914050155843,
+          "contaminated_groups": 3,
+          "judgments": 94,
+          "audited_bridges": 87,
+          "distinct_contents": 83,
+          "distinct_sources": 14,
+          "seconds": 0.48326939999999013
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5073,
+          "false_pairs": 717,
+          "pair_precision": 0.8761658031088083,
+          "pair_recall": 0.5497995014630974,
+          "macro_entity_recall": 0.20710914050155843,
+          "contaminated_groups": 3,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 82,
+          "distinct_sources": 14,
+          "seconds": 0.2440617000000202
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "pair-shared",
+      "seed": 5069,
+      "initial": {
+        "true_pairs": 5177,
+        "false_pairs": 6,
+        "pair_precision": 0.9988423692841983,
+        "pair_recall": 0.5610707705646473,
+        "macro_entity_recall": 0.20535614504268526,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 17,
+      "initial_neural_calls": 463,
+      "initial_seconds": 7.8203852999999945,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5177,
+          "false_pairs": 6,
+          "pair_precision": 0.9988423692841983,
+          "pair_recall": 0.5610707705646473,
+          "macro_entity_recall": 0.20535614504268526,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 79,
+          "distinct_sources": 15,
+          "seconds": 0.46963440000000994
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5177,
+          "false_pairs": 6,
+          "pair_precision": 0.9988423692841983,
+          "pair_recall": 0.5610707705646473,
+          "macro_entity_recall": 0.20535614504268526,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 91,
+          "distinct_contents": 81,
+          "distinct_sources": 15,
+          "seconds": 0.5342525000000024
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5177,
+          "false_pairs": 6,
+          "pair_precision": 0.9988423692841983,
+          "pair_recall": 0.5610707705646473,
+          "macro_entity_recall": 0.20535614504268526,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 84,
+          "distinct_sources": 14,
+          "seconds": 0.21421610000001964
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "pair-shared",
+      "seed": 5086,
+      "initial": {
+        "true_pairs": 4495,
+        "false_pairs": 36,
+        "pair_precision": 0.9920547340542927,
+        "pair_recall": 0.4871572558794841,
+        "macro_entity_recall": 0.1998166345748924,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 20,
+      "initial_neural_calls": 473,
+      "initial_seconds": 7.934417799999996,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 4495,
+          "false_pairs": 36,
+          "pair_precision": 0.9920547340542927,
+          "pair_recall": 0.4871572558794841,
+          "macro_entity_recall": 0.1998166345748924,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 85,
+          "distinct_sources": 17,
+          "seconds": 0.4923122999999905
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 4495,
+          "false_pairs": 36,
+          "pair_precision": 0.9920547340542927,
+          "pair_recall": 0.4871572558794841,
+          "macro_entity_recall": 0.1998166345748924,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 92,
+          "distinct_contents": 84,
+          "distinct_sources": 18,
+          "seconds": 0.48527309999999124
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 4495,
+          "false_pairs": 36,
+          "pair_precision": 0.9920547340542927,
+          "pair_recall": 0.4871572558794841,
+          "macro_entity_recall": 0.1998166345748924,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 82,
+          "distinct_sources": 14,
+          "seconds": 0.2560470000000205
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "pair-shared",
+      "seed": 5103,
+      "initial": {
+        "true_pairs": 5127,
+        "false_pairs": 12,
+        "pair_precision": 0.9976649153531816,
+        "pair_recall": 0.5556518911889021,
+        "macro_entity_recall": 0.20967592023309056,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 13,
+      "initial_neural_calls": 475,
+      "initial_seconds": 7.7475708999999915,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5127,
+          "false_pairs": 12,
+          "pair_precision": 0.9976649153531816,
+          "pair_recall": 0.5556518911889021,
+          "macro_entity_recall": 0.20967592023309056,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 80,
+          "distinct_sources": 13,
+          "seconds": 0.5128513000000093
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5127,
+          "false_pairs": 12,
+          "pair_precision": 0.9976649153531816,
+          "pair_recall": 0.5556518911889021,
+          "macro_entity_recall": 0.20967592023309056,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 91,
+          "distinct_contents": 80,
+          "distinct_sources": 13,
+          "seconds": 0.5059661999999953
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5127,
+          "false_pairs": 12,
+          "pair_precision": 0.9976649153531816,
+          "pair_recall": 0.5556518911889021,
+          "macro_entity_recall": 0.20967592023309056,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 84,
+          "distinct_sources": 14,
+          "seconds": 0.21493679999999585
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "pair-shared",
+      "seed": 5120,
+      "initial": {
+        "true_pairs": 4836,
+        "false_pairs": 1530,
+        "pair_precision": 0.7596606974552309,
+        "pair_recall": 0.5241140132220656,
+        "macro_entity_recall": 0.21985283237340894,
+        "contaminated_groups": 3
+      },
+      "initial_wrong_judgements": 13,
+      "initial_neural_calls": 472,
+      "initial_seconds": 7.943074699999998,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 4836,
+          "false_pairs": 711,
+          "pair_precision": 0.8718226068144943,
+          "pair_recall": 0.5241140132220656,
+          "macro_entity_recall": 0.21985283237340894,
+          "contaminated_groups": 3,
+          "judgments": 93,
+          "audited_bridges": 81,
+          "distinct_contents": 85,
+          "distinct_sources": 14,
+          "seconds": 0.47256460000001244
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 4836,
+          "false_pairs": 711,
+          "pair_precision": 0.8718226068144943,
+          "pair_recall": 0.5241140132220656,
+          "macro_entity_recall": 0.21985283237340894,
+          "contaminated_groups": 3,
+          "judgments": 94,
+          "audited_bridges": 87,
+          "distinct_contents": 86,
+          "distinct_sources": 14,
+          "seconds": 0.49872390000001177
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 4836,
+          "false_pairs": 1530,
+          "pair_precision": 0.7596606974552309,
+          "pair_recall": 0.5241140132220656,
+          "macro_entity_recall": 0.21985283237340894,
+          "contaminated_groups": 3,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 86,
+          "distinct_sources": 13,
+          "seconds": 0.25492939999999364
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "pair-shared",
+      "seed": 5137,
+      "initial": {
+        "true_pairs": 4976,
+        "false_pairs": 825,
+        "pair_precision": 0.8577831408377866,
+        "pair_recall": 0.539286875474152,
+        "macro_entity_recall": 0.2145194920155835,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 13,
+      "initial_neural_calls": 473,
+      "initial_seconds": 8.0132212,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 4976,
+          "false_pairs": 43,
+          "pair_precision": 0.9914325562861128,
+          "pair_recall": 0.539286875474152,
+          "macro_entity_recall": 0.2145194920155835,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 84,
+          "distinct_sources": 13,
+          "seconds": 0.5453086999999941
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 4976,
+          "false_pairs": 43,
+          "pair_precision": 0.9914325562861128,
+          "pair_recall": 0.539286875474152,
+          "macro_entity_recall": 0.2145194920155835,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 91,
+          "distinct_contents": 84,
+          "distinct_sources": 13,
+          "seconds": 0.6069570999999996
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 4976,
+          "false_pairs": 825,
+          "pair_precision": 0.8577831408377866,
+          "pair_recall": 0.539286875474152,
+          "macro_entity_recall": 0.2145194920155835,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 86,
+          "distinct_sources": 12,
+          "seconds": 0.24935409999999683
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "pair-shared",
+      "seed": 5154,
+      "initial": {
+        "true_pairs": 4981,
+        "false_pairs": 407,
+        "pair_precision": 0.9244617668893839,
+        "pair_recall": 0.5398287634117265,
+        "macro_entity_recall": 0.2081163977882203,
+        "contaminated_groups": 4
+      },
+      "initial_wrong_judgements": 18,
+      "initial_neural_calls": 466,
+      "initial_seconds": 7.842324900000007,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 4981,
+          "false_pairs": 95,
+          "pair_precision": 0.981284475965327,
+          "pair_recall": 0.5398287634117265,
+          "macro_entity_recall": 0.2081163977882203,
+          "contaminated_groups": 4,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 80,
+          "distinct_sources": 13,
+          "seconds": 0.5255904999999912
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 4981,
+          "false_pairs": 95,
+          "pair_precision": 0.981284475965327,
+          "pair_recall": 0.5398287634117265,
+          "macro_entity_recall": 0.2081163977882203,
+          "contaminated_groups": 4,
+          "judgments": 94,
+          "audited_bridges": 90,
+          "distinct_contents": 81,
+          "distinct_sources": 14,
+          "seconds": 0.475858499999973
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 4981,
+          "false_pairs": 95,
+          "pair_precision": 0.981284475965327,
+          "pair_recall": 0.5398287634117265,
+          "macro_entity_recall": 0.2081163977882203,
+          "contaminated_groups": 4,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 82,
+          "distinct_sources": 13,
+          "seconds": 0.2559615999999805
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "pair-shared",
+      "seed": 5171,
+      "initial": {
+        "true_pairs": 5098,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.5525089411509699,
+        "macro_entity_recall": 0.21134003998114195,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 11,
+      "initial_neural_calls": 470,
+      "initial_seconds": 7.90291320000001,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5098,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.5525089411509699,
+          "macro_entity_recall": 0.21134003998114195,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 75,
+          "distinct_contents": 74,
+          "distinct_sources": 16,
+          "seconds": 0.3985241999999853
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5098,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.5525089411509699,
+          "macro_entity_recall": 0.21134003998114195,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 85,
+          "distinct_contents": 78,
+          "distinct_sources": 16,
+          "seconds": 0.4662921999999671
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5098,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.5525089411509699,
+          "macro_entity_recall": 0.21134003998114195,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 81,
+          "distinct_sources": 13,
+          "seconds": 0.320704000000027
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "pair-shared",
+      "seed": 5188,
+      "initial": {
+        "true_pairs": 5219,
+        "false_pairs": 775,
+        "pair_precision": 0.870704037370704,
+        "pair_recall": 0.5656226292402731,
+        "macro_entity_recall": 0.21103646559240463,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 8,
+      "initial_neural_calls": 476,
+      "initial_seconds": 8.20668339999998,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5219,
+          "false_pairs": 775,
+          "pair_precision": 0.870704037370704,
+          "pair_recall": 0.5656226292402731,
+          "macro_entity_recall": 0.21103646559240463,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 82,
+          "distinct_sources": 13,
+          "seconds": 0.49566670000000157
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5219,
+          "false_pairs": 775,
+          "pair_precision": 0.870704037370704,
+          "pair_recall": 0.5656226292402731,
+          "macro_entity_recall": 0.21103646559240463,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 83,
+          "distinct_sources": 13,
+          "seconds": 0.4755482000000193
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5219,
+          "false_pairs": 40,
+          "pair_precision": 0.9923939912530899,
+          "pair_recall": 0.5656226292402731,
+          "macro_entity_recall": 0.21103646559240463,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 84,
+          "distinct_sources": 12,
+          "seconds": 0.24648540000000502
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "pair-shared",
+      "seed": 5205,
+      "initial": {
+        "true_pairs": 4805,
+        "false_pairs": 435,
+        "pair_precision": 0.9169847328244275,
+        "pair_recall": 0.5207543080091037,
+        "macro_entity_recall": 0.2098382906884751,
+        "contaminated_groups": 3
+      },
+      "initial_wrong_judgements": 19,
+      "initial_neural_calls": 467,
+      "initial_seconds": 8.05380480000004,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 4805,
+          "false_pairs": 273,
+          "pair_precision": 0.9462386766443481,
+          "pair_recall": 0.5207543080091037,
+          "macro_entity_recall": 0.2098382906884751,
+          "contaminated_groups": 3,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 80,
+          "distinct_sources": 9,
+          "seconds": 0.5042678999999771
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 4805,
+          "false_pairs": 188,
+          "pair_precision": 0.962347286200681,
+          "pair_recall": 0.5207543080091037,
+          "macro_entity_recall": 0.2098382906884751,
+          "contaminated_groups": 2,
+          "judgments": 95,
+          "audited_bridges": 89,
+          "distinct_contents": 82,
+          "distinct_sources": 9,
+          "seconds": 0.5549529999999795
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 4805,
+          "false_pairs": 273,
+          "pair_precision": 0.9462386766443481,
+          "pair_recall": 0.5207543080091037,
+          "macro_entity_recall": 0.2098382906884751,
+          "contaminated_groups": 3,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 84,
+          "distinct_sources": 9,
+          "seconds": 0.2942703000000329
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "pair-shared",
+      "seed": 5222,
+      "initial": {
+        "true_pairs": 4898,
+        "false_pairs": 850,
+        "pair_precision": 0.8521224773834377,
+        "pair_recall": 0.5308334236479896,
+        "macro_entity_recall": 0.2111226881374715,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 17,
+      "initial_neural_calls": 474,
+      "initial_seconds": 8.073342199999955,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 4898,
+          "false_pairs": 73,
+          "pair_precision": 0.9853148259907464,
+          "pair_recall": 0.5308334236479896,
+          "macro_entity_recall": 0.2111226881374715,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 79,
+          "distinct_contents": 80,
+          "distinct_sources": 13,
+          "seconds": 0.4421833999999799
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 4898,
+          "false_pairs": 73,
+          "pair_precision": 0.9853148259907464,
+          "pair_recall": 0.5308334236479896,
+          "macro_entity_recall": 0.2111226881374715,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 85,
+          "distinct_contents": 80,
+          "distinct_sources": 13,
+          "seconds": 0.5731414000000222
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 4898,
+          "false_pairs": 850,
+          "pair_precision": 0.8521224773834377,
+          "pair_recall": 0.5308334236479896,
+          "macro_entity_recall": 0.2111226881374715,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 87,
+          "distinct_sources": 12,
+          "seconds": 0.2624484999999986
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "pair-shared",
+      "seed": 5239,
+      "initial": {
+        "true_pairs": 4757,
+        "false_pairs": 1,
+        "pair_precision": 0.9997898276586801,
+        "pair_recall": 0.5155521838083884,
+        "macro_entity_recall": 0.2035306846913469,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 14,
+      "initial_neural_calls": 462,
+      "initial_seconds": 8.047746399999946,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 4757,
+          "false_pairs": 1,
+          "pair_precision": 0.9997898276586801,
+          "pair_recall": 0.5155521838083884,
+          "macro_entity_recall": 0.2035306846913469,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 82,
+          "distinct_sources": 18,
+          "seconds": 0.5327676000000211
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 4757,
+          "false_pairs": 1,
+          "pair_precision": 0.9997898276586801,
+          "pair_recall": 0.5155521838083884,
+          "macro_entity_recall": 0.2035306846913469,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 83,
+          "distinct_sources": 18,
+          "seconds": 0.46672899999999207
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 4757,
+          "false_pairs": 1,
+          "pair_precision": 0.9997898276586801,
+          "pair_recall": 0.5155521838083884,
+          "macro_entity_recall": 0.2035306846913469,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 82,
+          "distinct_sources": 14,
+          "seconds": 0.2777544000000344
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "pair-shared",
+      "seed": 5256,
+      "initial": {
+        "true_pairs": 5173,
+        "false_pairs": 303,
+        "pair_precision": 0.9446676406135865,
+        "pair_recall": 0.5606372602145876,
+        "macro_entity_recall": 0.20223893339491214,
+        "contaminated_groups": 3
+      },
+      "initial_wrong_judgements": 15,
+      "initial_neural_calls": 466,
+      "initial_seconds": 7.823170800000022,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5173,
+          "false_pairs": 7,
+          "pair_precision": 0.9986486486486487,
+          "pair_recall": 0.5606372602145876,
+          "macro_entity_recall": 0.20223893339491214,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 80,
+          "distinct_contents": 82,
+          "distinct_sources": 14,
+          "seconds": 0.45927779999998164
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5173,
+          "false_pairs": 7,
+          "pair_precision": 0.9986486486486487,
+          "pair_recall": 0.5606372602145876,
+          "macro_entity_recall": 0.20223893339491214,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 86,
+          "distinct_contents": 86,
+          "distinct_sources": 14,
+          "seconds": 0.49915029999997934
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5173,
+          "false_pairs": 303,
+          "pair_precision": 0.9446676406135865,
+          "pair_recall": 0.5606372602145876,
+          "macro_entity_recall": 0.20223893339491214,
+          "contaminated_groups": 3,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 84,
+          "distinct_sources": 10,
+          "seconds": 0.20145289999997476
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "pair-shared",
+      "seed": 5273,
+      "initial": {
+        "true_pairs": 5154,
+        "false_pairs": 704,
+        "pair_precision": 0.8798224650051212,
+        "pair_recall": 0.5585780860518045,
+        "macro_entity_recall": 0.2059183146998673,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 16,
+      "initial_neural_calls": 465,
+      "initial_seconds": 7.654202199999999,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5154,
+          "false_pairs": 704,
+          "pair_precision": 0.8798224650051212,
+          "pair_recall": 0.5585780860518045,
+          "macro_entity_recall": 0.2059183146998673,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 78,
+          "distinct_contents": 75,
+          "distinct_sources": 15,
+          "seconds": 0.4043779999999679
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5154,
+          "false_pairs": 704,
+          "pair_precision": 0.8798224650051212,
+          "pair_recall": 0.5585780860518045,
+          "macro_entity_recall": 0.2059183146998673,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 86,
+          "distinct_contents": 77,
+          "distinct_sources": 15,
+          "seconds": 0.4349942999999621
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5154,
+          "false_pairs": 704,
+          "pair_precision": 0.8798224650051212,
+          "pair_recall": 0.5585780860518045,
+          "macro_entity_recall": 0.2059183146998673,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 85,
+          "distinct_contents": 78,
+          "distinct_sources": 13,
+          "seconds": 0.2326927999999607
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "pair-shared",
+      "seed": 5290,
+      "initial": {
+        "true_pairs": 5176,
+        "false_pairs": 77,
+        "pair_precision": 0.9853417094993338,
+        "pair_recall": 0.5609623929771324,
+        "macro_entity_recall": 0.2088693438848802,
+        "contaminated_groups": 4
+      },
+      "initial_wrong_judgements": 12,
+      "initial_neural_calls": 473,
+      "initial_seconds": 8.122869999999995,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5176,
+          "false_pairs": 77,
+          "pair_precision": 0.9853417094993338,
+          "pair_recall": 0.5609623929771324,
+          "macro_entity_recall": 0.2088693438848802,
+          "contaminated_groups": 4,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 83,
+          "distinct_sources": 13,
+          "seconds": 0.5139416000000201
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5176,
+          "false_pairs": 77,
+          "pair_precision": 0.9853417094993338,
+          "pair_recall": 0.5609623929771324,
+          "macro_entity_recall": 0.2088693438848802,
+          "contaminated_groups": 4,
+          "judgments": 94,
+          "audited_bridges": 92,
+          "distinct_contents": 83,
+          "distinct_sources": 13,
+          "seconds": 0.5326505999999935
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5176,
+          "false_pairs": 77,
+          "pair_precision": 0.9853417094993338,
+          "pair_recall": 0.5609623929771324,
+          "macro_entity_recall": 0.2088693438848802,
+          "contaminated_groups": 4,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 86,
+          "distinct_sources": 12,
+          "seconds": 0.20091759999998612
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "pair-shared",
+      "seed": 5307,
+      "initial": {
+        "true_pairs": 4735,
+        "false_pairs": 260,
+        "pair_precision": 0.9479479479479479,
+        "pair_recall": 0.5131678768830605,
+        "macro_entity_recall": 0.20708604446267762,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 15,
+      "initial_neural_calls": 462,
+      "initial_seconds": 7.94746020000003,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 4735,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.5131678768830605,
+          "macro_entity_recall": 0.20708604446267762,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 83,
+          "distinct_contents": 83,
+          "distinct_sources": 14,
+          "seconds": 0.49050640000001294
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 4735,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.5131678768830605,
+          "macro_entity_recall": 0.20708604446267762,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 87,
+          "distinct_contents": 82,
+          "distinct_sources": 14,
+          "seconds": 0.5058426000000327
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 4735,
+          "false_pairs": 80,
+          "pair_precision": 0.9833852544132918,
+          "pair_recall": 0.5131678768830605,
+          "macro_entity_recall": 0.20708604446267762,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 83,
+          "distinct_sources": 14,
+          "seconds": 0.2261882999999798
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "pair-shared",
+      "seed": 5324,
+      "initial": {
+        "true_pairs": 4662,
+        "false_pairs": 989,
+        "pair_precision": 0.8249867280127411,
+        "pair_recall": 0.5052563129944727,
+        "macro_entity_recall": 0.19728139220775498,
+        "contaminated_groups": 3
+      },
+      "initial_wrong_judgements": 22,
+      "initial_neural_calls": 468,
+      "initial_seconds": 7.863885300000024,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 4662,
+          "false_pairs": 765,
+          "pair_precision": 0.8590381426202321,
+          "pair_recall": 0.5052563129944727,
+          "macro_entity_recall": 0.19728139220775498,
+          "contaminated_groups": 3,
+          "judgments": 93,
+          "audited_bridges": 76,
+          "distinct_contents": 85,
+          "distinct_sources": 16,
+          "seconds": 0.415656799999997
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 4662,
+          "false_pairs": 765,
+          "pair_precision": 0.8590381426202321,
+          "pair_recall": 0.5052563129944727,
+          "macro_entity_recall": 0.19728139220775498,
+          "contaminated_groups": 3,
+          "judgments": 94,
+          "audited_bridges": 84,
+          "distinct_contents": 83,
+          "distinct_sources": 15,
+          "seconds": 0.4528923000000068
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 4662,
+          "false_pairs": 765,
+          "pair_precision": 0.8590381426202321,
+          "pair_recall": 0.5052563129944727,
+          "macro_entity_recall": 0.19728139220775498,
+          "contaminated_groups": 3,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 84,
+          "distinct_sources": 14,
+          "seconds": 0.24429749999998604
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "source-shared",
+      "seed": 5001,
+      "initial": {
+        "true_pairs": 4912,
+        "false_pairs": 222,
+        "pair_precision": 0.9567588624853915,
+        "pair_recall": 0.5323507098731982,
+        "macro_entity_recall": 0.21469249366217089,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 4,
+      "initial_neural_calls": 475,
+      "initial_seconds": 8.126313599999994,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 4912,
+          "false_pairs": 222,
+          "pair_precision": 0.9567588624853915,
+          "pair_recall": 0.5323507098731982,
+          "macro_entity_recall": 0.21469249366217089,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 81,
+          "distinct_sources": 13,
+          "seconds": 0.5116770000000251
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 4912,
+          "false_pairs": 222,
+          "pair_precision": 0.9567588624853915,
+          "pair_recall": 0.5323507098731982,
+          "macro_entity_recall": 0.21469249366217089,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 91,
+          "distinct_contents": 82,
+          "distinct_sources": 13,
+          "seconds": 0.4967689000000246
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 4912,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.5323507098731982,
+          "macro_entity_recall": 0.21469249366217089,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 82,
+          "distinct_sources": 11,
+          "seconds": 0.23034560000000057
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "source-shared",
+      "seed": 5018,
+      "initial": {
+        "true_pairs": 5407,
+        "false_pairs": 1129,
+        "pair_precision": 0.8272643818849449,
+        "pair_recall": 0.5859976156930746,
+        "macro_entity_recall": 0.21090413150033005,
+        "contaminated_groups": 5
+      },
+      "initial_wrong_judgements": 19,
+      "initial_neural_calls": 476,
+      "initial_seconds": 7.798845600000001,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5378,
+          "false_pairs": 56,
+          "pair_precision": 0.9896945160103054,
+          "pair_recall": 0.5828546656551425,
+          "macro_entity_recall": 0.2105836186798172,
+          "contaminated_groups": 5,
+          "judgments": 93,
+          "audited_bridges": 84,
+          "distinct_contents": 79,
+          "distinct_sources": 14,
+          "seconds": 0.5193865000000224
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5378,
+          "false_pairs": 56,
+          "pair_precision": 0.9896945160103054,
+          "pair_recall": 0.5828546656551425,
+          "macro_entity_recall": 0.2105836186798172,
+          "contaminated_groups": 5,
+          "judgments": 94,
+          "audited_bridges": 89,
+          "distinct_contents": 81,
+          "distinct_sources": 14,
+          "seconds": 0.5976156000000192
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5378,
+          "false_pairs": 56,
+          "pair_precision": 0.9896945160103054,
+          "pair_recall": 0.5828546656551425,
+          "macro_entity_recall": 0.2105836186798172,
+          "contaminated_groups": 5,
+          "judgments": 93,
+          "audited_bridges": 86,
+          "distinct_contents": 79,
+          "distinct_sources": 12,
+          "seconds": 0.2596118000000133
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "source-shared",
+      "seed": 5035,
+      "initial": {
+        "true_pairs": 5343,
+        "false_pairs": 784,
+        "pair_precision": 0.8720417822751755,
+        "pair_recall": 0.579061450092121,
+        "macro_entity_recall": 0.1987349258378999,
+        "contaminated_groups": 3
+      },
+      "initial_wrong_judgements": 17,
+      "initial_neural_calls": 474,
+      "initial_seconds": 7.938197599999956,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5343,
+          "false_pairs": 7,
+          "pair_precision": 0.9986915887850467,
+          "pair_recall": 0.579061450092121,
+          "macro_entity_recall": 0.1987349258378999,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 82,
+          "distinct_sources": 13,
+          "seconds": 0.5570276999999769
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5343,
+          "false_pairs": 7,
+          "pair_precision": 0.9986915887850467,
+          "pair_recall": 0.579061450092121,
+          "macro_entity_recall": 0.1987349258378999,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 92,
+          "distinct_contents": 83,
+          "distinct_sources": 13,
+          "seconds": 0.5121336000000011
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5343,
+          "false_pairs": 7,
+          "pair_precision": 0.9986915887850467,
+          "pair_recall": 0.579061450092121,
+          "macro_entity_recall": 0.1987349258378999,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 82,
+          "distinct_sources": 13,
+          "seconds": 0.24671630000002914
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "source-shared",
+      "seed": 5052,
+      "initial": {
+        "true_pairs": 5279,
+        "false_pairs": 17,
+        "pair_precision": 0.9967900302114804,
+        "pair_recall": 0.5721252844911672,
+        "macro_entity_recall": 0.20299315461740733,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 16,
+      "initial_neural_calls": 474,
+      "initial_seconds": 7.9031644999999555,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5279,
+          "false_pairs": 17,
+          "pair_precision": 0.9967900302114804,
+          "pair_recall": 0.5721252844911672,
+          "macro_entity_recall": 0.20299315461740733,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 81,
+          "distinct_sources": 13,
+          "seconds": 0.4824565000000293
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5279,
+          "false_pairs": 17,
+          "pair_precision": 0.9967900302114804,
+          "pair_recall": 0.5721252844911672,
+          "macro_entity_recall": 0.20299315461740733,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 82,
+          "distinct_sources": 13,
+          "seconds": 0.5388152000000118
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5279,
+          "false_pairs": 17,
+          "pair_precision": 0.9967900302114804,
+          "pair_recall": 0.5721252844911672,
+          "macro_entity_recall": 0.20299315461740733,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 82,
+          "distinct_sources": 12,
+          "seconds": 0.2673722999999882
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "source-shared",
+      "seed": 5069,
+      "initial": {
+        "true_pairs": 5148,
+        "false_pairs": 104,
+        "pair_precision": 0.9801980198019802,
+        "pair_recall": 0.5579278205267151,
+        "macro_entity_recall": 0.20893857483916387,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 11,
+      "initial_neural_calls": 465,
+      "initial_seconds": 7.712724400000006,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5148,
+          "false_pairs": 104,
+          "pair_precision": 0.9801980198019802,
+          "pair_recall": 0.5579278205267151,
+          "macro_entity_recall": 0.20893857483916387,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 81,
+          "distinct_sources": 13,
+          "seconds": 0.5291226000000024
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5148,
+          "false_pairs": 104,
+          "pair_precision": 0.9801980198019802,
+          "pair_recall": 0.5579278205267151,
+          "macro_entity_recall": 0.20893857483916387,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 94,
+          "distinct_contents": 81,
+          "distinct_sources": 13,
+          "seconds": 0.49629269999999087
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5148,
+          "false_pairs": 104,
+          "pair_precision": 0.9801980198019802,
+          "pair_recall": 0.5579278205267151,
+          "macro_entity_recall": 0.20893857483916387,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 83,
+          "distinct_sources": 12,
+          "seconds": 0.22219439999997848
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "source-shared",
+      "seed": 5086,
+      "initial": {
+        "true_pairs": 5280,
+        "false_pairs": 3,
+        "pair_precision": 0.9994321408290744,
+        "pair_recall": 0.5722336620786821,
+        "macro_entity_recall": 0.21734330518339798,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 4,
+      "initial_neural_calls": 470,
+      "initial_seconds": 7.722576500000025,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5280,
+          "false_pairs": 3,
+          "pair_precision": 0.9994321408290744,
+          "pair_recall": 0.5722336620786821,
+          "macro_entity_recall": 0.21734330518339798,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 86,
+          "distinct_contents": 79,
+          "distinct_sources": 13,
+          "seconds": 0.5401244999999762
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5280,
+          "false_pairs": 3,
+          "pair_precision": 0.9994321408290744,
+          "pair_recall": 0.5722336620786821,
+          "macro_entity_recall": 0.21734330518339798,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 91,
+          "distinct_contents": 80,
+          "distinct_sources": 13,
+          "seconds": 0.5203893999999855
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5280,
+          "false_pairs": 3,
+          "pair_precision": 0.9994321408290744,
+          "pair_recall": 0.5722336620786821,
+          "macro_entity_recall": 0.21734330518339798,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 88,
+          "distinct_contents": 81,
+          "distinct_sources": 13,
+          "seconds": 0.22021770000003743
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "source-shared",
+      "seed": 5103,
+      "initial": {
+        "true_pairs": 5184,
+        "false_pairs": 15,
+        "pair_precision": 0.9971148297749567,
+        "pair_recall": 0.5618294136772516,
+        "macro_entity_recall": 0.2042643428751703,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 15,
+      "initial_neural_calls": 471,
+      "initial_seconds": 8.003037100000016,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5184,
+          "false_pairs": 15,
+          "pair_precision": 0.9971148297749567,
+          "pair_recall": 0.5618294136772516,
+          "macro_entity_recall": 0.2042643428751703,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 82,
+          "distinct_sources": 13,
+          "seconds": 0.5080653000000166
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5184,
+          "false_pairs": 15,
+          "pair_precision": 0.9971148297749567,
+          "pair_recall": 0.5618294136772516,
+          "macro_entity_recall": 0.2042643428751703,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 83,
+          "distinct_sources": 13,
+          "seconds": 0.4600435999999754
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5184,
+          "false_pairs": 15,
+          "pair_precision": 0.9971148297749567,
+          "pair_recall": 0.5618294136772516,
+          "macro_entity_recall": 0.2042643428751703,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 90,
+          "distinct_contents": 83,
+          "distinct_sources": 13,
+          "seconds": 0.25004570000001697
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "source-shared",
+      "seed": 5120,
+      "initial": {
+        "true_pairs": 4829,
+        "false_pairs": 243,
+        "pair_precision": 0.952089905362776,
+        "pair_recall": 0.5233553701094613,
+        "macro_entity_recall": 0.21259510779722643,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 8,
+      "initial_neural_calls": 470,
+      "initial_seconds": 7.931553500000038,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 4829,
+          "false_pairs": 243,
+          "pair_precision": 0.952089905362776,
+          "pair_recall": 0.5233553701094613,
+          "macro_entity_recall": 0.21259510779722643,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 84,
+          "distinct_contents": 82,
+          "distinct_sources": 13,
+          "seconds": 0.5104991000000154
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 4829,
+          "false_pairs": 243,
+          "pair_precision": 0.952089905362776,
+          "pair_recall": 0.5233553701094613,
+          "macro_entity_recall": 0.21259510779722643,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 89,
+          "distinct_contents": 82,
+          "distinct_sources": 13,
+          "seconds": 0.4498118999999715
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 4829,
+          "false_pairs": 243,
+          "pair_precision": 0.952089905362776,
+          "pair_recall": 0.5233553701094613,
+          "macro_entity_recall": 0.21259510779722643,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 84,
+          "distinct_sources": 12,
+          "seconds": 0.23624760000000242
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "source-shared",
+      "seed": 5137,
+      "initial": {
+        "true_pairs": 5136,
+        "false_pairs": 439,
+        "pair_precision": 0.9212556053811659,
+        "pair_recall": 0.5566272894765363,
+        "macro_entity_recall": 0.18617157931845701,
+        "contaminated_groups": 4
+      },
+      "initial_wrong_judgements": 34,
+      "initial_neural_calls": 468,
+      "initial_seconds": 7.657934699999983,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5112,
+          "false_pairs": 151,
+          "pair_precision": 0.9713091392741783,
+          "pair_recall": 0.5540262273761786,
+          "macro_entity_recall": 0.18442332757020524,
+          "contaminated_groups": 4,
+          "judgments": 93,
+          "audited_bridges": 84,
+          "distinct_contents": 80,
+          "distinct_sources": 15,
+          "seconds": 0.48262870000000113
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5112,
+          "false_pairs": 151,
+          "pair_precision": 0.9713091392741783,
+          "pair_recall": 0.5540262273761786,
+          "macro_entity_recall": 0.18442332757020524,
+          "contaminated_groups": 4,
+          "judgments": 94,
+          "audited_bridges": 88,
+          "distinct_contents": 81,
+          "distinct_sources": 14,
+          "seconds": 0.48398239999997894
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5112,
+          "false_pairs": 151,
+          "pair_precision": 0.9713091392741783,
+          "pair_recall": 0.5540262273761786,
+          "macro_entity_recall": 0.18442332757020524,
+          "contaminated_groups": 4,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 81,
+          "distinct_sources": 14,
+          "seconds": 0.25200320000003557
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "source-shared",
+      "seed": 5154,
+      "initial": {
+        "true_pairs": 5429,
+        "false_pairs": 279,
+        "pair_precision": 0.9511212333566924,
+        "pair_recall": 0.5883819226184025,
+        "macro_entity_recall": 0.21921184973323565,
+        "contaminated_groups": 3
+      },
+      "initial_wrong_judgements": 4,
+      "initial_neural_calls": 475,
+      "initial_seconds": 7.8813886000000055,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5429,
+          "false_pairs": 1,
+          "pair_precision": 0.9998158379373849,
+          "pair_recall": 0.5883819226184025,
+          "macro_entity_recall": 0.21921184973323565,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 82,
+          "distinct_sources": 17,
+          "seconds": 0.5266407999999938
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5429,
+          "false_pairs": 109,
+          "pair_precision": 0.9803178042614662,
+          "pair_recall": 0.5883819226184025,
+          "macro_entity_recall": 0.21921184973323565,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 88,
+          "distinct_contents": 81,
+          "distinct_sources": 18,
+          "seconds": 0.5032355000000098
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5429,
+          "false_pairs": 1,
+          "pair_precision": 0.9998158379373849,
+          "pair_recall": 0.5883819226184025,
+          "macro_entity_recall": 0.21921184973323565,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 88,
+          "distinct_contents": 81,
+          "distinct_sources": 14,
+          "seconds": 0.28863370000000577
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "source-shared",
+      "seed": 5171,
+      "initial": {
+        "true_pairs": 5262,
+        "false_pairs": 19,
+        "pair_precision": 0.996402196553683,
+        "pair_recall": 0.5702828655034139,
+        "macro_entity_recall": 0.21700590691047933,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 5,
+      "initial_neural_calls": 473,
+      "initial_seconds": 7.64976609999995,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5262,
+          "false_pairs": 19,
+          "pair_precision": 0.996402196553683,
+          "pair_recall": 0.5702828655034139,
+          "macro_entity_recall": 0.21700590691047933,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 81,
+          "distinct_sources": 12,
+          "seconds": 0.552622399999993
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5262,
+          "false_pairs": 19,
+          "pair_precision": 0.996402196553683,
+          "pair_recall": 0.5702828655034139,
+          "macro_entity_recall": 0.21700590691047933,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 81,
+          "distinct_sources": 12,
+          "seconds": 0.5261909999999916
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5262,
+          "false_pairs": 19,
+          "pair_precision": 0.996402196553683,
+          "pair_recall": 0.5702828655034139,
+          "macro_entity_recall": 0.21700590691047933,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 84,
+          "distinct_sources": 13,
+          "seconds": 0.21786999999999535
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "source-shared",
+      "seed": 5188,
+      "initial": {
+        "true_pairs": 5249,
+        "false_pairs": 159,
+        "pair_precision": 0.9705991124260355,
+        "pair_recall": 0.5688739568657202,
+        "macro_entity_recall": 0.2050662248959489,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 10,
+      "initial_neural_calls": 470,
+      "initial_seconds": 7.829650500000047,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5249,
+          "false_pairs": 6,
+          "pair_precision": 0.9988582302568982,
+          "pair_recall": 0.5688739568657202,
+          "macro_entity_recall": 0.2050662248959489,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 80,
+          "distinct_sources": 13,
+          "seconds": 0.5909201999999932
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5249,
+          "false_pairs": 6,
+          "pair_precision": 0.9988582302568982,
+          "pair_recall": 0.5688739568657202,
+          "macro_entity_recall": 0.2050662248959489,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 91,
+          "distinct_contents": 81,
+          "distinct_sources": 13,
+          "seconds": 0.5813519000000088
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5249,
+          "false_pairs": 6,
+          "pair_precision": 0.9988582302568982,
+          "pair_recall": 0.5688739568657202,
+          "macro_entity_recall": 0.2050662248959489,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 82,
+          "distinct_sources": 13,
+          "seconds": 0.25694719999999505
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "source-shared",
+      "seed": 5205,
+      "initial": {
+        "true_pairs": 5403,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.5855641053430151,
+        "macro_entity_recall": 0.2166602504264566,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 1,
+      "initial_neural_calls": 464,
+      "initial_seconds": 7.576523300000001,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5403,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.5855641053430151,
+          "macro_entity_recall": 0.2166602504264566,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 82,
+          "distinct_sources": 14,
+          "seconds": 0.4805398999999743
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5403,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.5855641053430151,
+          "macro_entity_recall": 0.2166602504264566,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 82,
+          "distinct_sources": 14,
+          "seconds": 0.4435225999999675
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5403,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.5855641053430151,
+          "macro_entity_recall": 0.2166602504264566,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 86,
+          "distinct_sources": 13,
+          "seconds": 0.30343430000002264
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "source-shared",
+      "seed": 5222,
+      "initial": {
+        "true_pairs": 5143,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.5573859325891406,
+        "macro_entity_recall": 0.21445664709163154,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 5,
+      "initial_neural_calls": 476,
+      "initial_seconds": 7.527240300000005,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5143,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.5573859325891406,
+          "macro_entity_recall": 0.21445664709163154,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 81,
+          "distinct_sources": 13,
+          "seconds": 0.4623630000000121
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5143,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.5573859325891406,
+          "macro_entity_recall": 0.21445664709163154,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 81,
+          "distinct_sources": 13,
+          "seconds": 0.5031829000000143
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5143,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.5573859325891406,
+          "macro_entity_recall": 0.21445664709163154,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 84,
+          "distinct_sources": 13,
+          "seconds": 0.21324840000004042
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "source-shared",
+      "seed": 5239,
+      "initial": {
+        "true_pairs": 5219,
+        "false_pairs": 1301,
+        "pair_precision": 0.8004601226993865,
+        "pair_recall": 0.5656226292402731,
+        "macro_entity_recall": 0.21269435506405926,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 10,
+      "initial_neural_calls": 474,
+      "initial_seconds": 10.6210439,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5219,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.5656226292402731,
+          "macro_entity_recall": 0.21269435506405926,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 81,
+          "distinct_contents": 81,
+          "distinct_sources": 13,
+          "seconds": 0.7786494999999996
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5219,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.5656226292402731,
+          "macro_entity_recall": 0.21269435506405926,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 84,
+          "distinct_contents": 81,
+          "distinct_sources": 13,
+          "seconds": 0.7722176
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5219,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.5656226292402731,
+          "macro_entity_recall": 0.21269435506405926,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 85,
+          "distinct_contents": 78,
+          "distinct_sources": 12,
+          "seconds": 0.35259559999999873
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "source-shared",
+      "seed": 5256,
+      "initial": {
+        "true_pairs": 5385,
+        "false_pairs": 263,
+        "pair_precision": 0.9534348441926346,
+        "pair_recall": 0.5836133087677469,
+        "macro_entity_recall": 0.21136778995257466,
+        "contaminated_groups": 3
+      },
+      "initial_wrong_judgements": 5,
+      "initial_neural_calls": 474,
+      "initial_seconds": 10.059899300000001,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5385,
+          "false_pairs": 25,
+          "pair_precision": 0.9953789279112755,
+          "pair_recall": 0.5836133087677469,
+          "macro_entity_recall": 0.21136778995257466,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 82,
+          "distinct_sources": 13,
+          "seconds": 0.7117048999999989
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5385,
+          "false_pairs": 25,
+          "pair_precision": 0.9953789279112755,
+          "pair_recall": 0.5836133087677469,
+          "macro_entity_recall": 0.21136778995257466,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 91,
+          "distinct_contents": 83,
+          "distinct_sources": 13,
+          "seconds": 0.7525152999999991
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5385,
+          "false_pairs": 25,
+          "pair_precision": 0.9953789279112755,
+          "pair_recall": 0.5836133087677469,
+          "macro_entity_recall": 0.21136778995257466,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 83,
+          "distinct_sources": 12,
+          "seconds": 0.36496910000000027
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "source-shared",
+      "seed": 5273,
+      "initial": {
+        "true_pairs": 5150,
+        "false_pairs": 1,
+        "pair_precision": 0.9998058629392351,
+        "pair_recall": 0.5581445757017449,
+        "macro_entity_recall": 0.1820071188670932,
+        "contaminated_groups": 1
+      },
+      "initial_wrong_judgements": 31,
+      "initial_neural_calls": 469,
+      "initial_seconds": 10.847563300000001,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5150,
+          "false_pairs": 1,
+          "pair_precision": 0.9998058629392351,
+          "pair_recall": 0.5581445757017449,
+          "macro_entity_recall": 0.1820071188670932,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 87,
+          "distinct_contents": 79,
+          "distinct_sources": 14,
+          "seconds": 0.668541000000001
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5150,
+          "false_pairs": 1,
+          "pair_precision": 0.9998058629392351,
+          "pair_recall": 0.5581445757017449,
+          "macro_entity_recall": 0.1820071188670932,
+          "contaminated_groups": 1,
+          "judgments": 94,
+          "audited_bridges": 91,
+          "distinct_contents": 80,
+          "distinct_sources": 14,
+          "seconds": 0.6370433999999987
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5150,
+          "false_pairs": 1,
+          "pair_precision": 0.9998058629392351,
+          "pair_recall": 0.5581445757017449,
+          "macro_entity_recall": 0.1820071188670932,
+          "contaminated_groups": 1,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 83,
+          "distinct_sources": 13,
+          "seconds": 0.30761750000000027
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "source-shared",
+      "seed": 5290,
+      "initial": {
+        "true_pairs": 5313,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.5758101224666738,
+        "macro_entity_recall": 0.2170993412501628,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 4,
+      "initial_neural_calls": 474,
+      "initial_seconds": 10.2659035,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5313,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.5758101224666738,
+          "macro_entity_recall": 0.2170993412501628,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 80,
+          "distinct_sources": 13,
+          "seconds": 0.7508542999999991
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5313,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.5758101224666738,
+          "macro_entity_recall": 0.2170993412501628,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 81,
+          "distinct_sources": 13,
+          "seconds": 0.7398785000000025
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5313,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.5758101224666738,
+          "macro_entity_recall": 0.2170993412501628,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 89,
+          "distinct_contents": 82,
+          "distinct_sources": 12,
+          "seconds": 0.3536059000000023
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "source-shared",
+      "seed": 5307,
+      "initial": {
+        "true_pairs": 5016,
+        "false_pairs": 78,
+        "pair_precision": 0.9846878680800942,
+        "pair_recall": 0.5436219789747481,
+        "macro_entity_recall": 0.2180768364555273,
+        "contaminated_groups": 2
+      },
+      "initial_wrong_judgements": 7,
+      "initial_neural_calls": 472,
+      "initial_seconds": 10.331568400000004,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5016,
+          "false_pairs": 78,
+          "pair_precision": 0.9846878680800942,
+          "pair_recall": 0.5436219789747481,
+          "macro_entity_recall": 0.2180768364555273,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 82,
+          "distinct_sources": 13,
+          "seconds": 0.7156587
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5016,
+          "false_pairs": 78,
+          "pair_precision": 0.9846878680800942,
+          "pair_recall": 0.5436219789747481,
+          "macro_entity_recall": 0.2180768364555273,
+          "contaminated_groups": 2,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 82,
+          "distinct_sources": 13,
+          "seconds": 0.6906536000000051
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5016,
+          "false_pairs": 78,
+          "pair_precision": 0.9846878680800942,
+          "pair_recall": 0.5436219789747481,
+          "macro_entity_recall": 0.2180768364555273,
+          "contaminated_groups": 2,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 84,
+          "distinct_sources": 12,
+          "seconds": 0.29800929999999787
+        }
+      }
+    },
+    {
+      "category": "notebook",
+      "mode": "source-shared",
+      "seed": 5324,
+      "initial": {
+        "true_pairs": 5305,
+        "false_pairs": 0,
+        "pair_precision": 1,
+        "pair_recall": 0.5749431017665547,
+        "macro_entity_recall": 0.21388834284685668,
+        "contaminated_groups": 0
+      },
+      "initial_wrong_judgements": 5,
+      "initial_neural_calls": 475,
+      "initial_seconds": 10.327101200000001,
+      "methods": {
+        "identifier-impact/diverse": {
+          "true_pairs": 5305,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.5749431017665547,
+          "macro_entity_recall": 0.21388834284685668,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 91,
+          "distinct_contents": 81,
+          "distinct_sources": 15,
+          "seconds": 0.8264634000000005
+        },
+        "identifier-impact/strict3": {
+          "true_pairs": 5305,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.5749431017665547,
+          "macro_entity_recall": 0.21388834284685668,
+          "contaminated_groups": 0,
+          "judgments": 94,
+          "audited_bridges": 93,
+          "distinct_contents": 82,
+          "distinct_sources": 14,
+          "seconds": 0.7169316000000036
+        },
+        "identifier-impact/confirmed": {
+          "true_pairs": 5305,
+          "false_pairs": 0,
+          "pair_precision": 1,
+          "pair_recall": 0.5749431017665547,
+          "macro_entity_recall": 0.21388834284685668,
+          "contaminated_groups": 0,
+          "judgments": 93,
+          "audited_bridges": 93,
+          "distinct_contents": 85,
+          "distinct_sources": 13,
+          "seconds": 0.3295126999999993
+        }
+      }
+    }
+  ]
+}

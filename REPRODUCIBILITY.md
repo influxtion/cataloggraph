@@ -73,3 +73,19 @@ The standalone `python scripts/audit_correlated_repair.py` checks report complet
 An additional identity-wide misconception control uses five separately registered seeds per domain and the already frozen baseline/candidate. Run `node bench/repair-identity-stress.mjs camera evaluation` (and the other domains) to replay it. This diagnostic does not change the primary promotion rule or establish statistical superiority.
 
 The subsequent anchor-comparison hypothesis failed its development gate and was not evaluated on its reserved fresh seeds or deployed. Its corrected development traces can be verified with `python scripts/audit_anchor_repair.py --raw`; its initial fallback-mismatch iteration is also retained.
+
+## Conservative confirmation follow-up
+
+The veto protocol is registered at `cd3d6b0`; development selection is frozen at `75848dc`. It compares 12 new stopping rules/rankings with 50 previous configurations, with a >=99% true-pair retention requirement in every development trial. Fresh evaluation uses 20 previously unused seeds for each of three catalogs and three noise mechanisms. The previous best diverse policy and direct-confirmation reference remain visible.
+
+Restore `cataloggraph-evidence-v4.zip` from [evidence-v4](https://github.com/influxtion/cataloggraph/releases/tag/evidence-v4), verify [the checksum](reports/evidence-release-v4.json) and `EVIDENCE-V4-MANIFEST.json`, then run:
+
+```sh
+python scripts/audit_veto_repair.py --raw --phase development
+python scripts/audit_veto_repair.py --raw
+python scripts/report_veto_repair.py evaluation
+```
+
+This archive is self-contained for these raw audits, including the earlier baseline development traces and identity/source maps. It contains normalized public listing content in cache keys; upstream terms apply. No model weights or credentials are included.
+
+For algorithm replay, restore source catalogs and native score caches using the earlier instructions. Run `node bench/repair-veto.mjs camera evaluation` from `web/`, and likewise `notebook` and `monitor`. Existing trace caches are reused; use a separate checkout without veto trace files to execute the algorithm afresh. Optional disjoint sharding accepts a zero-based shard number and total count as the third/fourth arguments. The published run used 4 camera, 2 notebook and 2 monitor shards; `python scripts/merge_veto_shards.py` checks coverage and merges them.

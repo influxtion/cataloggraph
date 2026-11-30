@@ -9,7 +9,9 @@ import {rankRepairAudits,confirmationStatus} from '../src/repair-policy.js';
 import {vetoPlan,vetoStatus} from '../src/veto-audit.js';
 import {auditChallenges} from '../src/audit-challenges-v3.js';
 const read=async p=>JSON.parse(await readFile(p,'utf8'));
-const [category,phase='development']=process.argv.slice(2);
+const [category,phase='development',shardArg,shardsArg]=process.argv.slice(2);
+const shard=shardArg===undefined?null:Number(shardArg),shards=Number(shardsArg);
+if(shard!==null&&(!Number.isInteger(shard)||!Number.isInteger(shards)||shards<1||shard<0||shard>=shards))throw Error('Invalid shard');
 if(!['camera','notebook','monitor'].includes(category)||!['development','evaluation'].includes(phase))throw Error('Invalid category or phase');
 const protocol=await read('../reports/repair-veto-protocol.json'),model=await read('dist/gate.json'),manifest=await read('dist/models/accurate-v2/manifest.json');
 if(!protocol[phase].categories.includes(category))throw Error('Category excluded from this phase');
@@ -31,7 +33,7 @@ function metrics(state){let tp=0,fp=0,contaminated=0;const recovered=new Map();
  }
  return {true_pairs:tp,false_pairs:fp,pair_precision:tp/Math.max(1,tp+fp),pair_recall:tp/totalTrue,macro_entity_recall:duplicate.reduce((s,[id,n])=>s+(recovered.get(id)||0)/(n*(n-1)/2),0)/duplicate.length,contaminated_groups:contaminated};
 }
-const seeds=protocol[phase].seeds,rate=protocol.rate;
+const seeds=protocol[phase].seeds.filter((_,i)=>shard===null||i%shards===shard),rate=protocol.rate;
 const folder=`../experiments/repair-veto/${phase}`;await mkdir(folder,{recursive:true});const results=[];
 for(const mode of Object.keys(protocol.noise))for(const seed of seeds){
  const sourceKey=e=>JSON.stringify([byId.get(e.a).source||'',byId.get(e.b).source||''].sort());
@@ -85,5 +87,5 @@ for(const mode of Object.keys(protocol.noise))for(const seed of seeds){
   const summary={...metrics(state),judgments:used,audited_bridges:trace.length,distinct_contents:new Set(trace.flatMap(t=>t.questions.map(q=>q.content))).size,distinct_sources:new Set(trace.flatMap(t=>t.questions.map(q=>q.sourceKey))).size,seconds:(performance.now()-started)/1000};
   trial.methods[method]=summary;await writeFile(traceFile,JSON.stringify({summary,trace}));
  }
- results.push(trial);await writeFile(`../reports/repair-veto-${phase}-${category}.json`,JSON.stringify({protocol,phase,category,trials:results},null,2)+'\n');console.log(name, 'complete',Object.keys(trial.methods).length,'methods');
+ results.push(trial);await writeFile(`../reports/repair-veto-${phase}-${category}${shard===null?'':'-shard-'+shard}.json`,JSON.stringify({protocol,phase,category,trials:results},null,2)+'\n');console.log(name, 'complete',Object.keys(trial.methods).length,'methods');
 }
