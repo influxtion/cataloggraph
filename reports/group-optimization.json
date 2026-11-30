@@ -1,0 +1,182 @@
+{
+  "protocol": "Frozen per-merge negative scan versus union-by-size/path-compression then final negative validation; same process, one warm-up each, three alternating repeats; exact partitions verified. Six real development graphs and two explicit synthetic stress graphs. Excludes inference, ranking and rendering.",
+  "node": "v24.15.0",
+  "results": [
+    {
+      "name": "camera-101",
+      "records": 3865,
+      "decisions": 512,
+      "groups": 3388,
+      "times": {
+        "reference": [
+          7.477100000000007,
+          6.855800000000002,
+          7.756
+        ],
+        "optimized": [
+          4.562699999999992,
+          4.1063000000000045,
+          3.593599999999995
+        ]
+      },
+      "reference_ms": 7.477100000000007,
+      "optimized_ms": 4.1063000000000045,
+      "speedup": 1.820884981613618,
+      "exact_partition": true
+    },
+    {
+      "name": "camera-103",
+      "records": 3865,
+      "decisions": 512,
+      "groups": 3394,
+      "times": {
+        "reference": [
+          8.490899999999996,
+          7.953199999999981,
+          7.569099999999992
+        ],
+        "optimized": [
+          2.6529000000000167,
+          2.503900000000016,
+          2.621600000000001
+        ]
+      },
+      "reference_ms": 7.953199999999981,
+      "optimized_ms": 2.621600000000001,
+      "speedup": 3.033719865730843,
+      "exact_partition": true
+    },
+    {
+      "name": "camera-107",
+      "records": 3865,
+      "decisions": 512,
+      "groups": 3388,
+      "times": {
+        "reference": [
+          7.625499999999988,
+          7.918700000000001,
+          7.491399999999999
+        ],
+        "optimized": [
+          3.4091999999999985,
+          3.032499999999999,
+          2.6113
+        ]
+      },
+      "reference_ms": 7.625499999999988,
+      "optimized_ms": 3.032499999999999,
+      "speedup": 2.5145919208573755,
+      "exact_partition": true
+    },
+    {
+      "name": "notebook-101",
+      "records": 1143,
+      "decisions": 512,
+      "groups": 757,
+      "times": {
+        "reference": [
+          8.321500000000015,
+          7.9392999999999745,
+          8.097100000000012
+        ],
+        "optimized": [
+          2.2282000000000153,
+          2.7280000000000086,
+          2.1703999999999724
+        ]
+      },
+      "reference_ms": 8.097100000000012,
+      "optimized_ms": 2.2282000000000153,
+      "speedup": 3.6339197558567258,
+      "exact_partition": true
+    },
+    {
+      "name": "notebook-103",
+      "records": 1143,
+      "decisions": 512,
+      "groups": 755,
+      "times": {
+        "reference": [
+          8.855099999999993,
+          7.394299999999987,
+          7.706800000000044
+        ],
+        "optimized": [
+          1.8097999999999956,
+          1.749400000000037,
+          1.7520000000000095
+        ]
+      },
+      "reference_ms": 7.706800000000044,
+      "optimized_ms": 1.7520000000000095,
+      "speedup": 4.3988584474885855,
+      "exact_partition": true
+    },
+    {
+      "name": "notebook-107",
+      "records": 1143,
+      "decisions": 512,
+      "groups": 755,
+      "times": {
+        "reference": [
+          7.730099999999993,
+          7.6807999999999765,
+          7.728600000000029
+        ],
+        "optimized": [
+          1.9227999999999952,
+          1.6456999999999766,
+          1.727199999999982
+        ]
+      },
+      "reference_ms": 7.728600000000029,
+      "optimized_ms": 1.727199999999982,
+      "speedup": 4.474641037517432,
+      "exact_partition": true
+    },
+    {
+      "name": "synthetic-1000",
+      "records": 1000,
+      "decisions": 1890,
+      "groups": 10,
+      "times": {
+        "reference": [
+          788.5631000000001,
+          779.4626000000003,
+          772.9158000000002
+        ],
+        "optimized": [
+          1.5400999999999385,
+          1.473600000000033,
+          1.3243999999999687
+        ]
+      },
+      "reference_ms": 779.4626000000003,
+      "optimized_ms": 1.473600000000033,
+      "speedup": 528.9512757871762,
+      "exact_partition": true
+    },
+    {
+      "name": "synthetic-5000",
+      "records": 5000,
+      "decisions": 9850,
+      "groups": 50,
+      "times": {
+        "reference": [
+          17227.9201,
+          17215.455800000003,
+          16803.464099999997
+        ],
+        "optimized": [
+          7.582200000004377,
+          8.11529999999766,
+          7.035999999992782
+        ]
+      },
+      "reference_ms": 17215.455800000003,
+      "optimized_ms": 7.582200000004377,
+      "speedup": 2270.5093244691598,
+      "exact_partition": true
+    }
+  ]
+}

@@ -5,7 +5,11 @@ permissions:
 jobs:
   fit:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [string, text, combined]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -14,13 +18,40 @@ jobs:
       - run: |
           pip install BTrees==6.4 dedupe==3.0.3 numpy==2.4.6 scipy==1.17.1 scikit-learn==1.9.0 threadpoolctl==3.6.0
           pip install -e . --no-deps
-      - run: python scripts/benchmark_dedupe.py fit
+      - run: python scripts/benchmark_dedupe.py fit --configuration ${{ matrix.configuration }}
+        timeout-minutes: 80
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dedupe-fit-${{ matrix.configuration }}
+          path: |
+            experiments/dedupe-v1/*.settings
+            experiments/dedupe-v1/*.npy
+            experiments/dedupe-v1/*selection.json
+  select:
+    needs: fit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install BTrees==6.4 dedupe==3.0.3 numpy==2.4.6 scipy==1.17.1 scikit-learn==1.9.0 threadpoolctl==3.6.0
+          pip install -e . --no-deps
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dedupe-fit-*
+          merge-multiple: true
+          path: experiments/dedupe-v1/
+      - run: python scripts/benchmark_dedupe.py select
       - uses: actions/upload-artifact@v4
         with:
           name: dedupe-frozen-selection
           path: experiments/dedupe-v1/
   evaluate:
-    needs: fit
+    needs: select
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
