@@ -73,11 +73,16 @@ function openAudit(d){
  target.append(el('p',`Splitting this merge removes ${parts.relationships.toLocaleString()} implied relationships and preserves the reviewed connections inside each side.`));
  const cards=el('div',undefined,'cards');for(const [label,ids,endpoint] of [['First group',parts.left,d.a],['Second group',parts.right,d.b]]){
   const card=el('article',undefined,'product');card.append(el('h3',label+' · '+ids.length+(ids.length===1?' listing':' listings')),el('strong',rows.get(endpoint).title),el('p',rows.get(endpoint).description||'No description available.','description'));
-  const members=el('details'),summary=el('summary','Show every group member');members.append(summary);for(const id of ids)members.append(el('p',rows.get(id).title));card.append(members);cards.append(card);
+  const endpointRecord=rows.get(endpoint),dl=el('dl');
+  for(const [name,value] of [['Brand',endpointRecord.brand],['SKU',endpointRecord.sku],['Variant',endpointRecord.variant],['Source',endpointRecord.source]])if(value)dl.append(el('dt',name),el('dd',value));card.append(dl);
+  const members=el('details'),summary=el('summary','Show every group member');members.append(summary);
+  for(const id of ids){const r=rows.get(id),member=el('p',r.title);if(r.variant||r.sku)member.append(el('br'),el('small',[r.variant?'Variant: '+r.variant:'',r.sku?'SKU: '+r.sku:''].filter(Boolean).join(' · ')));members.append(member);}
+  card.append(members);cards.append(card);
  }target.append(cards);
- const evidence=el('div',undefined,'evidence');evidence.append(el('strong','Candidate counterevidence'),el('p','Existing merge score: '+d.probability.toFixed(3)+'. These are model scores, not calibrated probabilities of reviewer error.'));
+ const evidence=el('div',undefined,'evidence'),own=state.scores[d.content],source=own&&!own.deferred?'Neural':state.fastScores?.[d.content]!==undefined?'Quick':null;
+ evidence.append(el('strong','Candidate counterevidence'),el('p',source?source+' merge score: '+d.probability.toFixed(3)+'. This is not a calibrated probability of reviewer error.':'This merge has no model score. Score-based audit ordering uses a neutral fallback.'));
  for(const w of d.witnesses)evidence.append(el('p',`${rows.get(w.a).title} / ${rows.get(w.b).title} · score ${w.probability.toFixed(3)}`));
- if(!d.witnesses.length)evidence.append(el('p','No unreviewed candidate crosses this connection. Priority uses its existing pair score.'));
+ if(!d.witnesses.length)evidence.append(el('p','No unreviewed candidate crosses this connection. Inspect the group members directly.'));
  target.append(evidence);$('audit-dialog').showModal();
 }
 $('audit-order').onchange=renderAudits;
