@@ -1,0 +1,44 @@
+name: Matched-data Dedupe comparison
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install dedupe==3.0.3 numpy==2.4.6 scipy==1.17.1 scikit-learn==1.9.0 threadpoolctl==3.6.0
+          pip install -e . --no-deps
+      - run: python scripts/benchmark_dedupe.py fit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dedupe-frozen-selection
+          path: experiments/dedupe-v1/
+  evaluate:
+    needs: fit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install dedupe==3.0.3 numpy==2.4.6 scipy==1.17.1 scikit-learn==1.9.0 threadpoolctl==3.6.0
+          pip install -e . --no-deps
+      - uses: actions/download-artifact@v4
+        with:
+          name: dedupe-frozen-selection
+          path: experiments/dedupe-v1/
+      - run: python scripts/benchmark_dedupe.py test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dedupe-complete-evidence
+          path: |
+            experiments/dedupe-v1/
+            reports/dedupe-comparison.json
