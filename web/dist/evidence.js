@@ -35,3 +35,29 @@ try{
  }
  $('repair-category').onchange=renderRepair;renderRepair();
 }catch(error){$('load-status').textContent+=' Repair report unavailable: '+error.message;}
+
+try{
+ const manifest=await read('manifest');
+ if(manifest.correlatedAvailable){
+  const study=await read('repair-correlated-study');
+  function renderCorrelated(){
+   const mode=$('correlated-mode').value,posthoc=$('correlated-baseline').value==='posthoc';
+   $('correlated-results').replaceChildren();$('correlated-baseline').disabled=mode==='entity-shared';
+   if(mode==='entity-shared'){
+    for(const category of ['camera','notebook','monitor']){const v=study.identity_stress.categories[category];row($('correlated-results'),[category[0].toUpperCase()+category.slice(1),v.baseline.false_pairs.toLocaleString(),v.candidate.false_pairs.toLocaleString(),pct(v.candidate.true_retention),'Descriptive · 5 seeds']);}
+    $('correlated-selection').textContent='The same frozen baseline and candidate, with misconceptions shared across every alias and source of a product-identity pair.';
+    $('correlated-context').textContent='Changing listing pairs does not resolve an error that follows the underlying identities. This negative control tests that limitation; five seeds per domain are insufficient for a superiority claim.';
+    $('correlated-promotion').textContent='This separately registered diagnostic does not alter the primary promotion rule. It prevents interpreting gains on other mechanisms as general robustness to all shared misconceptions.';return;
+   }
+   for(const category of ['camera','notebook','monitor']){
+    const key=category+'/'+mode,v=(posthoc?study.posthoc_strongest_baseline_by_cell:study.by_cell)[key];
+    row($('correlated-results'),[category[0].toUpperCase()+category.slice(1),v.baseline_false_pairs.toLocaleString(),v.candidate_false_pairs.toLocaleString(),pct(v.candidate_true_retention),v.paired_sum_ci95.map(x=>x.toLocaleString(undefined,{maximumFractionDigits:1})).join(' to ')]);
+   }
+   $('correlated-selection').textContent='Frozen candidate: '+study.selection.candidate+'. '+(posthoc?'Each row uses the lowest-error eligible direct baseline on that evaluation cell. This is a demanding post-hoc comparison, not a deployable selection.':'Frozen baseline: '+study.selection.baseline+'. Both were selected before evaluation.');
+   const v=study.by_noise[mode];
+   $('correlated-context').textContent=posthoc?'The full report names each per-cell baseline. Intervals here are descriptive because this comparator was selected using test outcomes.':`Across the three catalogs, the fixed baseline leaves ${v.baseline_false_pairs.toLocaleString()} false pairs and the candidate leaves ${v.candidate_false_pairs.toLocaleString()}. The paired 95% interval for fewer false pairs is ${v.paired_sum_ci95.map(x=>x.toLocaleString(undefined,{maximumFractionDigits:1})).join(' to ')}. Holm-adjusted one-sided p: ${v.holm_p.toFixed(4)}. Intervals reflect simulation seeds, not new merchants.`;
+   $('correlated-promotion').textContent=study.promoted?'The predeclared cross-domain promotion rule passed.':'The predeclared cross-domain promotion rule did not pass. The alternative-pair policy remains experimental; the live default has not been changed.';
+  }
+  $('correlated-mode').onchange=renderCorrelated;$('correlated-baseline').onchange=renderCorrelated;renderCorrelated();$('correlated-section').hidden=false;
+ }
+}catch(error){$('load-status').textContent+=' Correlated-review report unavailable: '+error.message;}

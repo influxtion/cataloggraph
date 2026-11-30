@@ -59,7 +59,7 @@ def comparison(rows,other=baseline,seed=20261130):
     null=(rng.choice([-1,1],size=(10000,len(flat)))*flat).sum(axis=1)
     a=aggregate(candidate,rows);b=aggregate(other,rows)
     return {'baseline':other,'candidate':candidate,'baseline_false_pairs':b['false_pairs'],'candidate_false_pairs':a['false_pairs'],
-            'fewer_false_pairs':observed,'relative_reduction':observed/max(1,b['false_pairs']),
+            'fewer_false_pairs':observed,'relative_reduction':observed/b['false_pairs'] if b['false_pairs'] else None,
             'paired_sum_ci95':[float(x) for x in np.percentile(boot,[2.5,97.5])],
             'one_sided_p':float((1+np.count_nonzero(null>=observed))/10001),
             'candidate_true_retention':a['true_retention'],'baseline_true_retention':b['true_retention'],
@@ -81,12 +81,24 @@ promoted=(all(v['paired_sum_ci95'][0]>0 and v['holm_p']<.05 for v in by_noise.va
 output={'protocol':protocol,'selection':{'candidate':candidate,'baseline':baseline},'input_sha256':inputs,'promoted':promoted,
         'uncertainty':'10,000 paired bootstrap replicates, stratified by category, over simulation seeds; paired sign-flip one-sided tests with Holm correction across three noise modes. These intervals do not represent unseen merchants or humans.',
         'by_noise':by_noise,'by_cell':by_cell,'posthoc_strongest_baseline_by_cell':strongest,'all_methods':summaries}
+stress={}
+for category in protocol['evaluation']['categories']:
+    name=f'reports/repair-identity-stress-{category}.json';rows=read(name)['trials'];assert len(rows)==5
+    stress[category]={'baseline':aggregate(baseline,rows),'candidate':aggregate(candidate,rows),'seeds':5}
+    inputs[name]=hashlib.sha256((ROOT/name).read_bytes()).hexdigest()
+output['identity_stress']={'scope':'Additional descriptive negative control, five seeds per domain, frozen separately at 85da855 before its outcomes. Errors follow gold-identity pairs across aliases and sources; labels are used only by the simulator. No superiority claim from this small diagnostic.', 'categories':stress}
 (ROOT/'reports/repair-correlated-study.json').write_text(json.dumps(output,indent=2)+'\n',encoding='utf8')
 lines=['# Repair under correlated reviewer mistakes','',f'Frozen candidate: **{candidate}**. Development-selected strongest baseline: **{baseline}**. Promotion rule passed: **{promoted}**.','',
        'Each method receives the same initial graph, at most 512 revealed neural calls, and 96 additional judgments. Three noise mechanisms have 3% marginal error: independent errors, 2% persistent pair-content misconceptions plus residual independent noise, and 2% persistent source-pair misconceptions plus residual noise.','',
        '| Domain / error model | Baseline false pairs | Candidate false pairs | Fewer (%) | Candidate true-pair retention | Paired 95% interval, fewer false pairs |','|---|---:|---:|---:|---:|---|']
-for k,v in by_cell.items():lines.append(f"| {k} | {v['baseline_false_pairs']:,} | {v['candidate_false_pairs']:,} | {100*v['relative_reduction']:.1f}% | {100*v['candidate_true_retention']:.2f}% | {v['paired_sum_ci95'][0]:.1f} to {v['paired_sum_ci95'][1]:.1f} |")
-lines+=['','## Stronger comparisons and limitations','',
+for k,v in by_cell.items():
+    reduction=f"{100*v['relative_reduction']:.1f}%" if v['relative_reduction'] is not None else 'n/a (zero baseline)'
+    lines.append(f"| {k} | {v['baseline_false_pairs']:,} | {v['candidate_false_pairs']:,} | {reduction} | {100*v['candidate_true_retention']:.2f}% | {v['paired_sum_ci95'][0]:.1f} to {v['paired_sum_ci95'][1]:.1f} |")
+lines+=['','## Identity-wide misconception negative control','',output['identity_stress']['scope'],'',
+        '| Domain | Baseline false pairs | Candidate false pairs | Candidate true-pair retention |','|---|---:|---:|---:|']
+for c,v in stress.items():lines.append(f"| {c} | {v['baseline']['false_pairs']:,} | {v['candidate']['false_pairs']:,} | {100*v['candidate']['true_retention']:.2f}% |")
+lines+=['','This condition tests the limit of evidence diversification: changing listing aliases does not create independent evidence when the misconception follows the underlying product identities. All diagnostic outcomes remain visible.','',
+        '## Stronger comparisons and limitations','',
         'The JSON report includes every baseline and a deliberately demanding post-hoc best baseline for each domain/error cell. This latter comparator is selected using evaluation outcomes and is descriptive, not deployable selection. Negative results are retained.','',
         'Camera and notebook were used for development; monitor was reserved for repair transfer evaluation, although earlier project graph studies used that dataset. No model or threshold was fitted on repair evaluation labels. Simulation seeds are independent replicates, not additional real datasets. Shared source mistakes are a stress model, not an empirically measured human error distribution.','',
         output['uncertainty'],'',

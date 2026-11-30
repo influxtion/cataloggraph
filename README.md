@@ -97,6 +97,18 @@ A development-selected support heuristic, frozen before 20 evaluation noise seed
 
 Queue computation is **1.78–4.52x faster** across 18 fixed snapshot/mode comparisons with identical complete orders. Exact graph-audit aggregation is **10.20x faster on a synthetic 1,000-node chain** and 1.62x on a synthetic 5,000-node balanced tree; shallow real cases have small setup overhead instead of a speedup. These are Node computation timings, not neural or page-load speedups. The full 5,000-node / 50,000-candidate synthetic chain also completed in the actual browser worker in **3.24 seconds roundtrip**, with the interface responding during computation. [Every case and the rejected optimization](reports/review-performance.md)
 
+## Cross-domain repair with correlated mistakes
+
+The repair workflow now asks alternative listing questions across a confirmed merge, using paths that share only that merge. It can seek an extra confirmation when answers disagree. The browser shows the same alternative questions and preserves explicit manual control over every split.
+
+The candidate and strongest development baseline were frozen in `b701d8a` before 180 evaluation scenarios: three domains, three error mechanisms, and 20 new seeds. The comparison includes 40 direct-audit baselines, including sequential and conservative confirmation at the same judgment cap. Monitors were reserved for repair-policy transfer. A separate identity-wide misconception diagnostic tests the boundary where changing aliases supplies no new evidence.
+
+Under persistent pair-content misconceptions, the frozen candidate leaves **2,572 false relationships versus 7,858** for the development-selected strongest baseline: **67.3% fewer**, retaining **99.991%** of initially correct relationships. The stratified paired 95% interval is **2,309 to 8,711 fewer false relationships**, with Holm-adjusted p = **0.0003**. Even the post-hoc best direct baseline in each domain leaves 7,671 false relationships; the candidate leaves **66.5% fewer**. This post-hoc comparison is descriptive, not deployment selection.
+
+The improvement is strongest on notebooks and monitors; the camera-only interval does not establish superiority. The source-pair error scenario shows 31.0% fewer false pairs overall, but its interval includes zero. Under independent errors, monitors regress from 17 to 47 false pairs, and one notebook seed retains only 93.36% of its initially correct relationships. Identity-wide misconceptions produce no improvement. The strict promotion rule therefore fails, and the candidate remains experimental. A subsequent external-anchor hypothesis also failed its development gate and was not deployed.
+
+[Final comparison and all uncertainty](reports/repair-correlated-study.md) · [Disjoint-path mechanism and failed iterations](reports/disjoint-repair-design.md) · [Frozen protocol](reports/repair-correlated-protocol-v4.json) · [Raw-trace audit](scripts/audit_correlated_repair.py)
+
 ## Resume wording
 
 - Built CatalogGraph, a product identity ML service over **200,000 offers**; trained a supervised bi-encoder and hybrid retrieval pipeline that improved **recall@20 from 85.43% to 92.60%** on a development-pair-disjoint WDC audit.

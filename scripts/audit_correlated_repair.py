@@ -5,8 +5,9 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 read=lambda p:json.loads((ROOT/p).read_text(encoding='utf8'))
-parser=argparse.ArgumentParser();parser.add_argument('--raw',action='store_true');parser.add_argument('--phase',default='evaluation',choices=['development','evaluation']);args=parser.parse_args()
-protocol=read('reports/repair-correlated-protocol-v4.json');checks=0
+parser=argparse.ArgumentParser();parser.add_argument('--raw',action='store_true');parser.add_argument('--phase',default='evaluation',choices=['development','evaluation']);parser.add_argument('--stress',action='store_true');parser.add_argument('--category',choices=['camera','notebook','monitor']);args=parser.parse_args()
+family='repair-identity-stress' if args.stress else 'repair-correlated-v4'
+protocol=read('reports/repair-identity-stress-protocol.json' if args.stress else 'reports/repair-correlated-protocol-v4.json');checks=0
 
 def uniform(*parts):
     # Match JS JSON.stringify; inputs here contain only ASCII JSON escapes/strings.
@@ -32,8 +33,8 @@ def metrics(labels,decisions):
     allpairs=sum(sum(c.values())*(sum(c.values())-1)//2 for c in counts.values())
     return tp,allpairs-tp,sum(len(c)>1 for c in counts.values())
 
-for category in protocol[args.phase]['categories']:
-    report=read(f'reports/repair-correlated-v4-{args.phase}-{category}.json')
+for category in ([args.category] if args.category else protocol[args.phase]['categories']):
+    report=read(f'reports/{family}-{category}.json' if args.stress else f'reports/{family}-{args.phase}-{category}.json')
     assert report['protocol']==protocol;assert len(report['trials'])==len(protocol[args.phase]['seeds'])*len(protocol['noise']);checks+=2
     if args.raw:
         labels=read(f'experiments/repair-correlated-v4/{category}-labels.json')
@@ -41,7 +42,7 @@ for category in protocol[args.phase]['categories']:
     for t in report['trials']:
         assert t['initial_neural_calls']<=512;checks+=1
         if args.raw:
-            name=f"{category}-{t['mode']}-{t['seed']}";folder=f'experiments/repair-correlated-v4/{args.phase}'
+            name=f"{category}-{t['mode']}-{t['seed']}";folder=f'experiments/{family}/{args.phase}'
             initial=read(f'{folder}/{name}.json')
             assert metrics(labels,initial['decisions'])==(t['initial']['true_pairs'],t['initial']['false_pairs'],t['initial']['contaminated_groups']);checks+=1
             assert len(initial['scores'])==initial['calls']<=512;assert len(initial['decisions'])<=512
@@ -49,7 +50,8 @@ for category in protocol[args.phase]['categories']:
             for d in initial['decisions']:
                 truth=labels[d['a']]==labels[d['b']]
                 source_key=json.dumps(sorted([source_labels[d['a']],source_labels[d['b']]]),separators=(',',':'))
-                mode=t['mode'];shared=mode!='independent' and uniform('shared-v1',category,t['seed'],mode,d['content'] if mode=='pair-shared' else source_key)<.02
+                mode=t['mode'];shared_key=json.dumps(sorted([labels[d['a']],labels[d['b']]]),separators=(',',':')) if mode=='entity-shared' else d['content'] if mode=='pair-shared' else source_key
+                shared=mode!='independent' and uniform('shared-v1',category,t['seed'],mode,shared_key)<.02
                 residual=.03 if mode=='independent' else (.03-.02)/.98
                 flip=shared or uniform('residual-v1',category,t['seed'],mode,d['content'],'initial')<residual
                 assert (d['action']=='match')==(truth!=flip);wrong+=int(flip);checks+=1
@@ -81,7 +83,8 @@ for category in protocol[args.phase]['categories']:
                 for i,q in enumerate(item['questions']):
                     truth=labels[q['a']]==labels[q['b']];assert truth==q['truth']
                     assert q['sourceKey']==json.dumps(sorted([source_labels[q['a']],source_labels[q['b']]]),separators=(',',':'))
-                    mode=t['mode'];shared=mode!='independent' and uniform('shared-v1',category,t['seed'],mode,q['content'] if mode=='pair-shared' else q['sourceKey'])<.02
+                    mode=t['mode'];shared_key=json.dumps(sorted([labels[q['a']],labels[q['b']]]),separators=(',',':')) if mode=='entity-shared' else q['content'] if mode=='pair-shared' else q['sourceKey']
+                    shared=mode!='independent' and uniform('shared-v1',category,t['seed'],mode,shared_key)<.02
                     residual=.03 if mode=='independent' else (.03-.02)/.98
                     flip=shared or uniform('residual-v1',category,t['seed'],mode,q['content'],f'secondary-{i}')<residual
                     assert q['answer']==(truth!=flip);answers.append(q['answer']);contents.add(q['content']);sources.add(q['sourceKey']);used+=1;checks+=1
@@ -98,4 +101,4 @@ for category in protocol[args.phase]['categories']:
                 checks+=3
             assert used==result['judgments'];assert len(seen)==result['audited_bridges'];assert len(contents)==result['distinct_contents'];assert len(sources)==result['distinct_sources']
             assert metrics(labels,decisions)==(result['true_pairs'],result['false_pairs'],result['contaminated_groups']);checks+=5
-print(json.dumps({'checks':checks,'raw':args.raw,'phase':args.phase}))
+print(json.dumps({'checks':checks,'raw':args.raw,'phase':args.phase,'identity_stress':args.stress}))

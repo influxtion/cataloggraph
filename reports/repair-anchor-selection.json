@@ -1,0 +1,408 @@
+{
+  "baseline": "internal",
+  "candidate": "hybrid2-0.5",
+  "proceed_to_evaluation": false,
+  "reason": "Fresh evaluation runs only if development score improves over the strongest baseline. Original implementation had a fallback mismatch; corrected v2 traces are used for selection. Both iterations retained.",
+  "inputs_sha256": {
+    "reports\\repair-anchor-v2-development-camera.json": "6cbdc29fe10c1128c0cb85a88b371713dc1a8169f9018aa9a49812f2475a8c24",
+    "reports\\repair-anchor-v2-development-notebook.json": "eaab159c657ba758bf2e067beeca32139466fa3ead1fad9b2d88e28bfdef7cfd"
+  },
+  "development": {
+    "direct": {
+      "cells": {
+        "camera/independent": {
+          "false_pairs": 46,
+          "true_pairs": 61649,
+          "false_fraction": 0.5822784810126582,
+          "true_retention": 1.0
+        },
+        "camera/pair-shared": {
+          "false_pairs": 363,
+          "true_pairs": 61140,
+          "false_fraction": 0.5299270072992701,
+          "true_retention": 1.0
+        },
+        "camera/source-shared": {
+          "false_pairs": 19,
+          "true_pairs": 62550,
+          "false_fraction": 1.0,
+          "true_retention": 1.0
+        },
+        "notebook/independent": {
+          "false_pairs": 145,
+          "true_pairs": 25334,
+          "false_fraction": 0.04358280733393448,
+          "true_retention": 1.0
+        },
+        "notebook/pair-shared": {
+          "false_pairs": 1947,
+          "true_pairs": 24385,
+          "false_fraction": 0.8980627306273062,
+          "true_retention": 1.0
+        },
+        "notebook/source-shared": {
+          "false_pairs": 286,
+          "true_pairs": 24635,
+          "false_fraction": 0.4532488114104596,
+          "true_retention": 1.0
+        }
+      },
+      "eligible": true,
+      "score": 0.5845166396139381,
+      "false_pairs": 2806,
+      "true_pairs": 259693
+    },
+    "support": {
+      "cells": {
+        "camera/independent": {
+          "false_pairs": 79,
+          "true_pairs": 61649,
+          "false_fraction": 1.0,
+          "true_retention": 1.0
+        },
+        "camera/pair-shared": {
+          "false_pairs": 685,
+          "true_pairs": 61140,
+          "false_fraction": 1.0,
+          "true_retention": 1.0
+        },
+        "camera/source-shared": {
+          "false_pairs": 19,
+          "true_pairs": 62157,
+          "false_fraction": 1.0,
+          "true_retention": 0.9937170263788969
+        },
+        "notebook/independent": {
+          "false_pairs": 89,
+          "true_pairs": 25250,
+          "false_fraction": 0.02675082657048392,
+          "true_retention": 0.9966842977816374
+        },
+        "notebook/pair-shared": {
+          "false_pairs": 2131,
+          "true_pairs": 24385,
+          "false_fraction": 0.9829335793357934,
+          "true_retention": 1.0
+        },
+        "notebook/source-shared": {
+          "false_pairs": 250,
+          "true_pairs": 24635,
+          "false_fraction": 0.39619651347068147,
+          "true_retention": 1.0
+        }
+      },
+      "eligible": true,
+      "score": 0.7343134865628264,
+      "false_pairs": 3253,
+      "true_pairs": 259216
+    },
+    "impact": {
+      "cells": {
+        "camera/independent": {
+          "false_pairs": 79,
+          "true_pairs": 61520,
+          "false_fraction": 1.0,
+          "true_retention": 0.9979075086376097
+        },
+        "camera/pair-shared": {
+          "false_pairs": 363,
+          "true_pairs": 61140,
+          "false_fraction": 0.5299270072992701,
+          "true_retention": 1.0
+        },
+        "camera/source-shared": {
+          "false_pairs": 19,
+          "true_pairs": 62157,
+          "false_fraction": 1.0,
+          "true_retention": 0.9937170263788969
+        },
+        "notebook/independent": {
+          "false_pairs": 145,
+          "true_pairs": 25250,
+          "false_fraction": 0.04358280733393448,
+          "true_retention": 0.9966842977816374
+        },
+        "notebook/pair-shared": {
+          "false_pairs": 1947,
+          "true_pairs": 24385,
+          "false_fraction": 0.8980627306273062,
+          "true_retention": 1.0
+        },
+        "notebook/source-shared": {
+          "false_pairs": 286,
+          "true_pairs": 24635,
+          "false_fraction": 0.4532488114104596,
+          "true_retention": 1.0
+        }
+      },
+      "eligible": true,
+      "score": 0.6541368927784951,
+      "false_pairs": 2839,
+      "true_pairs": 259087
+    },
+    "internal": {
+      "cells": {
+        "camera/independent": {
+          "false_pairs": 46,
+          "true_pairs": 61649,
+          "false_fraction": 0.5822784810126582,
+          "true_retention": 1.0
+        },
+        "camera/pair-shared": {
+          "false_pairs": 3,
+          "true_pairs": 61140,
+          "false_fraction": 0.004379562043795621,
+          "true_retention": 1.0
+        },
+        "camera/source-shared": {
+          "false_pairs": 19,
+          "true_pairs": 62550,
+          "false_fraction": 1.0,
+          "true_retention": 1.0
+        },
+        "notebook/independent": {
+          "false_pairs": 626,
+          "true_pairs": 25334,
+          "false_fraction": 0.18815749924857228,
+          "true_retention": 1.0
+        },
+        "notebook/pair-shared": {
+          "false_pairs": 117,
+          "true_pairs": 24385,
+          "false_fraction": 0.05396678966789668,
+          "true_retention": 1.0
+        },
+        "notebook/source-shared": {
+          "false_pairs": 286,
+          "true_pairs": 24635,
+          "false_fraction": 0.4532488114104596,
+          "true_retention": 1.0
+        }
+      },
+      "eligible": true,
+      "score": 0.3803385238972304,
+      "false_pairs": 1097,
+      "true_pairs": 259693
+    },
+    "hybrid2-0.5": {
+      "cells": {
+        "camera/independent": {
+          "false_pairs": 46,
+          "true_pairs": 61649,
+          "false_fraction": 0.5822784810126582,
+          "true_retention": 1.0
+        },
+        "camera/pair-shared": {
+          "false_pairs": 3,
+          "true_pairs": 61140,
+          "false_fraction": 0.004379562043795621,
+          "true_retention": 1.0
+        },
+        "camera/source-shared": {
+          "false_pairs": 19,
+          "true_pairs": 62550,
+          "false_fraction": 1.0,
+          "true_retention": 1.0
+        },
+        "notebook/independent": {
+          "false_pairs": 709,
+          "true_pairs": 25334,
+          "false_fraction": 0.2131048993086865,
+          "true_retention": 1.0
+        },
+        "notebook/pair-shared": {
+          "false_pairs": 117,
+          "true_pairs": 24218,
+          "false_fraction": 0.05396678966789668,
+          "true_retention": 0.9931515275784294
+        },
+        "notebook/source-shared": {
+          "false_pairs": 286,
+          "true_pairs": 24634,
+          "false_fraction": 0.4532488114104596,
+          "true_retention": 0.9999594073472702
+        }
+      },
+      "eligible": true,
+      "score": 0.3844964239072494,
+      "false_pairs": 1180,
+      "true_pairs": 259525
+    },
+    "hybrid3-0.5": {
+      "cells": {
+        "camera/independent": {
+          "false_pairs": 79,
+          "true_pairs": 61649,
+          "false_fraction": 1.0,
+          "true_retention": 1.0
+        },
+        "camera/pair-shared": {
+          "false_pairs": 3,
+          "true_pairs": 61140,
+          "false_fraction": 0.004379562043795621,
+          "true_retention": 1.0
+        },
+        "camera/source-shared": {
+          "false_pairs": 19,
+          "true_pairs": 62550,
+          "false_fraction": 1.0,
+          "true_retention": 1.0
+        },
+        "notebook/independent": {
+          "false_pairs": 709,
+          "true_pairs": 25334,
+          "false_fraction": 0.2131048993086865,
+          "true_retention": 1.0
+        },
+        "notebook/pair-shared": {
+          "false_pairs": 117,
+          "true_pairs": 24385,
+          "false_fraction": 0.05396678966789668,
+          "true_retention": 1.0
+        },
+        "notebook/source-shared": {
+          "false_pairs": 286,
+          "true_pairs": 24634,
+          "false_fraction": 0.4532488114104596,
+          "true_retention": 0.9999594073472702
+        }
+      },
+      "eligible": true,
+      "score": 0.45411667707180636,
+      "false_pairs": 1213,
+      "true_pairs": 259692
+    },
+    "hybrid2-0.9": {
+      "cells": {
+        "camera/independent": {
+          "false_pairs": 79,
+          "true_pairs": 61649,
+          "false_fraction": 1.0,
+          "true_retention": 1.0
+        },
+        "camera/pair-shared": {
+          "false_pairs": 3,
+          "true_pairs": 61140,
+          "false_fraction": 0.004379562043795621,
+          "true_retention": 1.0
+        },
+        "camera/source-shared": {
+          "false_pairs": 19,
+          "true_pairs": 62550,
+          "false_fraction": 1.0,
+          "true_retention": 1.0
+        },
+        "notebook/independent": {
+          "false_pairs": 626,
+          "true_pairs": 25334,
+          "false_fraction": 0.18815749924857228,
+          "true_retention": 1.0
+        },
+        "notebook/pair-shared": {
+          "false_pairs": 117,
+          "true_pairs": 24385,
+          "false_fraction": 0.05396678966789668,
+          "true_retention": 1.0
+        },
+        "notebook/source-shared": {
+          "false_pairs": 286,
+          "true_pairs": 24635,
+          "false_fraction": 0.4532488114104596,
+          "true_retention": 1.0
+        }
+      },
+      "eligible": true,
+      "score": 0.4499587770617874,
+      "false_pairs": 1130,
+      "true_pairs": 259693
+    },
+    "hybrid3-0.9": {
+      "cells": {
+        "camera/independent": {
+          "false_pairs": 79,
+          "true_pairs": 61649,
+          "false_fraction": 1.0,
+          "true_retention": 1.0
+        },
+        "camera/pair-shared": {
+          "false_pairs": 3,
+          "true_pairs": 61140,
+          "false_fraction": 0.004379562043795621,
+          "true_retention": 1.0
+        },
+        "camera/source-shared": {
+          "false_pairs": 19,
+          "true_pairs": 62550,
+          "false_fraction": 1.0,
+          "true_retention": 1.0
+        },
+        "notebook/independent": {
+          "false_pairs": 626,
+          "true_pairs": 25334,
+          "false_fraction": 0.18815749924857228,
+          "true_retention": 1.0
+        },
+        "notebook/pair-shared": {
+          "false_pairs": 117,
+          "true_pairs": 24385,
+          "false_fraction": 0.05396678966789668,
+          "true_retention": 1.0
+        },
+        "notebook/source-shared": {
+          "false_pairs": 286,
+          "true_pairs": 24635,
+          "false_fraction": 0.4532488114104596,
+          "true_retention": 1.0
+        }
+      },
+      "eligible": true,
+      "score": 0.4499587770617874,
+      "false_pairs": 1130,
+      "true_pairs": 259693
+    },
+    "anchor3-0.5": {
+      "cells": {
+        "camera/independent": {
+          "false_pairs": 79,
+          "true_pairs": 61649,
+          "false_fraction": 1.0,
+          "true_retention": 1.0
+        },
+        "camera/pair-shared": {
+          "false_pairs": 685,
+          "true_pairs": 61140,
+          "false_fraction": 1.0,
+          "true_retention": 1.0
+        },
+        "camera/source-shared": {
+          "false_pairs": 19,
+          "true_pairs": 62550,
+          "false_fraction": 1.0,
+          "true_retention": 1.0
+        },
+        "notebook/independent": {
+          "false_pairs": 577,
+          "true_pairs": 25334,
+          "false_fraction": 0.17342951608055304,
+          "true_retention": 1.0
+        },
+        "notebook/pair-shared": {
+          "false_pairs": 351,
+          "true_pairs": 24385,
+          "false_fraction": 0.16190036900369004,
+          "true_retention": 1.0
+        },
+        "notebook/source-shared": {
+          "false_pairs": 545,
+          "true_pairs": 24634,
+          "false_fraction": 0.8637083993660856,
+          "true_retention": 0.9999594073472702
+        }
+      },
+      "eligible": true,
+      "score": 0.6998397140750549,
+      "false_pairs": 2256,
+      "true_pairs": 259692
+    }
+  }
+}

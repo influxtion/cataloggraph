@@ -16,8 +16,9 @@ await copyFile('src/triage.js','dist/triage.js');
 await copyFile('src/triage-worker.js','dist/triage-worker.js');
 await mkdir('dist/evidence-data',{recursive:true});
 for(const name of ['unseen-test','portable-classifier','browser-wasm-v2','transfer-review','browser-runtime','quick-ranking-scale','transfer-connectivity','progressive-review','impact-refinement','expanded-adaptive','repair-study','queue-optimization','audit-optimization','dedupe-comparison'])await copyFile('../reports/'+name+'.json','dist/evidence-data/'+name+'.json');
-let controlledAvailable=false,runtimeAvailable=false;
+let controlledAvailable=false,runtimeAvailable=false,correlatedAvailable=false;
 try{await access('../reports/controlled-neural.json');await copyFile('../reports/controlled-neural.json','dist/evidence-data/controlled-neural.json');controlledAvailable=true;}catch{}
 try{await access('../reports/runtime-ablation.json');await copyFile('../reports/runtime-ablation.json','dist/evidence-data/runtime-ablation.json');runtimeAvailable=true;}catch{}
-await writeFile('dist/evidence-data/manifest.json',JSON.stringify({controlledAvailable,runtimeAvailable}));
+try{await access('../reports/repair-correlated-study.json');await copyFile('../reports/repair-correlated-study.json','dist/evidence-data/repair-correlated-study.json');correlatedAvailable=true;}catch{}
+await writeFile('dist/evidence-data/manifest.json',JSON.stringify({controlledAvailable,runtimeAvailable,correlatedAvailable}));
 console.log('Built browser inference worker, runtime and review core.');

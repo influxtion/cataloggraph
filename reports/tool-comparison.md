@@ -33,3 +33,7 @@ The new repair study directly tests the perfect-reviewer assumption. It improves
 [Controlled neural study](controlled-study.md) · [Noisy-review repair study](repair-study.md) · [Dedupe protocol](dedupe-protocol.json)
 
 Sources checked November 29, 2026. Tool capabilities and published research results are not directly comparable benchmark scores; project measurements are reported separately.
+
+## Correlated-review follow-up
+
+The subsequent disjoint-path cross-check is tested against 40 direct-audit baselines across three public domains and three error mechanisms, with policy selection frozen before 180 evaluation trials. It reduces remaining false relationships by 67.3% versus the development-selected strongest direct baseline under persistent pair-content misconceptions, retaining 99.991% of initially correct relationships. The paired interval excludes zero for this pooled condition; the camera-only comparison remains uncertain. Source-wide gains do not establish superiority, and identity-wide misconceptions show no gain. The promotion rule fails. These results improve the project's evidence but do not establish a general solution to correlated human error or research novelty. [Complete follow-up](repair-correlated-study.md)
