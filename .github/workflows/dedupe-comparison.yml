@@ -12,7 +12,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: |
-          pip install BTrees==5.3.1 dedupe==3.0.3 numpy==2.4.6 scipy==1.17.1 scikit-learn==1.9.0 threadpoolctl==3.6.0
+          pip install BTrees==6.4 dedupe==3.0.3 numpy==2.4.6 scipy==1.17.1 scikit-learn==1.9.0 threadpoolctl==3.6.0
           pip install -e . --no-deps
       - run: python scripts/benchmark_dedupe.py fit
       - uses: actions/upload-artifact@v4
@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: |
-          pip install BTrees==5.3.1 dedupe==3.0.3 numpy==2.4.6 scipy==1.17.1 scikit-learn==1.9.0 threadpoolctl==3.6.0
+          pip install BTrees==6.4 dedupe==3.0.3 numpy==2.4.6 scipy==1.17.1 scikit-learn==1.9.0 threadpoolctl==3.6.0
           pip install -e . --no-deps
       - uses: actions/download-artifact@v4
         with:
